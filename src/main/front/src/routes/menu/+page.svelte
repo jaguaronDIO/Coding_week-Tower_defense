@@ -1,4 +1,6 @@
 <script>
+  import { goto } from "$app/navigation";
+
   let name = "";
   let password = "";
   let error = "";
@@ -14,61 +16,55 @@
     // Placeholder logic
     console.log("Logging in with:", { name, password });
     alert("Login successful (demo)");
+    goto('/menu')
   }
 </script>
 
 <style>
+
   .container {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f5f5;
-    font-family: system-ui, sans-serif;
+    background:
+      radial-gradient(circle at top, rgba(127, 90, 240, 0.15), transparent 60%),
+      radial-gradient(circle at bottom, rgba(45, 226, 230, 0.15), transparent 60%),
+      var(--bg);
+    font-family: 'Orbitron', system-ui, sans-serif;
+    color: var(--text);
   }
 
   .login-box {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
+    position: relative;
+    background: linear-gradient(180deg, rgba(20, 10, 40, 0.9), rgba(10, 5, 25, 0.9));
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
     width: 100%;
-    max-width: 360px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 380px;
+    box-shadow:
+      0 0 20px rgba(127, 90, 240, 0.4),
+      inset 0 0 30px rgba(45, 226, 230, 0.1);
+    border: 1px solid rgba(127, 90, 240, 0.4);
   }
 
-  h1 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-  }
-
-  input {
-    width: 100%;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-  }
-
-  button {
-    width: 100%;
-    padding: 0.75rem;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  button:hover {
-    background: #4338ca;
+  .login-box::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+    opacity: 0.6;
+    z-index: -1;
+    filter: blur(12px);
   }
 
   .error {
-    color: #dc2626;
+    color: var(--error);
     margin-bottom: 1rem;
     text-align: center;
+    font-size: 0.85rem;
+    text-shadow: 0 0 6px rgba(255, 77, 109, 0.8);
   }
 </style>
 
