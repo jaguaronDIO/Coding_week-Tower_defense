@@ -80,3 +80,8 @@ color: var(--neon-cyan);
 text-shadow: 0 0 10px var(--neon-cyan);
 margin-bottom: 0.5rem;
 }
+
+a {
+    text-align: center;
+    color: #2de2e6;
+}

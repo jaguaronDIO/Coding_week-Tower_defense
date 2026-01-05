@@ -1,4 +1,6 @@
 <script>
+  import { goto } from "$app/navigation";
+
 
   // Mock user data; in real app, fetch from server or store
   let user = {
@@ -16,6 +18,9 @@
 
   function manageAccount() {
     alert('Opening Manage Account (demo)');
+  }
+  function disconnect() {
+    goto("/");
   }
 </script>
 
@@ -55,5 +60,6 @@
     <button on:click={goToHistory}>Game History</button>
     <button on:click={goToNewGame}>New Game</button>
     <button on:click={manageAccount}>Manage Account</button>
+    <button on:click={disconnect}>Disconnect</button>
   </div>
 </div>

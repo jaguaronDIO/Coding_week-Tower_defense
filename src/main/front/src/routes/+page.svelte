@@ -89,5 +89,6 @@
     />
 
     <button on:click={handleLogin}>Sign In</button>
+    <a href="/create_account">Create account</a>
   </div>
 </div>
