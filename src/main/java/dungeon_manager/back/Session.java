@@ -47,11 +47,11 @@ public class Session {
     public void finish(int nb_star, int level){
         if(this.in_play){
             this.in_play = false;
-            if(this.level >= 0){
-                this.stars[this.level] = Math.max(nb_star, this.stars[this.level]);
+            if(this.level >= 0 && level < this.stars.length-1){
+                this.stars[level] = Math.max(nb_star, this.stars[level]);
                 if(nb_star > 0 && level == this.level){
                     this.level++;
-                    this.stars[this.level+1] = 0;
+                    this.stars[this.level] = 0;
                 }
             }
 
