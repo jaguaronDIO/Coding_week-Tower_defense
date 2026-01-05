@@ -1,11 +1,12 @@
 CREATE TABLE Players
 (
-    pid INT,
+    player_id INT,
     username TEXT,
     password TEXT,
+    serialised_session TEXT,
     token TEXT,
     token_expiration FLOAT,
-    PRIMARY KEY (pid)
+    PRIMARY KEY (player_id)
 );
 
 CREATE TABLE Games
@@ -15,16 +16,16 @@ CREATE TABLE Games
     money INT,
     level INT,
     player INT,
-    FOREIGN KEY (player) REFERENCES Players(pid)
+    FOREIGN KEY (player) REFERENCES Players(player_id)
 );
 
 CREATE TABLE Maps
 (
     game_id TEXT,
     num_placement INT,
-    type TEXT,
     x INT,
     y INT,
     PRIMARY KEY (game_id, num_placement),
-    FOREIGN KEY  (game_id) REFERENCES Games(game_id)
+    serialised_object TEXT,
+    FOREIGN KEY (game_id) REFERENCES Games(game_id)
 );
