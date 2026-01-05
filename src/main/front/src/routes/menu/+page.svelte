@@ -17,7 +17,7 @@
   }
 
   function manageAccount() {
-    alert('Opening Manage Account (demo)');
+    goto("/manage_account");
   }
   function disconnect() {
     goto("/");
