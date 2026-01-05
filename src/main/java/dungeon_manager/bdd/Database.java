@@ -15,15 +15,17 @@ public class Database {
 
     public void newConnection(String name) {
         String url_name = "jdbc:sqlite:" + name;
-        try (Connection connection = DriverManager.getConnection(url_name)){
+        try {
+            this.connection = DriverManager.getConnection(url_name);
             System.out.println("Connected to " + url_name);
-            this.connection = connection;
+            System.out.println(connection);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
     }
 
     public Connection getConnection() {
+        System.out.println(connection.toString());
         return connection;
     }
 
@@ -40,12 +42,14 @@ public class Database {
 
     public Statement createStatement(Connection connection) {
         System.out.println("Creating statement");
-        try (Statement statement = connection.createStatement()) {
+        try {
+            Statement statement = connection.createStatement();
             System.out.println("Statement created");
             return statement;
         } catch (SQLException e) {
             System.out.println("noooooooo");
             System.out.println(e.getMessage());
+            System.out.println("ok");
             return null;
         }
     }
@@ -61,7 +65,8 @@ public class Database {
     }
 
     public ResultSet executeQuery(Connection connection, Statement statement, String query) throws SQLException {
-        try (ResultSet resultSet = statement.executeQuery(query)) {
+        try {
+            ResultSet resultSet = statement.executeQuery(query);
             System.out.println("Query " + query + " executed successfully");
             // no idea of how to get proper result because it depends on query
             return resultSet;
