@@ -7,20 +7,27 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class Database {
-    static Connection connection;
+    private Connection connection;
 
-    public static Connection getConnection(String name) {
+    public Database() {
+        connection = null;
+    }
+
+    public void newConnection(String name) {
         String url_name = "jdbc:sqlite:" + name;
         try (Connection connection = DriverManager.getConnection(url_name)){
             System.out.println("Connected to " + url_name);
-            return connection;
+            this.connection = connection;
         } catch (SQLException e) {
             System.out.println(e.getMessage());
-            return null;
         }
     }
 
-    public static void closeConnection(Connection connection) {
+    public Connection getConnection() {
+        return connection;
+    }
+
+    public void closeConnection(Connection connection) {
         try {
             if (connection != null) {
                 connection.close();
@@ -28,6 +35,39 @@ public class Database {
             System.out.println("Connection closed");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
+        }
+    }
+
+    public Statement createStatement(Connection connection) {
+        System.out.println("Creating statement");
+        try (Statement statement = connection.createStatement()) {
+            System.out.println("Statement created");
+            return statement;
+        } catch (SQLException e) {
+            System.out.println("noooooooo");
+            System.out.println(e.getMessage());
+            return null;
+        }
+    }
+
+    public void closeStatement(Statement statement) {
+        try {
+            if (statement != null) {
+                statement.close();
+            }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public ResultSet executeQuery(Connection connection, Statement statement, String query) throws SQLException {
+        try (ResultSet resultSet = statement.executeQuery(query)) {
+            System.out.println("Query " + query + " executed successfully");
+            // no idea of how to get proper result because it depends on query
+            return resultSet;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return null;
         }
     }
 }
