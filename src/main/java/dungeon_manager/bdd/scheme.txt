@@ -1,0 +1,30 @@
+CREATE TABLE Players
+(
+    pid INT,
+    username TEXT,
+    password TEXT,
+    token TEXT,
+    token_expiration FLOAT,
+    PRIMARY KEY (pid)
+);
+
+CREATE TABLE Games
+(
+    game_id TEXT,
+    score INT,
+    money INT,
+    level INT,
+    player INT,
+    FOREIGN KEY (player) REFERENCES Players(pid)
+);
+
+CREATE TABLE Maps
+(
+    game_id TEXT,
+    num_placement INT,
+    type TEXT,
+    x INT,
+    y INT,
+    PRIMARY KEY (game_id, num_placement),
+    FOREIGN KEY  (game_id) REFERENCES Games(game_id)
+);
