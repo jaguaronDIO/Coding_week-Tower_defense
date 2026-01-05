@@ -1,0 +1,13 @@
+package main.java.dungeon_manager.bdd.game;
+
+public class Wall extends Posable {
+
+    public Wall() {
+        super.value = 15;
+    }
+
+    @Override
+    public int sell() {
+        return Math.toIntExact(Math.round(value * 0.9));
+    }
+}
