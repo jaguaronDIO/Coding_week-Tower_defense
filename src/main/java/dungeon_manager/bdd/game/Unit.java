@@ -2,16 +2,23 @@ package main.java.dungeon_manager.bdd.game;
 
 public abstract class Unit {
 
-    private String type;
-    private int value;
-    private int x,y;
-    private int health;
-    private int damage, damageToBase;
-    private int speed;
+    public String type;
+    public int value;
+    public int x,y;
+    public int health;
+    public int damage, damageToBase;
+    public int depCooldown;
+    public int range;
+    public int []position;
 
-    public Unit(String type) {
+
+    public Unit(String type, int x, int y) {
+        
         this.type = type;
+        this.x = x;
+        this.y = y;
     }
+    
     public abstract void move();
 
     public abstract int get_damage();
