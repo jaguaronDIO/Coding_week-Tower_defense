@@ -16,11 +16,11 @@
   }
 
   function sandboxGame(){
-    alert("sandbox game lauched");
+    goto("/game");
   }
 
   function endlessGame(){
-    alert("endless game lauched");
+    goto("/game");
   }
 
   function manageAccount() {

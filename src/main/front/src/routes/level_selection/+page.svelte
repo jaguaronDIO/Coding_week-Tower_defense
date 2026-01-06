@@ -9,6 +9,7 @@
    */
   function selectLevel(level) {
     alert(`Level ${level} selected (demo)`);
+    goto("/game")
   }
 </script>
 
