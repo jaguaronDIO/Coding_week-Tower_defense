@@ -8,8 +8,8 @@
     level: 5
   };
 
-  function goToHistory() {
-    alert('Going to Game History (demo)');
+  function goToLevelSelection() {
+    goto("/level_selection")
   }
 
   function goToNewGame() {
@@ -57,7 +57,7 @@
   <div class="user-info">Level: {user.level}</div>
 
   <div class="menu-buttons">
-    <button on:click={goToHistory}>Game History</button>
+    <button on:click={goToLevelSelection}>Level selection</button>
     <button on:click={goToNewGame}>New Game</button>
     <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
