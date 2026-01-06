@@ -8,12 +8,16 @@
     level: 5
   };
 
-  function goToLevelSelection() {
-    goto("/level_selection")
+  function gotoselectLevel() {
+    goto("/level_selection");
   }
 
-  function goToNewGame() {
-    alert('Starting New Game (demo)');
+  function sandboxGame(){
+    alert("sandbox game lauched")
+  }
+
+  function endlessGame(){
+    alert("endless game lauched")
   }
 
   function manageAccount() {
@@ -57,8 +61,9 @@
   <div class="user-info">Level: {user.level}</div>
 
   <div class="menu-buttons">
-    <button on:click={goToLevelSelection}>Level selection</button>
-    <button on:click={goToNewGame}>New Game</button>
+    <button on:click={gotoselectLevel}> History Mode </button>
+    <button on:click={sandboxGame}> Sandbox Mode </button>
+    <button on:click={endlessGame}> Endless Mode </button>
     <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
   </div>

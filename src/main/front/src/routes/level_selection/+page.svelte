@@ -50,7 +50,7 @@
 
 <div class="container">
   <div class="levels-box">
-    <h1>Select Level</h1>
+    <h1>History mode</h1>
     <a href="/menu"> Go back to menu </a>
 
     <ul>
