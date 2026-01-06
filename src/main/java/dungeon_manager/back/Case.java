@@ -6,7 +6,7 @@ public class Case {
 
     public Case() {
         this.pos = null;
-        this.constructible = false;
+        this.constructible = true;
     }
 
     public void setPos(Posable pos) {
@@ -27,7 +27,7 @@ public class Case {
 
     //Note : construire ne coûte pas directement d'argent, l'argent n'est retiré que si on a réussi à construire et sera calculer à ce moment-là.
     public boolean construct(Posable pos) {
-        if (this.pos == null && this.constructible) {
+        if (this.pos == null && this.constructible && pos != null) {
             this.pos = pos;
             return true;
         }

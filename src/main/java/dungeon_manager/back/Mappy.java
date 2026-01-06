@@ -4,16 +4,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Map {
+public class Mappy {
     private Case[][] mappy;
     //Pour aller plus vite, on garde en mémoire où sont les hero_entrance et les old_tech
     private List<int[]> hero_entrances;
     int[] old_tech;
 
-    public Map(){
-        mappy = new Case[32][32]; //Taille temporaire
-        for(int i = 0; i < 32; i++){
-            for(int j = 0; j < 32; j++){
+    public Mappy(){
+        mappy = new Case[10][22]; //Taille temporaire
+        for(int i = 0; i < 10; i++){
+            for(int j = 0; j < 22; j++){
                 mappy[i][j] = new Case();
             }
         }
@@ -48,9 +48,9 @@ public class Map {
 
 
     public boolean has_way(int[] start, int[] end) {
-        boolean[][] already_searched = new boolean[32][32];
+        boolean[][] already_searched = new boolean[10][22];
 
-        for(int i = 0; i < 32; i++){
+        for(int i = 0; i < 10; i++){
             Arrays.fill(already_searched[i], false);
         }
 
@@ -58,13 +58,13 @@ public class Map {
     }
 
     private boolean dfs(int x, int y, int targetX, int targetY, boolean[][] visited) {
-        if (x < 0 || x >= 32 || y < 0 || y >= 32) {
+        if (x < 0 || x >= 10 || y < 0 || y >= 22) {
             return false;
         }
         if (x == targetX && y == targetY) {
             return true;
         }
-        if (visited[x][y] || !mappy[x][y].isCrossable()) {
+        if (visited[x][y] || !mappy[x][y].isWalkable()) {
             return false;
         }
         visited[x][y] = true;
@@ -106,8 +106,30 @@ public class Map {
         return false;
     }
 
-    public int deconstruct(int x, int y){
+    public void setEntrance(int x, int y){
+        mappy[x][y].setConstructible(false);
+        mappy[x][y].setPos(null); //TODO
+        hero_entrances.add(new int[]{x,y});
+    }
+
+    public void setOld_tech(int x, int y){
+        if(old_tech == null){
+            old_tech = new int[]{x,y};
+            mappy[x][y].setConstructible(false);
+            mappy[x][y].setPos(null); //TODO
+        }
+    }
+
+    public int sell(int x, int y){
         return mappy[x][y].sell();
+    }
+
+    public List<int[]> getEntrances(){
+        return hero_entrances;
+    }
+
+    public int[] getOld_tech(){
+        return old_tech;
     }
 
 
