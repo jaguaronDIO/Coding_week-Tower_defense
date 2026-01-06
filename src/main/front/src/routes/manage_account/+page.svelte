@@ -4,7 +4,7 @@
   // Mock current user info; replace with real data from server
   let user = {
     name: 'Player1',
-    password: '********'
+    password: 'a'
   };
 
   let newName = user.name;
@@ -41,6 +41,7 @@
     currentPassword = '';
     newPassword = '';
     confirmPassword = '';
+    goto("/menu")
   }
 </script>
 
@@ -123,5 +124,6 @@
     <input type="password" placeholder="Confirm New Password" bind:value={confirmPassword} />
 
     <button on:click={handleUpdate}>Update Account</button>
+    <a href="/menu"> Go back to menu </a>
   </div>
 </div>
