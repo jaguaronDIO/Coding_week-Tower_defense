@@ -1,12 +1,14 @@
 package main.java.dungeon_manager.back.unit;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Hero extends Unit{
 
-    protected List<int[]> movements;
+    protected ArrayList<int[]> movements;
     protected int damageToBase;
     protected int value;
+    protected int[] currentMovement;
 
     public Hero(String type, int[] position ) {
         super(type, position);
@@ -16,12 +18,13 @@ public abstract class Hero extends Unit{
         return damageToBase;
     }
 
-    public List<int[]> getPositions() {
+    public ArrayList<int[]> getMovements() {
         return movements;
     }
 
-    public void setPosition(List<int[]> movements) {
+    public void setMovements(ArrayList<int[]> movements) {
         this.movements = movements;
+        this.currentMovement = movements.get(0);
     }
 
     public int getvalue() {
@@ -35,5 +38,24 @@ public abstract class Hero extends Unit{
     @Override
     public int get_damage() {
         return damage;
+    }
+
+    public void move(){
+
+        if (!inCombat) {
+            if (position[currentMovement[0]] < currentMovement[1]){
+                position[currentMovement[0]]++;
+            }else if (position[currentMovement[0]] > currentMovement[1]){
+                position[currentMovement[0]]--;
+            }
+        }
+
+        if (position[currentMovement[0]] == currentMovement[1]) {
+            movements.remove(0);
+            if (!movements.isEmpty()) {
+                currentMovement = movements.get(0);
+            }
+        }
+
     }
 }
