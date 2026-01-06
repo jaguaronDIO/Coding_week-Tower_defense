@@ -1,8 +1,11 @@
 package main.java.dungeon_manager.back;
 
+import main.java.dungeon_manager.back.posable.Objective;
+import main.java.dungeon_manager.back.posable.Posable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Mappy {
     private Case[][] mappy;
@@ -34,14 +37,18 @@ public class Mappy {
     }
 
     public boolean correctInfo(){
-            //if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof OldTech )){
-            // return false;
-            // }
+            if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof Objective )){
+                return false;
+            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "Old_Tech")) ) {
+                return false;
+            }
 
         for(int[] hero_entrance : hero_entrances){
-            //if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof HeroSpawn )){
-            // return false;
-            // }
+            if(!(mappy[hero_entrance[0]][hero_entrance[1]].getPos() instanceof Objective )){
+                return false;
+            } else if( !(Objects.equals(((Objective) mappy[hero_entrance[0]][hero_entrance[1]].getPos()).getType(), "Entrance")) ) {
+                return false;
+            }
         }
         return true;
     }
@@ -108,7 +115,7 @@ public class Mappy {
 
     public void setEntrance(int x, int y){
         mappy[x][y].setConstructible(false);
-        mappy[x][y].setPos(null); //TODO
+        mappy[x][y].setPos(new Objective("Entrance"));
         hero_entrances.add(new int[]{x,y});
     }
 
@@ -116,7 +123,7 @@ public class Mappy {
         if(old_tech == null){
             old_tech = new int[]{x,y};
             mappy[x][y].setConstructible(false);
-            mappy[x][y].setPos(null); //TODO
+            mappy[x][y].setPos(new Objective("Old_Tech"));
         }
     }
 

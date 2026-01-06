@@ -1,4 +1,4 @@
-package test.main.java.dungeon_manager.bdd;
+package test;
 
 import main.java.dungeon_manager.back.unit.Corpo;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
@@ -14,14 +14,14 @@ class PosableTest {
     MachineGunTurret mgt;
     Wall wall;
     SpikeTrap spikeTrap;
-    Corpo yohvann;
+    Corpo yovhann;
 
     @BeforeEach
     void setUp() {
         mgt = new MachineGunTurret();
         wall = new Wall();
         spikeTrap = new SpikeTrap();
-        yohvann = new Corpo("enemy", new int[]{0,0});
+        yovhann = new Corpo("enemy", new int[]{0,0});
     }
 
     @Test
