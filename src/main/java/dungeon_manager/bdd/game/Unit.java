@@ -18,7 +18,13 @@ public abstract class Unit {
         this.x = x;
         this.y = y;
     }
-    
+
+    public int[] getPosition() {
+        return position;
+    }
+
+    public void setPosition(int[] position) {}
+
     public abstract void move();
 
     public abstract int get_damage();
