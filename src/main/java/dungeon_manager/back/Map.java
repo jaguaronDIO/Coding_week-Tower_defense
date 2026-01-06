@@ -8,7 +8,7 @@ public class Map {
     private Case[][] mappy;
     //Pour aller plus vite, on garde en mémoire où sont les hero_entrance et les old_tech
     private List<int[]> hero_entrances;
-    private List<int[]>  old_techs;
+    int[] old_tech;
 
     public Map(){
         mappy = new Case[32][32]; //Taille temporaire
@@ -17,7 +17,7 @@ public class Map {
                 mappy[i][j] = new Case();
             }
         }
-        old_techs = new ArrayList<>();
+        old_tech = null;
         hero_entrances = new ArrayList<>();
     }
 
@@ -34,11 +34,10 @@ public class Map {
     }
 
     public boolean correctInfo(){
-        for(int[] old_tech : old_techs){
             //if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof OldTech )){
             // return false;
             // }
-        }
+
         for(int[] hero_entrance : hero_entrances){
             //if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof HeroSpawn )){
             // return false;
@@ -81,7 +80,11 @@ public class Map {
         }
 
     public boolean isValid(){
-        
+        for(int[] hero_entrance : hero_entrances){
+            if(!has_way(hero_entrance,old_tech)){
+                return false;
+            }
+        }
         return true;
     }
 
