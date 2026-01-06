@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back;
 
+import main.java.dungeon_manager.back.posable.Posable;
+
 public class Map {
     private Case[][] mappy;
     //Note mappy[0][0] est la case en haut à droite
