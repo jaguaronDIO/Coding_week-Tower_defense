@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.posable.turret;
 
+import main.java.dungeon_manager.back.posable.Posable;
+
 public class MachineGunTurret extends Turret {
 
     public MachineGunTurret(){
@@ -20,5 +22,10 @@ public class MachineGunTurret extends Turret {
         this.damage = (int) (damage*1.2);
         this.attackCooldown = (int) (attackCooldown*0.8);
         return (int) (value*1.4);
+    }
+
+    @Override
+    public Posable copy() {
+        return new MachineGunTurret();
     }
 }

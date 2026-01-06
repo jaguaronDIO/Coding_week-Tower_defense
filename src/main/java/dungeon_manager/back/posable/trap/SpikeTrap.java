@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.posable.trap;
 
+import main.java.dungeon_manager.back.posable.Posable;
+
 public class SpikeTrap extends Trap{
 
     private int cooldown;
@@ -22,6 +24,11 @@ public class SpikeTrap extends Trap{
         super.setDamage((int) (super.getDamage()*1.5));
         setCooldown((int) (getCooldown()*0.9));
         return Math.toIntExact(Math.round(value*1.4));
+    }
+
+    @Override
+    public Posable copy() {
+        return new SpikeTrap();
     }
 
     public void setCooldown(int cooldown) {

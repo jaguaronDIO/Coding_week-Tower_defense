@@ -63,4 +63,6 @@ public abstract class Unit {
         }
     }
 
+    public abstract Unit copy();
+
 }

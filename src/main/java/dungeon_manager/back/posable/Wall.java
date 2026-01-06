@@ -25,4 +25,8 @@ public class Wall extends Posable {
     public boolean walkable() {
         return false;
     }
+
+    public Posable copy(){
+        return new Wall();
+    }
 }

@@ -14,5 +14,5 @@ public abstract class Posable {
 
     public abstract boolean walkable();
 
-
+    public abstract Posable copy();
 }
