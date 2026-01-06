@@ -15,7 +15,8 @@ public class MachineGunTurret extends Turret {
     }
 
     @Override
-    public int level_up() {
+    public int upgrade() {
+        super.level += 1;
         this.damage = (int) (damage*1.2);
         this.attackCooldown = (int) (attackCooldown*0.8);
         return (int) (value*1.4);

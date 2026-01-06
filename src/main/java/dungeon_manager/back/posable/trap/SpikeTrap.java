@@ -17,7 +17,8 @@ public class SpikeTrap extends Trap{
 
 
     @Override
-    public int level_up() {
+    public int upgrade() {
+        super.level += 1;
         super.setDamage((int) (super.getDamage()*1.5));
         setCooldown((int) (getCooldown()*0.9));
         return Math.toIntExact(Math.round(value*1.4));
