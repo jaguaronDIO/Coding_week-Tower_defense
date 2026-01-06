@@ -54,14 +54,14 @@ class DatabaseTest {
 
     @Test
     void testPlayer() throws SQLException {
-        String url = "dungeon.db";
+        String url = "dungeon_player.db";
 
         db.newConnection(url);
         db.createTablePlayers();
         db.addPlayer(1, "Pablo", "mpd14", "belebele");
         db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
-        Statement stmt3 = db.createStatement(db.getConnection());
-        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM players");
+        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM players");
+        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM players");
         while (resultSet.next()) {
             System.out.println(resultSet.getString("username"));
         }
@@ -71,7 +71,7 @@ class DatabaseTest {
 
     @Test
     void testGames() throws SQLException {
-        String url = "dungeon.db";
+        String url = "dungeon_game.db";
         db.newConnection(url);
 
         db.createTableGames();
@@ -79,8 +79,8 @@ class DatabaseTest {
         db.addGame("lkd8", 62, 20, 4, 1);
         db.addGame("jdgr", 82, 360, 3, 2);
 
-        Statement stmt3 = db.createStatement(db.getConnection());
-        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM games");
+        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM games");
+        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM games");
         while (resultSet.next()) {
             System.out.println(resultSet.getString("score"));
         }
@@ -90,7 +90,7 @@ class DatabaseTest {
 
     @Test
     void testMaps() throws SQLException {
-        String url = "dungeon.db";
+        String url = "dungeon_map.db";
         db.newConnection(url);
 
         db.createTableMaps();
@@ -98,8 +98,8 @@ class DatabaseTest {
         db.addMaps("15ea", 15, 1, 1, "chips");
         db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
 
-        Statement stmt3 = db.createStatement(db.getConnection());
-        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM maps");
+        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM maps");
+        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM maps");
         while (resultSet.next()) {
             System.out.println(resultSet.getString("serialised_object"));
         }
@@ -109,7 +109,7 @@ class DatabaseTest {
 
     @Test
     void deletePlayer() throws SQLException {
-        db.newConnection("dungeon.db");
+        db.newConnection("dungeon_delete.db");
 
         db.createTablePlayers();
         db.addPlayer(1, "Pablo", "mpd14", "belebele");

@@ -37,7 +37,6 @@ public class Database {
     }
 
     public Statement createStatement(Connection connection) {
-        System.out.println("Creating statement");
         try {
             Statement statement = connection.createStatement();
             return statement;
@@ -57,9 +56,9 @@ public class Database {
         }
     }
 
-    public ResultSet executeQuerySelect(Connection connection, Statement statement, String query) throws SQLException {
+    public ResultSet executeQuerySelect(PreparedStatement statement, String query) throws SQLException {
         try {
-            ResultSet resultSet = statement.executeQuery(query);
+            var resultSet = statement.executeQuery();
             System.out.println("Query " + query + " executed successfully");
             // cannot get proper result because it depends on query
             return resultSet;
@@ -75,9 +74,7 @@ public class Database {
             System.out.println("Query " + query + " executed successfully");
             // no idea of how to get proper result because it depends on query
         } catch (SQLException e) {
-            System.out.println("aaaaaah");
             System.out.println(e.getMessage());
-            System.out.println("bbbbbbh");
         }
     }
 
@@ -149,22 +146,23 @@ public class Database {
     }
 
     public void deletePlayer(int player) throws SQLException {
-        String obtain_game = "SELECT * FROM Games WHERE player = ?";
-        Statement stmt3 = this.createStatement(this.getConnection());
-        ResultSet resultSet =  this.executeQuerySelect(this.getConnection(), stmt3, obtain_game);
+        String obtain_game = "SELECT * FROM Games WHERE player = ?;";
+        PreparedStatement stmt3 = this.getConnection().prepareStatement(obtain_game);
+        stmt3.setInt(1, player);
+        var resultSet =  this.executeQuerySelect(stmt3, obtain_game);
         while (resultSet.next()) {
-            System.out.println("aouh");
-            String delete_map = "DELETE FROM Maps WHERE game_id = ?";
+            String delete_map = "DELETE FROM Maps WHERE game_id = ?;"; //TODO : voir si c'est une concatenation ou pas ?  sur SQLite, besoin ''
             var prep_stmt = this.getConnection().prepareStatement(delete_map);
             prep_stmt.setInt(1, resultSet.getInt("game_id"));
+            System.out.println(resultSet.getString("game_id"));
             this.executeQueryUpdate(this.getConnection(), prep_stmt, delete_map);
             this.closeStatement(prep_stmt);
         }
-        String delete_game = "DELETE FROM Games WHERE player = ?";
+        String delete_game = "DELETE FROM Games WHERE player = ?;";
         var prep_del_game = this.getConnection().prepareStatement(delete_game);
         prep_del_game.setInt(1, player);
         this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
-        String delete_player = "DELETE FROM players WHERE player_id = ?";
+        String delete_player = "DELETE FROM players WHERE player_id = ?;";
         var prep_del_player = this.getConnection().prepareStatement(delete_player);
         prep_del_player.setInt(1, player);
         this.executeQueryUpdate(this.getConnection(), prep_del_player, delete_player);
