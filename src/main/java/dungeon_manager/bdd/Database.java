@@ -1,10 +1,6 @@
 package main.java.dungeon_manager.bdd;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -65,7 +61,7 @@ public class Database {
         try {
             ResultSet resultSet = statement.executeQuery(query);
             System.out.println("Query " + query + " executed successfully");
-            // no idea of how to get proper result because it depends on query
+            // cannot get proper result because it depends on query
             return resultSet;
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -79,43 +75,46 @@ public class Database {
             System.out.println("Query " + query + " executed successfully");
             // no idea of how to get proper result because it depends on query
         } catch (SQLException e) {
+            System.out.println("aaaaaah");
             System.out.println(e.getMessage());
+            System.out.println("bbbbbbh");
         }
     }
 
-    public void executeQueryUpdate(Connection connection, Statement statement, String query) throws SQLException {
+    public void executeQueryUpdate(Connection connection, PreparedStatement statement, String query) throws SQLException {
         try {
-            statement.executeUpdate(query);
+            statement.executeUpdate();
             System.out.println("Query " + query + " executed successfully");
             // no idea of how to get proper result because it depends on query
         } catch (SQLException e) {
+            System.out.println("aaaaaaah");
             System.out.println(e.getMessage());
         }
     }
 
     public void createTablePlayers() throws SQLException{
-        String player = "CREATE TABLE Players (player_id INT, username TEXT, password TEXT, serialised_session TEXT, PRIMARY KEY (player_id));";
+        String player = "CREATE TABLE IF NOT EXISTS Players (player_id INT, username TEXT, password TEXT, serialised_session TEXT, PRIMARY KEY (player_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, player);
         this.closeStatement(stmt);
     }
 
     public void createTableGames() throws SQLException {
-        String games = "CREATE TABLE Games (game_id TEXT, score INT, money INT, level INT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
+        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, score INT, money INT, level INT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, games);
         this.closeStatement(stmt);
     }
 
     public void createTableMaps() throws SQLException {
-        String maps = "CREATE TABLE Maps (game_id TEXT, num_placement INT, x INT, y INT, PRIMARY KEY (game_id, num_placement), serialised_object TEXT, FOREIGN KEY (game_id) REFERENCES Games(game_id));";
+        String maps = "CREATE TABLE IF NOT EXISTS Maps (game_id TEXT, num_placement INT, x INT, y INT, PRIMARY KEY (game_id, num_placement), serialised_object TEXT, FOREIGN KEY (game_id) REFERENCES Games(game_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, maps);
         this.closeStatement(stmt);
     }
 
     public void addPlayer(int player_id, String username, String password, String serialised_session) throws SQLException {
-        String adder = "INSERT INTO players VALUES (? INT, ? TEXT, ? TEXT, ? TEXT)";
+        String adder = "INSERT INTO players(player_id, username, password, serialised_session) VALUES (?, ?, ?, ?)";
         var stmt2 = this.getConnection().prepareStatement(adder);
         stmt2.setDouble(1, player_id);
         stmt2.setString(2, username);
@@ -147,5 +146,28 @@ public class Database {
         stmt.setString(5, serialised_object);
         this.executeQueryUpdate(this.getConnection(), stmt, adder);
         this.closeStatement(stmt);
+    }
+
+    public void deletePlayer(int player) throws SQLException {
+        String obtain_game = "SELECT * FROM Games WHERE player_id = ?";
+        Statement stmt3 = this.createStatement(this.getConnection());
+        ResultSet resultSet =  this.executeQuerySelect(this.getConnection(), stmt3, obtain_game);
+        while (resultSet.next()) {
+            String delete_map = "DELETE FROM Maps WHERE game_id = ?";
+            var prep_stmt = this.getConnection().prepareStatement(delete_map);
+            prep_stmt.setInt(1, resultSet.getInt("game_id"));
+            this.executeQueryUpdate(this.getConnection(), prep_stmt, delete_map);
+            this.closeStatement(prep_stmt);
+        }
+        String delete_game = "DELETE FROM Games WHERE player_id = ?";
+        var prep_del_game = this.getConnection().prepareStatement(delete_game);
+        prep_del_game.setInt(1, player);
+        this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
+        String delete_player = "DELETE FROM players WHERE player_id = ?";
+        var prep_del_player = this.getConnection().prepareStatement(delete_player);
+        prep_del_player.setInt(1, player);
+        this.executeQueryUpdate(this.getConnection(), prep_del_player, delete_player);
+        this.closeStatement(prep_del_player);
+        this.closeStatement(prep_del_game);
     }
 }

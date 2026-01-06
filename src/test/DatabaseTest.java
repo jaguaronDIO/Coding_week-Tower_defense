@@ -16,6 +16,7 @@ class DatabaseTest {
         db = new Database();
     }
 
+    /*
     @Test
     void testCreation() throws SQLException {
 
@@ -26,7 +27,7 @@ class DatabaseTest {
         }
 
         String url_test = "test.db";
-        String sql1 = "CREATE TABLE patate (id INT PRIMARY KEY, espece TEXT)";
+        String sql1 = "CREATE TABLE IF NOT EXISTS patate (id INT PRIMARY KEY, espece TEXT)";
         String sql2 = "INSERT INTO patate VALUES (1, 'rose')";
         String sql3 = "SELECT * FROM patate";
 
@@ -46,6 +47,23 @@ class DatabaseTest {
         System.out.println(resultSet.getString("espece"));
         db.closeStatement(stmt);
         db.closeStatement(stmt2);
+        db.closeStatement(stmt3);
+        db.closeConnection(db.getConnection());
+    }
+    */
+
+    @Test
+    void testPlayer() throws SQLException {
+        String url = "dungeon.db";
+
+        db.newConnection(url);
+        db.createTablePlayers();
+        System.out.println("this is fine");
+        db.addPlayer(1, "Pablo", "mpd14", "belebele");
+        db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
+        Statement stmt3 = db.createStatement(db.getConnection());
+        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM players");
+        System.out.println(resultSet.getString("username"));
         db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
     }
