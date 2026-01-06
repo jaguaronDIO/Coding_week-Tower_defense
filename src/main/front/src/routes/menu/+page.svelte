@@ -8,16 +8,19 @@
     level: 5
   };
 
+  function gotoTutorial(){
+    goto("/tutorial")
+  }
   function gotoselectLevel() {
     goto("/level_selection");
   }
 
   function sandboxGame(){
-    alert("sandbox game lauched")
+    alert("sandbox game lauched");
   }
 
   function endlessGame(){
-    alert("endless game lauched")
+    alert("endless game lauched");
   }
 
   function manageAccount() {
@@ -53,7 +56,6 @@
     width: 220px;
   }
 
-  /* Button already themed globally in app.css, can override locally if needed */
 </style>
 
 <div class="menu-container">
@@ -61,9 +63,10 @@
   <div class="user-info">Level: {user.level}</div>
 
   <div class="menu-buttons">
-    <button on:click={gotoselectLevel}> History Mode </button>
-    <button on:click={sandboxGame}> Sandbox Mode </button>
-    <button on:click={endlessGame}> Endless Mode </button>
+    <button on:click={gotoTutorial}>Tutorial </button>
+    <button on:click={gotoselectLevel}>History Mode </button>
+    <button on:click={sandboxGame}>Sandbox Mode </button>
+    <button on:click={endlessGame}>Endless Mode </button>
     <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
   </div>
