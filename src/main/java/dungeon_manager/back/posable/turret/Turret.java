@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.bdd.game.posable.turret;
+package main.java.dungeon_manager.back.posable.turret;
 
-import main.java.dungeon_manager.bdd.game.posable.Posable;
+import main.java.dungeon_manager.back.posable.Posable;
 
 public abstract class Turret extends Posable {
 

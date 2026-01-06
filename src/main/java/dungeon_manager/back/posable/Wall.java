@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.bdd.game.posable;
+package main.java.dungeon_manager.back.posable;
 
 public class Wall extends Posable {
 

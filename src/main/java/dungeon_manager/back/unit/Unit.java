@@ -1,6 +1,4 @@
-package main.java.dungeon_manager.bdd.game;
-
-import java.util.List;
+package main.java.dungeon_manager.back.unit;
 
 public abstract class Unit {
 

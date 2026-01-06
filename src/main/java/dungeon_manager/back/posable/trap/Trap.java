@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.bdd.game.posable.trap;
+package main.java.dungeon_manager.back.posable.trap;
 
-import main.java.dungeon_manager.bdd.game.posable.Posable;
+import main.java.dungeon_manager.back.posable.Posable;
 
 public abstract class Trap extends Posable {
 

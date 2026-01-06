@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.bdd.game.posable.trap;
+package main.java.dungeon_manager.back.posable.trap;
 
 public class SpikeTrap extends Trap{
 

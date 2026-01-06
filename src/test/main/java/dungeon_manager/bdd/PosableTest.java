@@ -1,9 +1,9 @@
 package test.main.java.dungeon_manager.bdd;
 
-import main.java.dungeon_manager.bdd.game.Corpo;
-import main.java.dungeon_manager.bdd.game.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.bdd.game.posable.Wall;
-import main.java.dungeon_manager.bdd.game.posable.trap.SpikeTrap;
+import main.java.dungeon_manager.back.unit.Corpo;
+import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

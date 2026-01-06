@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.bdd.game;
+package main.java.dungeon_manager.back.unit;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.bdd.game.posable.turret;
+package main.java.dungeon_manager.back.posable.turret;
 
-public class MachineGunTurret extends Turret{
+public class MachineGunTurret extends Turret {
 
     public MachineGunTurret(){
         this.damage = 50;
