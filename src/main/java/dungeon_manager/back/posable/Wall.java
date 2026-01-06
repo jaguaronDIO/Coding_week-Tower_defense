@@ -12,7 +12,7 @@ public class Wall extends Posable {
     }
 
     @Override
-    public int level_up() {
+    public int upgrade() {
         return 0;
     }
 

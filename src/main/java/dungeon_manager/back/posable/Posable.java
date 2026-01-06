@@ -8,7 +8,7 @@ public abstract class Posable {
 
     public abstract int sell();
 
-    public abstract int level_up();
+    public abstract int upgrade();
 
     public abstract boolean crossable();
 

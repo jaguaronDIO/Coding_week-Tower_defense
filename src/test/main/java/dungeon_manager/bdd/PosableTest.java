@@ -49,6 +49,6 @@ class PosableTest {
         assertEquals(9, spikeTrap.sell(), "La vente du piège devrait rapporter 9 (60% de 15)");
 
         // Prix d'amélioration (140% de 15 = 21)
-        assertEquals(21, spikeTrap.level_up(), "L'amélioration du piège devrait coûter 21 (140% de 15)");
+        assertEquals(21, spikeTrap.upgrade(), "L'amélioration du piège devrait coûter 21 (140% de 15)");
     }
 }
