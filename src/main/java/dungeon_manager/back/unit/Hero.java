@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.unit;
 
+import main.java.dungeon_manager.front.Drawer;
+
 import java.util.List;
 
 public abstract class Hero extends Unit{
@@ -16,11 +18,11 @@ public abstract class Hero extends Unit{
         return damageToBase;
     }
 
-    public List<int[]> getPositions() {
+    public List<int[]> getMouvements() {
         return movements;
     }
 
-    public void setPosition(List<int[]> movements) {
+    public void setMouvements(List<int[]> movements) {
         this.movements = movements;
     }
 
@@ -36,4 +38,6 @@ public abstract class Hero extends Unit{
     public int get_damage() {
         return damage;
     }
+
+    public abstract void accept(Drawer drawer);
 }

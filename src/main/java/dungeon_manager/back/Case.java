@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back;
 
+import main.java.dungeon_manager.back.posable.Posable;
+
 public class Case {
     private Posable pos;
     private boolean constructible;

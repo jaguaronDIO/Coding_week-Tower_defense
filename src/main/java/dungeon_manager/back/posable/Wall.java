@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.posable;
 
+import main.java.dungeon_manager.front.Drawer;
+
 public class Wall extends Posable {
 
     public Wall() {
@@ -24,5 +26,10 @@ public class Wall extends Posable {
     @Override
     public boolean walkable() {
         return false;
+    }
+
+    @Override
+    public void accept(Drawer drawer) {
+        drawer.drawWall(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
 }

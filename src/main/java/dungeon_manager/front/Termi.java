@@ -6,6 +6,11 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import main.java.dungeon_manager.back.posable.Objective;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
+import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
+import main.java.dungeon_manager.back.unit.Corpo;
 
 import java.io.IOException;
 
@@ -23,12 +28,24 @@ public class Termi {
 
             //Et là on initialise un drawer, qui s'occupera de dessiner ce qu'il faut
             Drawer drawer = new Drawer();
+            drawer.s = screen;
 
             //Ici, il faudrait initialiser le jeu
 
+            // init de tests...
+            Wall wall = new Wall();
+            wall.setPosition(new int[]{1,3});
 
+            Objective objective = new Objective("Waaaaaah");
+            objective.setPosition(new int[]{2,9});
 
+            MachineGunTurret machineGunTurret = new MachineGunTurret();
+            machineGunTurret.setPosition(new int[]{7,3});
 
+            SpikeTrap spikeTrap = new SpikeTrap();
+            spikeTrap.setPosition(new int[]{10,10});
+
+            Corpo corpo = new Corpo("Bob", new int[]{9,9});
 
             while (keepRunning) {
 
@@ -52,7 +69,13 @@ public class Termi {
                 screen.clear(); // Puis, on vide l'écran virtuel
 
                 // Ensuite, l'on dessine
-                drawer.draw(screen,0,0,null);
+                //Game.accept(drawer)
+                wall.accept(drawer);
+                objective.accept(drawer);
+                machineGunTurret.accept(drawer);
+                spikeTrap.accept(drawer);
+                corpo.accept(drawer);
+
 
 
                 screen.refresh();
