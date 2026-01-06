@@ -58,13 +58,73 @@ class DatabaseTest {
 
         db.newConnection(url);
         db.createTablePlayers();
-        System.out.println("this is fine");
         db.addPlayer(1, "Pablo", "mpd14", "belebele");
         db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
         Statement stmt3 = db.createStatement(db.getConnection());
         ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM players");
-        System.out.println(resultSet.getString("username"));
+        while (resultSet.next()) {
+            System.out.println(resultSet.getString("username"));
+        }
         db.closeStatement(stmt3);
+        db.closeConnection(db.getConnection());
+    }
+
+    @Test
+    void testGames() throws SQLException {
+        String url = "dungeon.db";
+        db.newConnection(url);
+
+        db.createTableGames();
+        db.addGame("ex45", 12, 60, 2, 1);
+        db.addGame("lkd8", 62, 20, 4, 1);
+        db.addGame("jdgr", 82, 360, 3, 2);
+
+        Statement stmt3 = db.createStatement(db.getConnection());
+        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM games");
+        while (resultSet.next()) {
+            System.out.println(resultSet.getString("score"));
+        }
+        db.closeStatement(stmt3);
+        db.closeConnection(db.getConnection());
+    }
+
+    @Test
+    void testMaps() throws SQLException {
+        String url = "dungeon.db";
+        db.newConnection(url);
+
+        db.createTableMaps();
+        db.addMaps("lkd8", 3, 12, 18, "aouh");
+        db.addMaps("15ea", 15, 1, 1, "chips");
+        db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
+
+        Statement stmt3 = db.createStatement(db.getConnection());
+        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, "SELECT * FROM maps");
+        while (resultSet.next()) {
+            System.out.println(resultSet.getString("serialised_object"));
+        }
+        db.closeStatement(stmt3);
+        db.closeConnection(db.getConnection());
+    }
+
+    @Test
+    void deletePlayer() throws SQLException {
+        db.newConnection("dungeon.db");
+
+        db.createTablePlayers();
+        db.addPlayer(1, "Pablo", "mpd14", "belebele");
+        db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
+        db.createTableGames();
+        db.addGame("ex45", 12, 60, 2, 1);
+        db.addGame("lkd8", 62, 20, 4, 1);
+        db.addGame("jdgr", 82, 360, 3, 2);
+        db.createTableMaps();
+        db.addMaps("lkd8", 3, 12, 18, "aouh");
+        db.addMaps("15ea", 15, 1, 1, "chips");
+        db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
+
+        db.deletePlayer(1);
+
         db.closeConnection(db.getConnection());
     }
 }

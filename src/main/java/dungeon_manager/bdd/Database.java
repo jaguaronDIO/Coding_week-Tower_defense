@@ -107,7 +107,7 @@ public class Database {
     }
 
     public void createTableMaps() throws SQLException {
-        String maps = "CREATE TABLE IF NOT EXISTS Maps (game_id TEXT, num_placement INT, x INT, y INT, PRIMARY KEY (game_id, num_placement), serialised_object TEXT, FOREIGN KEY (game_id) REFERENCES Games(game_id));";
+        String maps = "CREATE TABLE IF NOT EXISTS Maps (game_id TEXT, num_placement INT, x INT, y INT, serialised_object TEXT, FOREIGN KEY (game_id) REFERENCES Games(game_id), PRIMARY KEY (game_id, num_placement));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, maps);
         this.closeStatement(stmt);
@@ -125,7 +125,7 @@ public class Database {
     }
 
     public void addGame(String game_id, int score, int money, int level, int player) throws SQLException {
-        String adder = "INSERT INTO Games VALUES (? TEXT, ? INT, ? INT, ? INT, ? INT)";
+        String adder = "INSERT INTO Games(game_id, score, money, level, player) VALUES (?, ?, ?, ?, ?)";
         var stmt = this.getConnection().prepareStatement(adder);
         stmt.setString(1, game_id);
         stmt.setInt(2, score);
@@ -137,7 +137,7 @@ public class Database {
     }
 
     public void addMaps(String game_id, int num_placement, int x, int y, String serialised_object) throws SQLException {
-        String adder = "INSERT INTO Maps VALUES (? TEXT, ? INT, ? INT, ? INT, ? TEXT)";
+        String adder = "INSERT INTO Maps(game_id, num_placement, x, y, serialised_object) VALUES (?, ?, ?, ?, ?)";
         var stmt = this.getConnection().prepareStatement(adder);
         stmt.setString(1, game_id);
         stmt.setInt(2, num_placement);
@@ -149,17 +149,18 @@ public class Database {
     }
 
     public void deletePlayer(int player) throws SQLException {
-        String obtain_game = "SELECT * FROM Games WHERE player_id = ?";
+        String obtain_game = "SELECT * FROM Games WHERE player = ?";
         Statement stmt3 = this.createStatement(this.getConnection());
         ResultSet resultSet =  this.executeQuerySelect(this.getConnection(), stmt3, obtain_game);
         while (resultSet.next()) {
+            System.out.println("aouh");
             String delete_map = "DELETE FROM Maps WHERE game_id = ?";
             var prep_stmt = this.getConnection().prepareStatement(delete_map);
             prep_stmt.setInt(1, resultSet.getInt("game_id"));
             this.executeQueryUpdate(this.getConnection(), prep_stmt, delete_map);
             this.closeStatement(prep_stmt);
         }
-        String delete_game = "DELETE FROM Games WHERE player_id = ?";
+        String delete_game = "DELETE FROM Games WHERE player = ?";
         var prep_del_game = this.getConnection().prepareStatement(delete_game);
         prep_del_game.setInt(1, player);
         this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
