@@ -1,0 +1,23 @@
+package main.java.dungeon_manager.bdd.game.posable.turret;
+
+public class MachineGunTurret extends Turret{
+
+    public MachineGunTurret(){
+        this.damage = 50;
+        this.attackCooldown = 20;
+        this.range = 10;
+        super.value = 15;
+    }
+
+    @Override
+    public int sell() {
+        return (int) (super.value*0.8);
+    }
+
+    @Override
+    public int level_up() {
+        this.damage = (int) (damage*1.2);
+        this.attackCooldown = (int) (attackCooldown*0.8);
+        return (int) (value*1.4);
+    }
+}

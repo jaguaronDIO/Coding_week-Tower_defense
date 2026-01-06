@@ -1,0 +1,68 @@
+package main.java.dungeon_manager.bdd.game;
+
+import java.util.List;
+
+public abstract class Unit {
+
+    protected String type;
+    protected int []position;
+    protected int health;
+    protected int damage;
+    protected int depCooldown;
+    protected int range;
+    protected boolean inCombat;
+
+    public Unit(String type, int[] position) {
+        
+        this.type = type;
+        this.position = position;
+    }
+
+    public boolean isInCombat() {
+        return inCombat;
+    }
+
+    public void setInCombat(boolean inCombat) {
+        this.inCombat = inCombat;
+    }
+
+    public void setDepCooldown(int depCooldown) {
+        this.depCooldown = depCooldown;
+    }
+
+    public int getDepCooldown() {
+        return depCooldown;
+    }
+
+    public void setRange(int range) {
+        this.range = range;
+    }
+
+    public int getRange() {
+        return range;
+    }
+
+    public abstract int get_damage();
+
+    public void setDamage(int damage) {
+        this.damage = damage;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    public void move(int direction){
+        switch (direction){
+            case 0: position[0]--; break;
+            case 1: position[0]++; break;
+            case 2: position[1]--; break;
+            case 3: position[1]++; break;
+        }
+    }
+
+}
