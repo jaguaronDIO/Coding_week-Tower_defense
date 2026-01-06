@@ -46,32 +46,12 @@
     z-index: -1;
     filter: blur(12px);
   }
-
-  h1 {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 1.6rem;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 10px rgba(45, 226, 230, 0.8);
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  li button {
-    width: 100%;
-  }
 </style>
 
 <div class="container">
   <div class="levels-box">
     <h1>Select Level</h1>
+    <a href="/menu"> Go back to menu </a>
 
     <ul>
       {#each levels as level}
