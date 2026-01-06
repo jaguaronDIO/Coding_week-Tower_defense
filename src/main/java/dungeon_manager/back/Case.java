@@ -3,6 +3,8 @@ import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 
+import main.java.dungeon_manager.back.posable.Posable;
+
 public class Case {
     private Posable pos;
     private boolean constructible;
