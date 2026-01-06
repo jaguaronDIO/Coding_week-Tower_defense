@@ -4,6 +4,7 @@
 
 <style>
   .container {
+    text-align: center;
     min-height: 100vh;
     padding: 3rem 2rem;
     display: flex;

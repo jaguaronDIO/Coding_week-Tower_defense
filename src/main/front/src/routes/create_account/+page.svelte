@@ -28,6 +28,7 @@
 
 <style>
   .container {
+    text-align: center;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -104,5 +105,6 @@
     <input type="password" placeholder="Confirm Password" bind:value={confirmPassword} />
 
     <button on:click={handleSignup}>Sign Up</button>
+    <a href="/">I already have an account</a>
   </div>
 </div>
