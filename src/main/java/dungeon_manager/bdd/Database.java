@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 public class Database {
     private Connection connection;
 
@@ -18,14 +20,12 @@ public class Database {
         try {
             this.connection = DriverManager.getConnection(url_name);
             System.out.println("Connected to " + url_name);
-            System.out.println(connection);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
     }
 
     public Connection getConnection() {
-        System.out.println(connection.toString());
         return connection;
     }
 
@@ -44,12 +44,9 @@ public class Database {
         System.out.println("Creating statement");
         try {
             Statement statement = connection.createStatement();
-            System.out.println("Statement created");
             return statement;
         } catch (SQLException e) {
-            System.out.println("noooooooo");
             System.out.println(e.getMessage());
-            System.out.println("ok");
             return null;
         }
     }
@@ -86,15 +83,69 @@ public class Database {
         }
     }
 
-    public ResultSet executeQueryUpdate(Connection connection, Statement statement, String query) throws SQLException {
+    public void executeQueryUpdate(Connection connection, Statement statement, String query) throws SQLException {
         try {
-            ResultSet resultSet = statement.executeQuery(query);
+            statement.executeUpdate(query);
             System.out.println("Query " + query + " executed successfully");
             // no idea of how to get proper result because it depends on query
-            return resultSet;
         } catch (SQLException e) {
             System.out.println(e.getMessage());
-            return null;
         }
+    }
+
+    public void createTablePlayers() throws SQLException{
+        String player = "CREATE TABLE Players (player_id INT, username TEXT, password TEXT, serialised_session TEXT, PRIMARY KEY (player_id));";
+        Statement stmt = this.createStatement(this.getConnection());
+        this.executeQueryCreate(this.getConnection(), stmt, player);
+        this.closeStatement(stmt);
+    }
+
+    public void createTableGames() throws SQLException {
+        String games = "CREATE TABLE Games (game_id TEXT, score INT, money INT, level INT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
+        Statement stmt = this.createStatement(this.getConnection());
+        this.executeQueryCreate(this.getConnection(), stmt, games);
+        this.closeStatement(stmt);
+    }
+
+    public void createTableMaps() throws SQLException {
+        String maps = "CREATE TABLE Maps (game_id TEXT, num_placement INT, x INT, y INT, PRIMARY KEY (game_id, num_placement), serialised_object TEXT, FOREIGN KEY (game_id) REFERENCES Games(game_id));";
+        Statement stmt = this.createStatement(this.getConnection());
+        this.executeQueryCreate(this.getConnection(), stmt, maps);
+        this.closeStatement(stmt);
+    }
+
+    public void addPlayer(int player_id, String username, String password, String serialised_session) throws SQLException {
+        String adder = "INSERT INTO players VALUES (? INT, ? TEXT, ? TEXT, ? TEXT)";
+        var stmt2 = this.getConnection().prepareStatement(adder);
+        stmt2.setDouble(1, player_id);
+        stmt2.setString(2, username);
+        stmt2.setString(3, password); //TODO : hacher les mots de passe !
+        stmt2.setString(4, serialised_session);
+        this.executeQueryUpdate(this.getConnection(), stmt2, adder);
+        this.closeStatement(stmt2);
+    }
+
+    public void addGame(String game_id, int score, int money, int level, int player) throws SQLException {
+        String adder = "INSERT INTO Games VALUES (? TEXT, ? INT, ? INT, ? INT, ? INT)";
+        var stmt = this.getConnection().prepareStatement(adder);
+        stmt.setString(1, game_id);
+        stmt.setInt(2, score);
+        stmt.setInt(3, money);
+        stmt.setInt(4, level);
+        stmt.setInt(5, player);
+        this.executeQueryUpdate(this.getConnection(), stmt, adder);
+        this.closeStatement(stmt);
+    }
+
+    public void addMaps(String game_id, int num_placement, int x, int y, String serialised_object) throws SQLException {
+        String adder = "INSERT INTO Maps VALUES (? TEXT, ? INT, ? INT, ? INT, ? TEXT)";
+        var stmt = this.getConnection().prepareStatement(adder);
+        stmt.setString(1, game_id);
+        stmt.setInt(2, num_placement);
+        stmt.setInt(3, x);
+        stmt.setInt(4, y);
+        stmt.setString(5, serialised_object);
+        this.executeQueryUpdate(this.getConnection(), stmt, adder);
+        this.closeStatement(stmt);
     }
 }

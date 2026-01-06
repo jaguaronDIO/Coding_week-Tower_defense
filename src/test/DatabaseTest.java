@@ -37,12 +37,16 @@ class DatabaseTest {
         db.executeQueryCreate(db.getConnection(), stmt, sql1);
         Statement stmt2 = db.createStatement(db.getConnection());
         assertNotNull(stmt2);
-        stmt2.executeUpdate(sql2);
+        db.executeQueryUpdate(db.getConnection(), stmt2, sql2);
         Statement stmt3 = db.createStatement(db.getConnection());
         assertNotNull(stmt3);
         ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, sql3);
         assertNotNull(resultSet);
+        System.out.println(resultSet.getInt("id"));
+        System.out.println(resultSet.getString("espece"));
         db.closeStatement(stmt);
+        db.closeStatement(stmt2);
+        db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
     }
 }
