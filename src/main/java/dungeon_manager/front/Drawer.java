@@ -1,0 +1,112 @@
+package main.java.dungeon_manager.front;
+
+import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.screen.Screen;
+import main.java.dungeon_manager.back.posable.Objective;
+import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
+import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
+import main.java.dungeon_manager.back.unit.Corpo;
+
+public class Drawer implements DrawerVisitor{
+
+    public Screen s;
+
+    //Note : Objectif : faire de la surcharge pour ne jamais utilisé qu'une seule méthode draw, qui draw ce qu'on veut.
+
+    /* TODO
+    - DONE reflechir a comment faire les fonctions pour dessiner les instances precises (ex : posable.piege.pic doit etre dessine differement de posable.mur)
+    - DONE faire le code precis dans les cas donnes (mur, heros, null, tourelle, entree, objectif) 5*5
+    murs (###, ###, ###), tourelle (###, #@#, ###), entree (~~~, ( ), ~~~), objectif ($$$, $$$, $$$), heros (*)
+    - les cases sont en x par x, faire attention aux differentes tailles d'objets, pas a cheval sur les cases
+    - possibilite de preselection de pose, mis de couleur differente
+    - clignotage quand personnages blesses
+    - truc qui appelle les drawers sur les differentes classes
+     */
+
+    /* en cours de pensees
+    - utilisation du pattern Visitor :
+        - DONE  rajout de la méthode accept(v:Visitor) à Posable
+        - DONE rajouter les details quand accept pour chaque sous-classe (detail du dessin) dans Drawer
+        - DONE creer l'interface Visitor, qui a acces a Posable, aux Mobs et aux Visitors concrets
+        - DONE creer les Visitors concrets (Drawer deja creer), qui appellent visit() et qui connait le client Termi
+        - Posable connait Termi ? Non, surtout pas !
+     */
+
+    //public void draw(Screen s, int i, int j, Hero h)
+
+    @Override
+    public void drawCorpo(Corpo corpo, int i, int j) {
+        // corpo is C
+        s.setCharacter(i, j, new TextCharacter('C'));
+    }
+
+    @Override
+    public void drawWall(Wall wall, int i, int j) {
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+            }
+        }
+    }
+
+    @Override
+    public void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j) {
+        // spike is *
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('*'));
+            }
+        }
+    }
+
+    @Override
+    public void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j) {
+        // machine gun turret is
+        /*
+        #####
+        #@@@#
+        #@@@#
+        #@@@#
+        #####
+         */
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k=0; k<3; k=k+1) {
+            for (int l=0; l<3; l=l+1) {
+                s.setCharacter(i+k+1, j+l+1, new TextCharacter('@'));
+            }
+        }
+        s.setCharacter(i+2, j+2, new TextCharacter('@'));
+
+    }
+
+    @Override
+    public void drawObjective(Objective objective, int i, int j) {
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('$'));
+            }
+        }
+
+    }
+
+    /*
+    @Override
+    public void drawGame(Game game){
+        //map, liste hero, liste de posables
+        for (Posable posable:la liste de posables) {
+            posable.accept(this)
+        }
+
+        for (Hero hero, liste de heros) {
+            hero.accept()
+        }
+    }
+     */
+}
