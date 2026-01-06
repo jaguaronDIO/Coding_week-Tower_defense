@@ -1,4 +1,7 @@
 package main.java.dungeon_manager.back;
+import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.turret.Turret;
 
 public class Case {
     private Posable pos;
@@ -6,7 +9,7 @@ public class Case {
 
     public Case() {
         this.pos = null;
-        this.constructible = false;
+        this.constructible = true;
     }
 
     public void setPos(Posable pos) {
@@ -27,18 +30,28 @@ public class Case {
 
     //Note : construire ne coûte pas directement d'argent, l'argent n'est retiré que si on a réussi à construire et sera calculer à ce moment-là.
     public boolean construct(Posable pos) {
-        if (this.pos == null && this.constructible) {
+        if (this.pos == null && this.constructible && pos != null && !(pos instanceof Turret)) {
+            this.pos = pos;
+            return true;
+        } else if (this.pos instanceof Wall && this.constructible && pos instanceof Turret) {
             this.pos = pos;
             return true;
         }
         return false;
     }
 
-    //Note : sell nous redonnes l'argent, -1 signifie qu'on a pas pu vendre ; TODO les calculs seront crées après les posable
+
     public int sell() {
-        if (this.pos != null && this.constructible) { //TODO : rajouter un posable.getValue > -1 sinon le posable n'est pas vendable
-            this.pos = null;
-            return 0;
+        if (this.pos != null && this.constructible) {
+            int value = this.pos.sell();
+            if (value > -1) {
+                if(this.pos instanceof Turret) {
+                    this.pos = new Wall();
+                } else {
+                    this.pos = null;
+                }
+                return value;
+            }
         }
         return -1;
     }
@@ -48,13 +61,17 @@ public class Case {
     }
 
     public boolean isCrossable(){
-        //Note : TODO quand on aura les posable précis
-        return true;
+        //TODO : Comportement temporaire
+        if (this.pos == null) {
+            return true;
+        }
+        return pos.walkable();
     }
 
     public boolean isWalkable(){
-        //Note : TODO quand on aura les posable précis
-        //Note : permet de différencier des chemins où l'on peut voler dessus
-        return true;
+        if (this.pos == null) {
+            return true;
+        }
+        return pos.walkable();
     }
 }
