@@ -21,7 +21,7 @@ class PosableTest {
         mgt = new MachineGunTurret();
         wall = new Wall();
         spikeTrap = new SpikeTrap();
-        yohvann = new Corpo("enemy", 0, 0);
+        yohvann = new Corpo("enemy", new int[]{0,0});
     }
 
     @Test
