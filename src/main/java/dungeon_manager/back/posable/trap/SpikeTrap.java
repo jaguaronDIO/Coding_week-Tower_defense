@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.posable.trap;
 
+import main.java.dungeon_manager.front.Drawer;
+
 public class SpikeTrap extends Trap{
 
     private int cooldown;
@@ -31,4 +33,10 @@ public class SpikeTrap extends Trap{
     public int getCooldown() {
         return cooldown;
     }
+
+    @Override
+    public void accept(Drawer drawer) {
+        drawer.drawSpikeTrap(this, this.getPosition()[0] ,this.getPosition()[1]);
+    }
+
 }

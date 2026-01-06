@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.posable.turret;
 
+import main.java.dungeon_manager.front.Drawer;
+
 public class MachineGunTurret extends Turret {
 
     public MachineGunTurret(){
@@ -21,4 +23,10 @@ public class MachineGunTurret extends Turret {
         this.attackCooldown = (int) (attackCooldown*0.8);
         return (int) (value*1.4);
     }
+
+    @Override
+    public void accept(Drawer drawer) {
+        drawer.drawMachineGunTurret(this, this.getPosition()[0] ,this.getPosition()[1]);
+    }
+
 }
