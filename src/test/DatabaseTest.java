@@ -26,14 +26,21 @@ class DatabaseTest {
         }
 
         String url_test = "test.db";
-        String sql = "SELECT * FROM patate";
+        String sql1 = "CREATE TABLE patate (id INT PRIMARY KEY, espece TEXT)";
+        String sql2 = "INSERT INTO patate VALUES (1, 'rose')";
+        String sql3 = "SELECT * FROM patate";
 
         db.newConnection(url_test);
         assertNotNull(db.getConnection());
         Statement stmt = db.createStatement(db.getConnection());
-        assertNotNull(db.getConnection());
         assertNotNull(stmt);
-        ResultSet resultSet =  db.executeQuery(db.getConnection(), stmt, sql);
+        db.executeQueryCreate(db.getConnection(), stmt, sql1);
+        Statement stmt2 = db.createStatement(db.getConnection());
+        assertNotNull(stmt2);
+        stmt2.executeUpdate(sql2);
+        Statement stmt3 = db.createStatement(db.getConnection());
+        assertNotNull(stmt3);
+        ResultSet resultSet =  db.executeQuerySelect(db.getConnection(), stmt3, sql3);
         assertNotNull(resultSet);
         db.closeStatement(stmt);
         db.closeConnection(db.getConnection());

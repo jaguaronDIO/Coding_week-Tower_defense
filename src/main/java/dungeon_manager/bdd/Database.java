@@ -64,7 +64,29 @@ public class Database {
         }
     }
 
-    public ResultSet executeQuery(Connection connection, Statement statement, String query) throws SQLException {
+    public ResultSet executeQuerySelect(Connection connection, Statement statement, String query) throws SQLException {
+        try {
+            ResultSet resultSet = statement.executeQuery(query);
+            System.out.println("Query " + query + " executed successfully");
+            // no idea of how to get proper result because it depends on query
+            return resultSet;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
+    }
+
+    public void executeQueryCreate(Connection connection, Statement statement, String query) throws SQLException {
+        try {
+            statement.executeQuery(query);
+            System.out.println("Query " + query + " executed successfully");
+            // no idea of how to get proper result because it depends on query
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public ResultSet executeQueryUpdate(Connection connection, Statement statement, String query) throws SQLException {
         try {
             ResultSet resultSet = statement.executeQuery(query);
             System.out.println("Query " + query + " executed successfully");
