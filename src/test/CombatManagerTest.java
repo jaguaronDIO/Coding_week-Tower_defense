@@ -24,13 +24,15 @@ class CombatManagerTest {
         heroes = new ArrayList<>();
         Turret turret1 = new MachineGunTurret(3);
         turret1.setPosition(new int[]{0,0});
+        turret1.setActive(true);
         turrets.add(turret1);
         Turret turret2 = new MachineGunTurret(3);
         turret2.setPosition(new int[]{5,5});
+        turret2.setActive(true);
         turrets.add(turret2);
         Hero hero1 = new Corpo("BlanpainBatard",new int[]{0,0});
         heroes.add(hero1);
-        Hero hero2 = new Corpo("BlanpainBatard",new int[]{40,40});
+        Hero hero2 = new Corpo("BlanpainBatard",new int[]{40,40}); // en petites cases
         heroes.add(hero2);
         for(Turret turret : turrets){
             combat_manager.add(turret);
@@ -83,13 +85,53 @@ class CombatManagerTest {
     }
 
     @Test
-    void test_affect_and_liberate(){
+    void test_affect_and_liberate_force_free(){
         combat_manager.affect(turrets.getFirst(),heroes.get(1));
         assertEquals(1,combat_manager.get_vacant_turrets().size());
         assertEquals(1,combat_manager.get_vacant_heroes().size());
         combat_manager.liberate();
-
-
+        assertEquals(1, combat_manager.get_vacant_turrets().size());
+        assertEquals(1, combat_manager.get_vacant_heroes().size());
     }
 
+    @Test
+    void test_affect_and_liberate_free_free() {
+        combat_manager.affect_all();
+        assertEquals(1,combat_manager.get_vacant_turrets().size());
+        assertEquals(1,combat_manager.get_vacant_heroes().size());
+        combat_manager.liberate();
+        assertEquals(1, combat_manager.get_vacant_turrets().size());
+        assertEquals(1, combat_manager.get_vacant_heroes().size());
+    }
+
+    // faire un liberate force sur affect simple
+    // faire force sur force
+
+    @Test
+    void test_affect_and_liberate_free_force() {
+        combat_manager.affect_all();
+        assertEquals(1,combat_manager.get_vacant_turrets().size());
+        assertEquals(1,combat_manager.get_vacant_heroes().size());
+        combat_manager.liberate(heroes.get(0));
+        assertEquals(2, combat_manager.get_vacant_turrets().size());
+        assertEquals(2, combat_manager.get_vacant_heroes().size());
+    }
+
+    @Test
+    void test_affect_and_liberate_force_force() {
+        combat_manager.affect(turrets.getFirst(),heroes.get(1));
+        assertEquals(1,combat_manager.get_vacant_turrets().size());
+        assertEquals(1,combat_manager.get_vacant_heroes().size());
+        combat_manager.liberate(heroes.get(1));
+        assertEquals(2, combat_manager.get_vacant_turrets().size());
+        assertEquals(2, combat_manager.get_vacant_heroes().size());
+    }
+
+    // TODO
+    // liberate fait 2 choses
+    // libere les batailles -> qui doivent etre liberees et forcer la libarartion
+    // libere (bataill = shoot), on remet dans vacant ssi non null ni vendi (tourelle)
+    // hero ssi non null ni mort
+    // s'applique a tous les elements, si precises shoot juste le shoot (forced a false)
+    // si que tourelle, juste cette tourelle la specifiquement (force a true), meme chose avec le hero
 }
