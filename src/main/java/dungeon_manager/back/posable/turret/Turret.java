@@ -5,10 +5,10 @@ import main.java.dungeon_manager.front.Drawer;
 
 public abstract class Turret extends Posable {
 
-    public int range;
-    public int damage;
-    public int attackCooldown;
-    public boolean active;
+    protected int range;
+    protected int damage;
+    protected int attackCooldown;
+    protected boolean active;
 
     public Turret(int max_level) {
         super(max_level);

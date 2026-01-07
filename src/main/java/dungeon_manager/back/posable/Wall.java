@@ -16,7 +16,7 @@ public class Wall extends Posable {
 
     @Override
     public int sell() {
-        return Math.toIntExact(Math.round(value * 0.9));
+        return Math.toIntExact(Math.round(super.value * 0.9));
     }
 
     @Override

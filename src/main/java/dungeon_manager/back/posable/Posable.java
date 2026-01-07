@@ -4,21 +4,21 @@ import main.java.dungeon_manager.front.Drawer;
 
 public abstract class Posable {
 
-    public int value;
-    public int max_level;
-    public int level;
-    public int[] position;
+    protected int value;
+    protected int max_level;
+    protected int level;
+    protected int[] position;
+
+    public Posable(int max_level){
+        this.max_level = max_level;
+        this.level = 1;
+    }
 
     public int[]  getPosition() {
         return position;
     }
     public void setPosition(int[] position) {
         this.position = position;
-    }
-
-    public Posable(int max_level){
-        this.max_level = max_level;
-        this.level = 1;
     }
 
     public abstract String getName();

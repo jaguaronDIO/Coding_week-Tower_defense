@@ -4,7 +4,7 @@ import main.java.dungeon_manager.back.posable.Posable;
 
 public abstract class Trap extends Posable {
 
-    public int damage;
+    protected int damage;
 
     public Trap(int max_level) {
         super(max_level);
