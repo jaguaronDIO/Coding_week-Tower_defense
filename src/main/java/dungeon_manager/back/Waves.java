@@ -1,0 +1,133 @@
+package main.java.dungeon_manager.back;
+
+import main.java.dungeon_manager.back.unit.Corpo;
+import main.java.dungeon_manager.back.unit.Hero;
+
+import java.util.ArrayList;
+import java.util.Random;
+
+public class Waves {
+    public ArrayList<Hero> heros;
+    public ArrayList<int[]> nbSpawnAndCooldown; //spawn en 0, cooldown en 1
+    public int partialWave;
+
+    public Waves() {
+        heros = new ArrayList<>();
+        nbSpawnAndCooldown = new ArrayList<>();
+        partialWave = 0;
+    }
+
+    public void setHeros(ArrayList<Hero> heros) {
+        this.heros = heros;
+    }
+
+    public void addHeros(Hero hero) {
+        this.heros.add(hero);
+    }
+
+    public ArrayList<Hero> getHeros() {
+        return heros;
+    }
+
+    public ArrayList<int[]> getnbSpawnAndCooldown() {
+        return nbSpawnAndCooldown;
+    }
+
+    public void setNbSpawnAndCooldown(ArrayList<int[]> nbSpawnAndCooldown) {
+        this.nbSpawnAndCooldown = nbSpawnAndCooldown;
+    }
+
+    public int getPartialWave() {
+        return partialWave;
+    }
+
+    public void setPartialWave(int partialWave) {
+        this.partialWave = partialWave;
+    }
+
+    public int getNbSpawInWaves(int partialWaves) {
+        if  (nbSpawnAndCooldown.size() <= partialWaves) {
+            return -1;
+        } else {
+            return this.nbSpawnAndCooldown.get(partialWaves)[0];
+        }
+    }
+
+    public int getCooldownInWaves(int partialWaves) {
+        if (nbSpawnAndCooldown.size() <= partialWaves) {
+            return -1;
+        } else {
+            return this.nbSpawnAndCooldown.get(partialWaves)[1];
+        }
+    }
+
+    public void setNbSpawnInWaves(int partialWaves, int nbSpawn) {
+        if (nbSpawnAndCooldown.size() <= partialWaves) {
+            System.out.printf("nbSpawn can't be set, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), partialWaves);
+        } else {
+            this.nbSpawnAndCooldown.get(partialWaves)[0] = nbSpawn;
+        }
+    }
+
+    public void setCooldownInWaves(int partialWaves, int cooldown) {
+        if (nbSpawnAndCooldown.size() <= partialWaves) {
+            System.out.printf("cooldown can't be set, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), partialWaves);
+        } else {
+            this.nbSpawnAndCooldown.get(partialWaves)[1] = cooldown;
+        }
+    }
+
+    public int getSpawn() {
+        if (nbSpawnAndCooldown.size() <= this.getPartialWave()) {
+            System.out.printf("nbSpawn can't be get, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), this.getPartialWave());
+            return -1;
+        } else {
+            return this.nbSpawnAndCooldown.get(this.getPartialWave())[0];
+        }
+    }
+
+    public int getCooldown() {
+        if (nbSpawnAndCooldown.size() <= this.getPartialWave()) {
+            System.out.printf("Cooldown can't be get, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), this.getPartialWave());
+            return -1;
+        } else {
+            return this.nbSpawnAndCooldown.get(this.getPartialWave())[1];
+        }
+    }
+
+    public void decreaseCooldwn() {
+        if (nbSpawnAndCooldown.size() > this.getPartialWave()) {
+            this.setCooldownInWaves(this.getPartialWave(), this.getCooldown()-1);
+        }
+    }
+
+    public void increasePartialWaves() {
+        this.partialWave = this.partialWave + 1;
+    }
+
+    public Hero spawnHero(int[] caseSpawn) {
+        // faire spawn un hero et decrease le nombre a faire spawn
+        // le cooldown sert a savoir si on peut spawn, il n'est pas gerer par wave
+        if (this.getCooldownInWaves(this.getPartialWave()) <= 0 && this.getNbSpawInWaves(this.getPartialWave()) > 0) {
+            // create heros and send them
+            Random random = new Random();
+            int nbToSpawn = this.getNbSpawInWaves(this.getPartialWave());
+            int x = random.nextInt(5);
+            int y = random.nextInt(5);
+            Corpo corpo = new Corpo("Bob", new int[]{x+caseSpawn[0], y+caseSpawn[1]});
+            this.setNbSpawnInWaves(this.getPartialWave(), nbToSpawn-1);
+            return corpo;
+        } else if (this.getCooldownInWaves(this.getPartialWave()) <= 0 && this.getNbSpawInWaves(this.getPartialWave()) == 0) {
+            this.increasePartialWaves();
+            return null;
+        } else {
+            return null;
+        }
+    }
+
+    /*
+    TODO
+    - découper Manage waves
+    - en fonction du cooldown debuter une nouvelle vague (deux fonctions différentes)
+     */
+}

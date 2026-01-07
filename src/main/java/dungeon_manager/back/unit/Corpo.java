@@ -1,7 +1,7 @@
 package main.java.dungeon_manager.back.unit;
 
 import java.util.ArrayList;
-
+import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
 import main.java.dungeon_manager.front.Drawer;
 
 public class Corpo extends Hero {
@@ -15,6 +15,7 @@ public class Corpo extends Hero {
         super.value = 5;
         super.range = 10;
         super.movements = new ArrayList<>();
+        super.movementStrategy = new ShortestPathStrategy();
     }
 
     @Override
@@ -24,10 +25,11 @@ public class Corpo extends Hero {
         corpo.movements.addAll(this.movements);
         corpo.currentMovement = currentMovement;
         corpo.inCombat = false;
+        corpo.movementStrategy = movementStrategy;
         return corpo;
     }
 
-    @Override
+
     public void accept(Drawer drawer) {
         drawer.drawCorpo(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
