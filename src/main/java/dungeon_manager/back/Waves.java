@@ -21,6 +21,10 @@ public class Waves {
         this.heros = heros;
     }
 
+    public void addHeros(Hero hero) {
+        this.heros.add(hero);
+    }
+
     public ArrayList<Hero> getHeros() {
         return heros;
     }
