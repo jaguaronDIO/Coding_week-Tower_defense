@@ -14,9 +14,9 @@ public class Mappy {
     int[] old_tech;
 
     public Mappy(){
-        mappy = new Case[10][22]; //Taille temporaire
-        for(int i = 0; i < 10; i++){
-            for(int j = 0; j < 22; j++){
+        mappy = new Case[Global.mapNblines][Global.mapNbCol]; //Taille temporaire
+        for(int i = 0; i < Global.mapNblines; i++){
+            for(int j = 0; j < Global.mapNbCol; j++){
                 mappy[i][j] = new Case();
             }
         }
@@ -55,9 +55,9 @@ public class Mappy {
 
 
     public boolean has_way(int[] start, int[] end) {
-        boolean[][] already_searched = new boolean[10][22];
+        boolean[][] already_searched = new boolean[Global.mapNblines][Global.mapNbCol];
 
-        for(int i = 0; i < 10; i++){
+        for(int i = 0; i < Global.mapNblines; i++){
             Arrays.fill(already_searched[i], false);
         }
 
@@ -65,7 +65,7 @@ public class Mappy {
     }
 
     private boolean dfs(int x, int y, int targetX, int targetY, boolean[][] visited) {
-        if (x < 0 || x >= 10 || y < 0 || y >= 22) {
+        if (x < 0 || x >= Global.mapNblines || y < 0 || y >= Global.mapNbCol) {
             return false;
         }
         if (x == targetX && y == targetY) {

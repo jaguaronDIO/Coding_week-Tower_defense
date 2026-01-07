@@ -6,24 +6,22 @@ public class SpikeTrap extends Trap{
 
     private int cooldown;
 
-    public SpikeTrap(){
+    public SpikeTrap(int max_level){
+        super(max_level);
         super.damage = 40;
         this.cooldown = 100;
         super.value = 15;
     }
 
     @Override
-    public int sell() {
-        return Math.toIntExact(Math.round(value*0.6));
+    public String getName() {
+        return "Piège à piques";
     }
 
-
     @Override
-    public int upgrade() {
-        super.level += 1;
-        super.setDamage((int) (super.getDamage()*1.5));
-        setCooldown((int) (getCooldown()*0.9));
-        return Math.toIntExact(Math.round(value*1.4));
+    public int sell() {
+        this.sold = true;
+        return Math.toIntExact(Math.round(value*0.6));
     }
 
     public void setCooldown(int cooldown) {
@@ -35,8 +33,23 @@ public class SpikeTrap extends Trap{
     }
 
     @Override
+    public int upgrade() {
+        super.level += 1;
+        super.setDamage((int) (super.getDamage()*1.5));
+        this.cooldown = (int) (this.cooldown*0.9);
+        this.value = (int) (this.value*1.4);
+        return this.value;
+    }
+
+    public SpikeTrap copy() {
+        return new SpikeTrap(this.level);
+    }
+
+
+    @Override
     public void accept(Drawer drawer) {
         drawer.drawSpikeTrap(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
+
 
 }

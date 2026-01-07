@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.unit;
 
+import main.java.dungeon_manager.front.Drawer;
+
 public abstract class Unit {
 
     protected String type;
@@ -14,6 +16,10 @@ public abstract class Unit {
         
         this.type = type;
         this.position = position;
+    }
+
+    public String getType() {
+        return type;
     }
 
     public int[] getPosition() {
@@ -71,4 +77,7 @@ public abstract class Unit {
         }
     }
 
+    public abstract Unit copy();
+
+    public abstract void accept(Drawer drawer);
 }

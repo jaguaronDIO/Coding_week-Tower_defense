@@ -1,6 +1,6 @@
 package test;
 
-import main.java.dungeon_manager.back.combat.Combat_Manager;
+import main.java.dungeon_manager.back.combat.CombatManager;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.unit.Corpo;
@@ -12,20 +12,20 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class Combat_ManagerTest {
-    private Combat_Manager combat_manager;
+class CombatManagerTest {
+    private CombatManager combat_manager;
     private ArrayList<Turret> turrets;
     private ArrayList<Hero> heroes;
 
     @BeforeEach
     void setUp() {
-        combat_manager = new Combat_Manager();
+        combat_manager = new CombatManager();
         turrets = new ArrayList<>();
         heroes = new ArrayList<>();
-        Turret turret1 = new MachineGunTurret();
+        Turret turret1 = new MachineGunTurret(3);
         turret1.setPosition(new int[]{0,0});
         turrets.add(turret1);
-        Turret turret2 = new MachineGunTurret();
+        Turret turret2 = new MachineGunTurret(3);
         turret2.setPosition(new int[]{5,5});
         turrets.add(turret2);
         Hero hero1 = new Corpo("BlanpainBatard",new int[]{0,0});
@@ -44,7 +44,7 @@ class Combat_ManagerTest {
     void test_add_remove(){
         assertEquals(2,combat_manager.get_vacant_turrets().size());
         assertEquals(2,combat_manager.get_vacant_heroes().size());
-        Turret turret = new MachineGunTurret();
+        Turret turret = new MachineGunTurret(3);
         turret.setPosition(new int[]{0,0});
         combat_manager.add(turret);
         assertEquals(3,combat_manager.get_vacant_turrets().size());
@@ -72,14 +72,22 @@ class Combat_ManagerTest {
         assertEquals(2,combat_manager.get_vacant_heroes().size());
         heroes.getFirst().setHealth(0);
         Turret turret = turrets.getFirst() ;
-        assertTrue(combat_manager.get_vacant_turrets().contains(turret));
-        turret = null;
-        assertTrue(combat_manager.get_vacant_turrets().contains(turret));
+        turret.sell();
         combat_manager.clean();
         assertEquals(1,combat_manager.get_vacant_turrets().size());
         assertEquals(1,combat_manager.get_vacant_heroes().size());
         assertEquals(2,turrets.size());
         assertEquals(2,heroes.size());
+
+
+    }
+
+    @Test
+    void test_affect_and_liberate(){
+        combat_manager.affect(turrets.getFirst(),heroes.get(1));
+        assertEquals(1,combat_manager.get_vacant_turrets().size());
+        assertEquals(1,combat_manager.get_vacant_heroes().size());
+        combat_manager.liberate();
 
 
     }

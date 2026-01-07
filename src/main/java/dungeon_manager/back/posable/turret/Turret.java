@@ -11,6 +11,10 @@ public abstract class Turret extends Posable {
     private int currentCooldown;
     public boolean active;
 
+    public Turret(int max_level) {
+        super(max_level);
+    }
+
     @Override
     public boolean crossable() {
         return false;
@@ -21,12 +25,20 @@ public abstract class Turret extends Posable {
         return false;
     }
 
+    public void setAttackCooldown(int cooldown){
+        this.attackCooldown = cooldown;
+    }
+
     public int getAttackCooldown() {
         return attackCooldown;
     }
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public boolean isActive() {
+        return active;
     }
 
     public void setDamage(int damage) {

@@ -6,6 +6,10 @@ public abstract class Trap extends Posable {
 
     public int damage;
 
+    public Trap(int max_level) {
+        super(max_level);
+    }
+
     @Override
     public boolean crossable() {
         return true;

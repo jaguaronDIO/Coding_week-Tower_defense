@@ -1,4 +1,4 @@
-package test;
+package test.main.java.dungeon_manager;
 
 import main.java.dungeon_manager.back.Session;
 import org.junit.jupiter.api.BeforeEach;

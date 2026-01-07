@@ -7,12 +7,12 @@ import main.java.dungeon_manager.back.unit.Hero;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Combat_Manager {
+public class CombatManager {
     private List<Turret> vacant_turrets;
     private List<Hero> vacant_heroes;
     private List<Shoot> battle;
 
-    public Combat_Manager() {
+    public CombatManager() {
         vacant_turrets = new ArrayList<>();
         vacant_heroes = new ArrayList<>();
         battle = new ArrayList<>();
@@ -26,6 +26,8 @@ public class Combat_Manager {
             vacant_turrets.add(turret);
 
     }
+
+
 
     public void remove(Hero hero) {
         vacant_heroes.remove(hero);
@@ -58,7 +60,7 @@ public class Combat_Manager {
         if(!forced) {
             for(Shoot shoot  : battle) {
                 if(shoot.turret == turret) {
-                    this.liberate(shoot);
+                    this.liberate(shoot,true);
                 }
             }
         } else {
@@ -90,7 +92,7 @@ public class Combat_Manager {
     public void liberate(Shoot shoot) {
         if (shoot.hero == null || shoot.hero.getHealth() <= 0) {
             this.liberate(shoot, true);
-        } else if (shoot.turret == null || !shoot.turret.active) {
+        } else if (shoot.turret == null || !shoot.turret.active || shoot.turret.isSold() ) {
             this.liberate(shoot, true);
         } else {
             int[] turret_pos = shoot.turret.getUnitPosition();
@@ -107,7 +109,7 @@ public class Combat_Manager {
     //Cependant, pour libérer une tourelle ou un héros, en général, si on le demande, on se fiche de l'état du héros ou de la tourelle correspondante, on veut que ce dernier soit libérer point.
     public void liberate(Shoot shoot, boolean forced){
         if(forced){
-            if(shoot.turret != null){
+            if(shoot.turret != null && !shoot.turret.isSold()) {
                 vacant_turrets.add(shoot.turret);
             }
             if(shoot.hero != null && shoot.hero.getHealth() > 0){
@@ -135,7 +137,7 @@ public class Combat_Manager {
         for(Shoot shoot : battle){
             if(shoot.hero == null || shoot.hero.getHealth() <= 0){
                 this.liberate(shoot,true);
-            } else if(shoot.turret ==  null || !shoot.turret.active){
+            } else if(shoot.turret == null || !shoot.turret.active || shoot.turret.isSold()) {
                 this.liberate(shoot,true);
             } else {
                 int[] turret_pos = shoot.turret.getUnitPosition();
@@ -150,6 +152,7 @@ public class Combat_Manager {
 
     public void clean() {
         vacant_turrets.remove(null);
+        vacant_turrets.removeIf(Posable::isSold);
         vacant_heroes.remove(null);
         vacant_heroes.removeIf(hero -> hero.getHealth() <= 0);
     }
@@ -192,7 +195,7 @@ public Hero to_shoot(Turret turret) {
 
 public void affect_all(){
         for(Turret turret : vacant_turrets) {
-            if(turret.active){
+            if(turret.active && !turret.isSold()) {
                 Hero hero = this.to_shoot(turret);
                 if(hero != null) {
                     this.affect(turret,hero);
@@ -203,7 +206,7 @@ public void affect_all(){
 
 public void proceed_battle(){
         for(Shoot shoot : battle) {
-            if(shoot.turret.active){
+            if(shoot.turret.active && !shoot.turret.isSold()){
                 shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
             }
         }

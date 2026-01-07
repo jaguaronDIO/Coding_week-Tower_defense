@@ -8,6 +8,7 @@ public abstract class Posable {
     public int max_level;
     public int level;
     public int[] position;
+    protected boolean sold;
 
 
     public int[]  getPosition() {
@@ -22,7 +23,38 @@ public abstract class Posable {
         unitPos[1] = this.position[1] * 5 + 3 ; // TODO: remplacer par variable statique
         return unitPos;
     }
-    public void setUnitPOsition(int[] position) {}
+
+    public Posable(int max_level){
+        this.max_level = max_level;
+        this.level = 1;
+        this.sold = false;
+    }
+
+    public abstract String getName();
+
+    public int getLevel(){
+        return level;
+    }
+
+    public void setLevel(int level){
+        this.level = level;
+    }
+
+    public int getMaxLevel(){
+        return max_level;
+    }
+
+    public void setMaxLevel(int max_level){
+        this.max_level = max_level;
+    }
+
+    public int getValue(){
+        return value;
+    }
+
+    public boolean isSold(){
+        return sold;
+    }
 
     public abstract int sell();
 

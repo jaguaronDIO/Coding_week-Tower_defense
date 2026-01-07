@@ -10,7 +10,7 @@ public class Session {
 
     public Session() {
         this.level = 0;
-        this.stars = new int[5];
+        this.stars = new int[Global.NbLvl];
         Arrays.fill(this.stars, -1);
         //Note : un level débloqué a au moins 0 étoiles ; -1 signifie que le level[x] n'a pas été débloqué
         //Le nb maximum d'étoiles est de 3 pour l'instant seuls 5 levels sont considérées
@@ -20,7 +20,7 @@ public class Session {
 
     public void lvl_up () {
         this.level++;
-        if(level < 4){
+        if(level < Global.NbLvl-1){
             this.stars[this.level] = 0;
         }
     }

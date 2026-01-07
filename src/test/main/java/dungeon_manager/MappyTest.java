@@ -1,8 +1,7 @@
-package test;
+package test.main.java.dungeon_manager;
 
 import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,7 +28,7 @@ class MappyTest {
             mappy.setConstructible(2,j,false);
 
         }
-        mappy.setCase(1,2,new SpikeTrap());
+        mappy.setCase(1,2,new SpikeTrap(1));
         mappy.setConstructible(1,2,false);
     }
 
@@ -67,7 +66,7 @@ class MappyTest {
         assertTrue(mappy.sell(0,1) > -1);
         assertEquals(-1, mappy.sell(0, 1));
         assertTrue(mappy.construct(1,1,wall));
-        assertTrue(mappy.construct(0,1,new SpikeTrap()));
+        assertTrue(mappy.construct(0,1,new SpikeTrap(1)));
         assertEquals(-1, mappy.sell(1,2));
 
     }
