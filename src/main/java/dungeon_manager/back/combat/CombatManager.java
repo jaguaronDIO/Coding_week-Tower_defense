@@ -14,14 +14,14 @@ import static main.java.dungeon_manager.back.Global.getCaseFromHeroPos;
 
 public class CombatManager {
     private List<Turret> vacant_turrets;
-    private List<Hero> vacant_heroes;
+    private List<Hero> heroes;
     private List<Shoot> battle;
     private List<Trap> traps;
     private Objective objective;
 
     public CombatManager() {
         vacant_turrets = new ArrayList<>();
-        vacant_heroes = new ArrayList<>();
+        heroes = new ArrayList<>();
         battle = new ArrayList<>();
         traps = new ArrayList<>();
         objective = null;
@@ -34,7 +34,7 @@ public class CombatManager {
     }
 
     public void add(Hero hero) {
-        vacant_heroes.add(hero);
+        heroes.add(hero);
     }
 
     public void add(Objective obj) {};
@@ -52,7 +52,7 @@ public class CombatManager {
 
 
     public void remove(Hero hero) {
-        vacant_heroes.remove(hero);
+        heroes.remove(hero);
     }
 
     public void remove(Posable pos) {
@@ -66,7 +66,7 @@ public class CombatManager {
     }
 
     public List<Hero> get_vacant_heroes() {
-        return vacant_heroes;
+        return heroes;
     }
 
     public List<Trap> get_traps() {
@@ -145,9 +145,6 @@ public class CombatManager {
             if(shoot.turret != null && !shoot.turret.isSold()) {
                 vacant_turrets.add(shoot.turret);
             }
-            if(shoot.hero != null && shoot.hero.getHealth() > 0){
-                vacant_heroes.add(shoot.hero);
-            }
             battle.remove(shoot);
         } else {
             this.liberate(shoot);
@@ -188,29 +185,28 @@ public class CombatManager {
     public void clean() {
         vacant_turrets.remove(null);
         vacant_turrets.removeIf(Posable::isSold);
-        vacant_heroes.remove(null);
-        vacant_heroes.removeIf(hero -> hero.getHealth() <= 0);
+        heroes.remove(null);
+        heroes.removeIf(hero -> hero.getHealth() <= 0);
     }
 
     public void affect(Turret turret,Hero hero) {
-        if(this.vacant_turrets.contains(turret) && this.vacant_heroes.contains(hero)) {
+        if(this.vacant_turrets.contains(turret) && this.heroes.contains(hero)) {
             this.vacant_turrets.remove(turret);
-            this.vacant_heroes.remove(hero);
             Shoot shoot = new Shoot(turret,hero);
             this.battle.add(shoot);
         }
     }
 
     public ArrayList<Hero> all_in_range(Turret turret) {
-        ArrayList<Hero> heroes = new ArrayList<>();
+        ArrayList<Hero> heros = new ArrayList<>();
         int[] turret_pos = turret.getUnitPosition();
-        for (Hero hero : vacant_heroes) {
+        for (Hero hero : heroes) {
             int[] hero_pos = hero.getPosition();
             if(Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) < turret.getRange()){
-                heroes.add(hero);
+                heros.add(hero);
             }
         }
-        return heroes;
+        return heros;
     }
 
 
@@ -247,7 +243,7 @@ public void proceed_battle(){
         }
 }
 
-public int hurt_player(List<Hero> heroes){
+public int hurt_player(){
         int dmg = 0;
         for(Hero hero : heroes ) {
             if(hero.getHealth() > 0){
