@@ -45,9 +45,12 @@ class MovementTests {
             assertFalse(movements.isEmpty());
 
             // Should have one movement: move along x-axis from 0 to 5
+            int[] expected = Global.getCaseCenter(new int[]{5,5});
+
             assertEquals(1, movements.size());
-            assertEquals(0, movements.get(0)[0]); // axis 0 (x)
-            assertEquals(5, movements.get(0)[1]); // target position 5
+            assertEquals(0, movements.get(0)[0]);        // x-axis
+            assertEquals(expected[0], movements.get(0)[1]); // 27 ✔
+
         }
 
         @Test
@@ -59,9 +62,10 @@ class MovementTests {
             assertFalse(movements.isEmpty());
 
             // Should have one movement: move along y-axis
+            int[] expected = Global.getCaseCenter(new int[]{5,10});
             assertEquals(1, movements.size());
             assertEquals(1, movements.get(0)[0]); // axis 1 (y)
-            assertEquals(10, movements.get(0)[1]); // target position 10
+            assertEquals(expected[1], movements.get(0)[1]);
         }
 
         @Test
@@ -194,9 +198,10 @@ class MovementTests {
             assertNotNull(movements);
 
             // Verify all movements are valid
+            int[] expected = Global.getCaseCenter(new int[]{9, 9});
             for (int[] movement : movements) {
                 assertTrue(movement[0] >= 0 && movement[0] <= 1);
-                assertTrue(movement[1] >= 0 && movement[1] <= 9);
+                assertTrue(movement[1] >= 0 && movement[1] <= expected[0]);
             }
         }
 
