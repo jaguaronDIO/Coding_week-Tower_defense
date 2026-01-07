@@ -10,6 +10,8 @@ import main.java.dungeon_manager.back.unit.Hero;
 import java.util.ArrayList;
 import java.util.List;
 
+import static main.java.dungeon_manager.back.Global.getCaseFromHeroPos;
+
 public class CombatManager {
     private List<Turret> vacant_turrets;
     private List<Hero> vacant_heroes;
@@ -76,7 +78,8 @@ public class CombatManager {
 
 
     public void liberate(Turret turret) {
-        for(Shoot shoot  : battle) {
+        List<Shoot> battle_copy = new ArrayList<>(battle);
+        for(Shoot shoot  : battle_copy) {
             if(shoot.turret == turret) {
                 this.liberate(shoot,true);
             }
@@ -84,8 +87,9 @@ public class CombatManager {
     }
 
     public void liberate(Turret turret, boolean forced){
+        List<Shoot> battle_copy = new ArrayList<>(battle);
         if(!forced) {
-            for(Shoot shoot  : battle) {
+            for(Shoot shoot  : battle_copy) {
                 if(shoot.turret == turret) {
                     this.liberate(shoot,true);
                 }
@@ -97,7 +101,8 @@ public class CombatManager {
 
 
     public void liberate(Hero hero) {
-        for(Shoot shoot  : battle) {
+        List<Shoot> battle_copy = new ArrayList<>(battle);
+        for(Shoot shoot  : battle_copy) {
             if(shoot.hero == hero) {
                 this.liberate(shoot,true);
             }
@@ -105,8 +110,9 @@ public class CombatManager {
     }
 
     public void liberate(Hero hero, boolean forced){
+        List<Shoot> battle_copy = new ArrayList<>(battle);
         if(!forced) {
-            for(Shoot shoot  : battle) {
+            for(Shoot shoot  : battle_copy) {
                 if(shoot.hero == hero) {
                     this.liberate(shoot);
                 }
@@ -119,12 +125,12 @@ public class CombatManager {
     public void liberate(Shoot shoot) {
         if (shoot.hero == null || shoot.hero.getHealth() <= 0) {
             this.liberate(shoot, true);
-        } else if (shoot.turret == null || !shoot.turret.active || shoot.turret.isSold() ) {
+        } else if (shoot.turret == null || !shoot.turret.isActive() || shoot.turret.isSold() ) {
             this.liberate(shoot, true);
         } else {
             int[] turret_pos = shoot.turret.getUnitPosition();
             int[] hero_pos = shoot.hero.getPosition();
-            if (Math.sqrt((turret_pos[0] - hero_pos[0]) ^ 2 + (turret_pos[1] - hero_pos[1]) ^ 2) >= shoot.turret.range) {
+            if (Math.sqrt((turret_pos[0] - hero_pos[0]) ^ 2 + (turret_pos[1] - hero_pos[1]) ^ 2) >= shoot.turret.getRange()) {
                 this.liberate(shoot, true);
             }
         }
@@ -150,8 +156,9 @@ public class CombatManager {
     }
 
     public void liberate(boolean forced){
+        List<Shoot> battle_copy = new ArrayList<>(battle);
         if(forced){
-            for(Shoot shoot : battle){
+            for(Shoot shoot : battle_copy){
                 this.liberate(shoot);
             }
         } else {
@@ -161,15 +168,16 @@ public class CombatManager {
     }
 
     public void liberate(){
-        for(Shoot shoot : battle){
+        List<Shoot> battle_copy = new ArrayList<>(battle);
+        for(Shoot shoot : battle_copy){
             if(shoot.hero == null || shoot.hero.getHealth() <= 0){
                 this.liberate(shoot,true);
-            } else if(shoot.turret == null || !shoot.turret.active || shoot.turret.isSold()) {
+            } else if(shoot.turret == null || !shoot.turret.isActive() || shoot.turret.isSold()) {
                 this.liberate(shoot,true);
             } else {
                 int[] turret_pos = shoot.turret.getUnitPosition();
                 int[] hero_pos = shoot.hero.getPosition();
-                if (Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) >= shoot.turret.range) {
+                if (Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) >= shoot.turret.getRange()) {
                     this.liberate(shoot,true);
                 }
             }
@@ -198,7 +206,7 @@ public class CombatManager {
         int[] turret_pos = turret.getUnitPosition();
         for (Hero hero : vacant_heroes) {
             int[] hero_pos = hero.getPosition();
-            if(Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) < turret.range){
+            if(Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) < turret.getRange()){
                 heroes.add(hero);
             }
         }
@@ -208,10 +216,10 @@ public class CombatManager {
 
 public Hero to_shoot(Turret turret) {
     ArrayList<Hero> heroes = this.all_in_range(turret);
-    if(heroes.size() == 0){
+    if(heroes.isEmpty()){
         return null;
     }
-    Hero my_hero = heroes.get(0);
+    Hero my_hero = heroes.getFirst();
     for(Hero hero : heroes) {
         if(hero.getDist() < my_hero.getDist()){
             my_hero = hero;
@@ -222,7 +230,7 @@ public Hero to_shoot(Turret turret) {
 
 public void affect_all(){
         for(Turret turret : vacant_turrets) {
-            if(turret.active && !turret.isSold()) {
+            if(turret.isActive() && !turret.isSold()) {
                 Hero hero = this.to_shoot(turret);
                 if(hero != null) {
                     this.affect(turret,hero);
@@ -233,11 +241,26 @@ public void affect_all(){
 
 public void proceed_battle(){
         for(Shoot shoot : battle) {
-            if(shoot.turret.active && !shoot.turret.isSold()){
+            if(shoot.turret.isActive() && !shoot.turret.isSold()){
                 shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
             }
         }
 }
+
+public int hurt_player(List<Hero> heroes){
+        int dmg = 0;
+        for(Hero hero : heroes ) {
+            if(hero.getHealth() > 0){
+                if(objective.getPosition()[0] == getCaseFromHeroPos(hero.getPosition())[0] && objective.getPosition()[1] == getCaseFromHeroPos(hero.getPosition())[1] ){
+                    hero.setHealth(0);
+                    dmg++;
+                }
+            }
+        }
+        return dmg;
+}
+
+
 
 
 

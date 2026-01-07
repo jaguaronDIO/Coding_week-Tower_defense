@@ -10,8 +10,8 @@ import java.util.HashMap;
 
 public class Shop implements ShopInterface{
 
-    public int money;
-    public HashMap<String, ArrayList<Posable>> shop;
+    private int money;
+    private HashMap<String, ArrayList<Posable>> shop;
     
     public Shop(int money, HashMap<String, ArrayList<Posable>> shop) {
         this.money = money;

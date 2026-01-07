@@ -4,8 +4,8 @@ import main.java.dungeon_manager.back.posable.Posable;
 
 public abstract class Trap extends Posable {
 
-    public int damage;
-    public int Cooldown;
+    protected int damage;
+    public int cooldown;
     private int currentCooldown;
 
     public Trap(int max_level) {
@@ -32,7 +32,7 @@ public abstract class Trap extends Posable {
     }
 
     public void resetCurrentCooldown(){
-        this.currentCooldown = this.Cooldown;
+        this.currentCooldown = this.cooldown;
     }
     public int act(){
         if (currentCooldown == 0) {
