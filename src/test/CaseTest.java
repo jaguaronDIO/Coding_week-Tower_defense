@@ -31,7 +31,7 @@ class CaseTest {
 
     @Test
     void cannotalwaysConstruct() {
-        assertFalse(c.construct(new MachineGunTurret()));
+        assertFalse(c.construct(new MachineGunTurret(1)));
         assertNull(c.getPos());
         c.setConstructible(false);
         assertFalse(c.construct(new Wall()));
@@ -42,7 +42,7 @@ class CaseTest {
     void canConstructTurrel(){
         assertTrue(c.construct(new Wall()));
         assertInstanceOf(Wall.class, c.getPos());
-        assertTrue(c.construct(new MachineGunTurret()));
+        assertTrue(c.construct(new MachineGunTurret(1)));
         assertInstanceOf(Turret.class, c.getPos());
 
     }
@@ -51,7 +51,7 @@ class CaseTest {
     void cannotConstructonWall(){
         assertTrue(c.construct(new Wall()));
         assertFalse(c.construct(new Wall()));
-        assertFalse(c.construct(new SpikeTrap()));
+        assertFalse(c.construct(new SpikeTrap(1)));
         assertInstanceOf(Wall.class, c.getPos());
     }
 
@@ -66,7 +66,7 @@ class CaseTest {
     @Test
     void canSellTurret() {
         c.construct(new Wall());
-        c.construct(new MachineGunTurret());
+        c.construct(new MachineGunTurret(1));
         assertTrue(c.sell() > -1);
         assertInstanceOf(Wall.class, c.getPos());
         assertTrue(c.sell() > -1);
@@ -82,7 +82,7 @@ class CaseTest {
 
     @Test
     void cannotalwaysSell(){
-        c.construct(new SpikeTrap());
+        c.construct(new SpikeTrap(1));
         c.setConstructible(false);
         assertEquals(-1, c.sell());
         assertInstanceOf(SpikeTrap.class, c.getPos());
@@ -98,13 +98,13 @@ class CaseTest {
     @Test
     void crosstest(){
         assertTrue(c.isCrossable());
-        c.construct(new SpikeTrap());
+        c.construct(new SpikeTrap(1));
         assertTrue(c.isCrossable());
         c.sell();
         assertTrue(c.isCrossable());
         c.construct(new Wall());
         assertFalse(c.isCrossable());
-        c.construct(new MachineGunTurret());
+        c.construct(new MachineGunTurret(1));
         assertFalse(c.isCrossable());
     }
 

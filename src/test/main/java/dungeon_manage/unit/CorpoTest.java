@@ -1,13 +1,12 @@
-package main.java.dungeon_manager.back.unit;
+package test.main.java.dungeon_manage.unit;
 
+import main.java.dungeon_manager.back.unit.Corpo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 @DisplayName("Corpo Unit Tests")
 class CorpoTest {
@@ -24,13 +23,13 @@ class CorpoTest {
     @Test
     @DisplayName("Should initialize Corpo with correct type")
     void testCorpoType() {
-        assertEquals("Corpo", corpo.type);
+        assertEquals("Corpo", corpo.getType());
     }
 
     @Test
     @DisplayName("Should initialize Corpo with correct position")
     void testCorpoPosition() {
-        assertArrayEquals(new int[]{5, 10}, corpo.position);
+        assertArrayEquals(new int[]{5, 10}, corpo.getPosition());
     }
 
     @Test
@@ -116,28 +115,28 @@ class CorpoTest {
     @DisplayName("Should move up (direction 0) correctly")
     void testMoveUp() {
         corpo.move(0);
-        assertArrayEquals(new int[]{4, 10}, corpo.position);
+        assertArrayEquals(new int[]{4, 10}, corpo.getPosition());
     }
 
     @Test
     @DisplayName("Should move down (direction 1) correctly")
     void testMoveDown() {
         corpo.move(1);
-        assertArrayEquals(new int[]{6, 10}, corpo.position);
+        assertArrayEquals(new int[]{6, 10}, corpo.getPosition());
     }
 
     @Test
     @DisplayName("Should move left (direction 2) correctly")
     void testMoveLeft() {
         corpo.move(2);
-        assertArrayEquals(new int[]{5, 9}, corpo.position);
+        assertArrayEquals(new int[]{5, 9}, corpo.getPosition());
     }
 
     @Test
     @DisplayName("Should move right (direction 3) correctly")
     void testMoveRight() {
         corpo.move(3);
-        assertArrayEquals(new int[]{5, 11}, corpo.position);
+        assertArrayEquals(new int[]{5, 11}, corpo.getPosition());
     }
 
     @Test
@@ -145,7 +144,7 @@ class CorpoTest {
     void testMultipleMoves() {
         corpo.move(0); // up
         corpo.move(3); // right
-        assertArrayEquals(new int[]{4, 11}, corpo.position);
+        assertArrayEquals(new int[]{4, 11}, corpo.getPosition());
     }
 
     @Test
@@ -161,25 +160,25 @@ class CorpoTest {
         corpo.setMovements(movements);
         assertEquals(movements, corpo.getMovements());
         corpo.move();
-        assertEquals(4, corpo.position[0]);
+        assertEquals(4, corpo.getPosition()[0]);
         corpo.move();
-        assertEquals(3, corpo.position[0]);
+        assertEquals(3, corpo.getPosition()[0]);
         corpo.move();
-        assertEquals(9, corpo.position[1]);
+        assertEquals(9, corpo.getPosition()[1]);
         corpo.move();
-        assertEquals(8, corpo.position[1]);
+        assertEquals(8, corpo.getPosition()[1]);
         corpo.move();
-        assertEquals(7, corpo.position[1]);
+        assertEquals(7, corpo.getPosition()[1]);
         corpo.move();
-        assertEquals(4, corpo.position[0]);
+        assertEquals(4, corpo.getPosition()[0]);
         corpo.move();
-        assertEquals(5, corpo.position[0]);
+        assertEquals(5, corpo.getPosition()[0]);
         corpo.move();
-        assertEquals(8, corpo.position[1]);
+        assertEquals(8, corpo.getPosition()[1]);
         corpo.move();
-        assertEquals(9, corpo.position[1]);
+        assertEquals(9, corpo.getPosition()[1]);
         corpo.move();
-        assertEquals(10, corpo.position[1]);
+        assertEquals(10, corpo.getPosition()[1]);
 
     }
 
@@ -194,8 +193,8 @@ class CorpoTest {
 
         assertEquals(50, corpo1.getHealth());
         assertEquals(75, corpo2.getHealth());
-        assertArrayEquals(new int[]{0, 0}, corpo1.position);
-        assertArrayEquals(new int[]{10, 10}, corpo2.position);
+        assertArrayEquals(new int[]{0, 0}, corpo1.getPosition());
+        assertArrayEquals(new int[]{10, 10}, corpo2.getPosition());
     }
 
     @Test
@@ -221,7 +220,7 @@ class CorpoTest {
     @DisplayName("Should handle negative position values")
     void testNegativePosition() {
         Corpo corpoNegative = new Corpo("CorpoNeg", new int[]{-5, -10});
-        assertArrayEquals(new int[]{-5, -10}, corpoNegative.position);
+        assertArrayEquals(new int[]{-5, -10}, corpoNegative.getPosition());
     }
 
     @Test

@@ -18,6 +18,10 @@ public abstract class Unit {
         this.position = position;
     }
 
+    public String getType() {
+        return type;
+    }
+
     public int[] getPosition() {
         return position;
     }
