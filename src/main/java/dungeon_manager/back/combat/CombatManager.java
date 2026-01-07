@@ -65,7 +65,7 @@ public class CombatManager {
         return vacant_turrets;
     }
 
-    public List<Hero> get_vacant_heroes() {
+    public List<Hero> get_heroes() {
         return heroes;
     }
 
@@ -174,7 +174,7 @@ public class CombatManager {
             } else {
                 int[] turret_pos = shoot.turret.getUnitPosition();
                 int[] hero_pos = shoot.hero.getPosition();
-                if (Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) >= shoot.turret.getRange()) {
+                if (Math.sqrt(Math.pow(turret_pos[0] - hero_pos[0],2) + Math.pow(turret_pos[1] - hero_pos[1],2)) >= shoot.turret.getRange()) {
                     this.liberate(shoot,true);
                 }
             }
