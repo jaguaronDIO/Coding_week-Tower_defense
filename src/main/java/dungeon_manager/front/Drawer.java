@@ -45,7 +45,7 @@ public class Drawer implements DrawerVisitor{
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
                 TextCharacter c = s.getBackCharacter(j+k, i+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
-                s.newTextGraphics().setCharacter(j+k, i+l, c);
+                s.newTextGraphics().setCharacter(i+k, j+l, c);
             }
         }
     }
@@ -82,7 +82,7 @@ public class Drawer implements DrawerVisitor{
     public void drawWall(Wall wall, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j+k, i+l, new TextCharacter('#'));
+                s.setCharacter(i+k, j+l, new TextCharacter('#'));
             }
         }
     }
@@ -109,16 +109,16 @@ public class Drawer implements DrawerVisitor{
          */
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j+k, i+l, new TextCharacter('#'));
+                s.setCharacter(i+k, j+l, new TextCharacter('#'));
             }
         }
 
         for (int k=0; k<3; k=k+1) {
             for (int l=0; l<3; l=l+1) {
-                s.setCharacter(j+k+1, i+l+1, new TextCharacter('@'));
+                s.setCharacter(i+k+1, j+l+1, new TextCharacter('@'));
             }
         }
-        s.setCharacter(j+2, i+2, new TextCharacter('@'));
+        s.setCharacter(i+2, j+2, new TextCharacter('@'));
 
     }
 
