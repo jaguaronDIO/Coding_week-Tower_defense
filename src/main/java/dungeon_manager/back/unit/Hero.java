@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.unit;
 
+import main.java.dungeon_manager.back.movement.MovementStrategy;
+
 import java.util.ArrayList;
 
 public abstract class Hero extends Unit{
@@ -9,9 +11,18 @@ public abstract class Hero extends Unit{
     protected int value;
     protected int[] currentMovement;
     protected int dist;
+    protected MovementStrategy movementStrategy;
 
     public Hero(String type, int[] position ) {
         super(type, position);
+    }
+
+    public MovementStrategy getMovementStrategy(){
+        return movementStrategy;
+    }
+
+    public void setMovementStrategy(MovementStrategy mvStrat){
+        movementStrategy = mvStrat;
     }
 
     public int get_damage_base(){
