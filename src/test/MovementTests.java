@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -344,6 +345,75 @@ class MovementTests {
             assertEquals(0, hero.getDist(), "Dist should be 0 if no path is possible");
         }
     }
+
+    @Nested
+    @DisplayName("MovementManager getPaths Tests")
+    class GetPathsTest {
+
+        private MovementManager movementManager;
+        private Mappy mappy;
+        private ArrayList<Hero> heroes;
+
+        @BeforeEach
+        void setUp() {
+            movementManager = new MovementManager();
+            mappy = new Mappy();
+            heroes = new ArrayList<>();
+
+            // Valid map setup
+            mappy.setEntrance(0, 0);
+            mappy.setOld_tech(9, 9);
+        }
+
+        @Test
+        @DisplayName("Should return paths for multiple heroes")
+        void testMultipleHeroes() {
+            Hero hero1 = new Corpo("Hero1", new int[]{0, 0});
+            Hero hero2 = new Corpo("Hero2", new int[]{5, 5});
+            Hero hero3 = new Corpo("Hero3", new int[]{9, 0});
+
+            hero1.setMovementStrategy(new ShortestPathStrategy());
+            hero2.setMovementStrategy(new ShortestPathStrategy());
+            hero3.setMovementStrategy(new ShortestPathStrategy());
+
+            heroes.add(hero1);
+            heroes.add(hero2);
+            heroes.add(hero3);
+
+            List<ArrayList<int[]>> paths = movementManager.getPaths(heroes, mappy);
+
+            assertEquals(3, paths.size());
+
+            // Verify each path is not null and has at least one step
+            for (ArrayList<int[]> path : paths) {
+                assertNotNull(path);
+                assertFalse(path.isEmpty());
+            }
+
+            // Verify first hero path starts at hero's position
+            int[] firstStep = paths.get(0).get(0);
+            assertEquals(0, firstStep[0]);
+            assertEquals(0, firstStep[1]);
+
+            // Verify last hero path ends at target (old_tech)
+            ArrayList<int[]> lastHeroPath = paths.get(2);
+            int[] lastStep = lastHeroPath.get(lastHeroPath.size() - 1);
+            assertEquals(mappy.getOld_tech()[0], lastStep[0]);
+            assertEquals(mappy.getOld_tech()[1], lastStep[1]);
+        }
+
+
+
+        @Test
+        @DisplayName("Should handle empty hero list")
+        void testEmptyHeroList() {
+            List<ArrayList<int[]>> paths = movementManager.getPaths(heroes, mappy);
+
+            assertNotNull(paths);
+            assertTrue(paths.isEmpty(), "Paths should be empty for empty hero list");
+        }
+    }
+
 
 
 }
