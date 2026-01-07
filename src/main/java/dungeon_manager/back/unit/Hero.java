@@ -34,8 +34,12 @@ public abstract class Hero extends Unit{
     }
 
     public void setMovements(ArrayList<int[]> movements) {
-        this.movements = movements;
-        this.currentMovement = movements.get(0);
+        this.movements = movements != null ? movements : new ArrayList<>();
+        if (!this.movements.isEmpty()) {
+            this.currentMovement = movements.get(0);
+        } else {
+            this.currentMovement = null;
+        }
     }
 
     public int getvalue() {

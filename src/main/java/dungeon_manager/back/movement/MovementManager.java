@@ -30,27 +30,41 @@ public class MovementManager {
             int y = heroPos[1];
             int targetX = mappy.getOld_tech()[0];
             int targetY = mappy.getOld_tech()[1];
-            ArrayList<int []> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
-            hero.setDist(hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy).size());
-            if (res != null) {
+
+            ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
+            ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
+
+            if (res != null && !res.isEmpty() && path != null) {
                 hero.setMovements(res);
+                hero.setDist(path.size());
+            } else {
+                // No valid movements
+                hero.setMovements(new ArrayList<>()); // empty list
+                hero.setDist(0);
             }
         }
     }
 
-    public void setMovements(Hero hero, Mappy mappy){
+    public void setMovements(Hero hero, Mappy mappy) {
         int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
         int x = heroPos[0];
         int y = heroPos[1];
         int targetX = mappy.getOld_tech()[0];
         int targetY = mappy.getOld_tech()[1];
-        ArrayList<int []> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
-        hero.setDist(hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy).size());
-        if (res != null) {
-            hero.setMovements(res);
-        }
 
+        ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
+        ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
+
+        if (res != null && !res.isEmpty() && path != null) {
+            hero.setMovements(res);
+            hero.setDist(path.size());
+        } else {
+            // No valid movements
+            hero.setMovements(new ArrayList<>()); // empty list
+            hero.setDist(0);
+        }
     }
+
 
     public void move (ArrayList<Hero> heroes){
         for (Hero hero : heroes){

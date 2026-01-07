@@ -262,4 +262,117 @@ class MovementTests {
             assertEquals(7, hero.getPosition()[0]);
         }
     }
+
+    @Nested
+    @DisplayName("MovementManager setMovements Method Tests")
+    class SetMovementsTest {
+
+        private MovementManager movementManager;
+        private Mappy mappy;
+        private Hero hero;
+
+        @BeforeEach
+        void setUp() {
+            movementManager = new MovementManager();
+            mappy = new Mappy();
+            mappy.setEntrance(0, 0);
+            mappy.setOld_tech(9, 9);
+
+            hero = new Corpo("Corpo", new int[]{0, 0});
+            hero.setMovementStrategy(new ShortestPathStrategy());
+        }
+
+        @Test
+        @DisplayName("Should set movements and distance for hero")
+        void testSetMovementsNormal() {
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should not be null");
+            assertFalse(hero.getMovements().isEmpty(), "Movements should not be empty");
+            assertTrue(hero.getDist() > 0, "Dist should be set to path length");
+        }
+
+        @Test
+        @DisplayName("Hero already at target")
+        void testHeroAtTarget() {
+            hero = new Corpo("Corpo", Global.getCaseCenter(new int[]{9, 9}));
+            hero.setMovementStrategy(new ShortestPathStrategy());
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should not be null");
+            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty if hero is already at target");
+            assertEquals(0, hero.getDist(), "Dist should be 0 when hero is at target");
+        }
+
+        @Test
+        @DisplayName("Path around obstacle")
+        void testBlockedPath() {
+            // Block a vertical corridor leaving a valid detour
+            for (int y = 1; y < Global.mapNbCol - 1; y++) {
+                mappy.setCase(5, y, new Wall());
+            }
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should not be null");
+            assertFalse(hero.getMovements().isEmpty(), "Movements should exist even with obstacles");
+            assertTrue(hero.getDist() > 0, "Dist should reflect detour path length");
+        }
+
+        @Test
+        @DisplayName("Start not walkable")
+        void testStartNotWalkable() {
+            mappy.setCase(0, 0, new Wall());
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should never be null");
+            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty if start is not walkable");
+            assertEquals(0, hero.getDist(), "Dist should be 0 if no path is possible");
+        }
+
+        @Test
+        @DisplayName("Target not walkable")
+        void testTargetNotWalkable() {
+            mappy.setCase(9, 9, new Wall());
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should never be null");
+            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty if target is not walkable");
+            assertEquals(0, hero.getDist(), "Dist should be 0 if no path is possible");
+        }
+
+        @Test
+        @DisplayName("Hero with out-of-bounds start position")
+        void testOutOfBoundsStart() {
+            hero = new Corpo("Corpo", new int[]{-1, 0});
+            hero.setMovementStrategy(new ShortestPathStrategy());
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should never be null");
+            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty for out-of-bounds start");
+            assertEquals(0, hero.getDist(), "Dist should be 0 for invalid start");
+        }
+
+        @Test
+        @DisplayName("Hero with out-of-bounds target position")
+        void testOutOfBoundsTarget() {
+            hero = new Corpo("Corpo", new int[]{0, 0});
+            hero.setMovementStrategy(new ShortestPathStrategy());
+
+            // Temporarily set old_tech out-of-bounds
+            mappy.setOld_tech(20, 20);
+
+            movementManager.setMovements(hero, mappy);
+
+            assertNotNull(hero.getMovements(), "Movements should never be null");
+            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty for out-of-bounds target");
+            assertEquals(0, hero.getDist(), "Dist should be 0 for invalid target");
+        }
+    }
+
+
 }
