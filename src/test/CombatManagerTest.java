@@ -127,11 +127,22 @@ class CombatManagerTest {
         assertEquals(2, combat_manager.get_vacant_heroes().size());
     }
 
+    @Test
+    void test_affect_until_die() {
+        combat_manager.affect_all();
+        while (heroes.get(1).getHealth() >= 0){
+            combat_manager.proceed_battle();
+        }
+        // la normalement il est mort
+        combat_manager.liberate();
+        assertEquals(2, combat_manager.get_vacant_turrets().size());
+        assertEquals(1, combat_manager.get_vacant_heroes().size());
+        combat_manager.clean();
+        assertEquals(1, combat_manager.get_vacant_heroes().size());
+        assertEquals(2, combat_manager.get_vacant_turrets().size());
+    }
+
     // TODO
     // liberate fait 2 choses
-    // libere les batailles -> qui doivent etre liberees et forcer la libarartion
-    // libere (bataill = shoot), on remet dans vacant ssi non null ni vendi (tourelle)
-    // hero ssi non null ni mort
-    // s'applique a tous les elements, si precises shoot juste le shoot (forced a false)
-    // si que tourelle, juste cette tourelle la specifiquement (force a true), meme chose avec le hero
+    //faire test quand quelqu'un meurt
 }
