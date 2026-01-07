@@ -33,7 +33,7 @@ class MovementTests {
             strategy = new ShortestPathStrategy();
             mappy = new Mappy();
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
         }
 
         @Test
@@ -152,7 +152,7 @@ class MovementTests {
             mappy = new Mappy();
             heroes = new ArrayList<>();
             mappy.setEntrance(0,0);
-            mappy.setOld_tech(9,9);
+            mappy.setOldTech(9,9);
         }
 
         @Test
@@ -277,7 +277,7 @@ class MovementTests {
             movementManager = new MovementManager();
             mappy = new Mappy();
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
 
             hero = new Corpo("Corpo", new int[]{0, 0});
             hero.setMovementStrategy(new ShortestPathStrategy());
@@ -362,7 +362,7 @@ class MovementTests {
 
             // Valid map setup
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
         }
 
         @Test

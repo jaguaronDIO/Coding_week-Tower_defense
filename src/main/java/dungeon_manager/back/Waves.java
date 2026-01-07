@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Waves {
-    private ArrayList<Hero> heros;
+    private ArrayList<Hero> heros; //Liste des protoype de héros //Doivent être en haut à gauche de la case où ils spawnent
     private ArrayList<int[]> nbSpawnAndCooldown; //spawn en 0, cooldown en 1
     private int partialWave;
 
@@ -116,8 +116,8 @@ public class Waves {
             // create heros and send them
             Random random = new Random();
             int nbToSpawn = this.getNbSpawInWaves(this.getPartialWave());
-            int x = random.nextInt(5);
-            int y = random.nextInt(5);
+            int x = random.nextInt(Global.CaseHeight);
+            int y = random.nextInt(Global.CaseWidth);
             Hero hero = (Hero) this.heros.get(this.partialWave).copy();
             hero.setPosition(new int[]{hero.getPosition()[0]+x, hero.getPosition()[1]+y});
             this.setNbSpawnInWaves(this.getPartialWave(), nbToSpawn-1);

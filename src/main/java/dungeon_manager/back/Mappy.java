@@ -12,6 +12,8 @@ public class Mappy {
     //Pour aller plus vite, on garde en mémoire où sont les hero_entrance et les old_tech
     private List<int[]> hero_entrances;
     int[] old_tech;
+    //Pour les check
+    private boolean inBattle;
 
     public Mappy(){
         mappy = new Case[Global.mapNblines][Global.mapNbCol]; //Taille temporaire
@@ -22,6 +24,7 @@ public class Mappy {
         }
         old_tech = null;
         hero_entrances = new ArrayList<>();
+        inBattle = false;
     }
 
     public Case getCase(int x, int y){
@@ -30,6 +33,14 @@ public class Mappy {
 
     public void setCase(int x, int y, Posable p){
         mappy[x][y].setPos(p);
+    }
+
+    public void setBattle(boolean inBattle){
+        this.inBattle = inBattle;
+    }
+
+    public boolean getBattle(){
+        return inBattle;
     }
 
     public void setConstructible(int x, int y, boolean constructible){
@@ -103,7 +114,7 @@ public class Mappy {
     }
 
     public boolean construct(int x, int y,Posable pos){
-        if(mappy[x][y].construct(pos)){
+        if(mappy[x][y].construct(pos,inBattle)){
             if(this.isValid()){
                 return true;
             }
@@ -119,7 +130,7 @@ public class Mappy {
         hero_entrances.add(new int[]{x,y});
     }
 
-    public void setOld_tech(int x, int y){
+    public void setOldTech(int x, int y){
         if(old_tech == null){
             old_tech = new int[]{x,y};
             mappy[x][y].setConstructible(false);
