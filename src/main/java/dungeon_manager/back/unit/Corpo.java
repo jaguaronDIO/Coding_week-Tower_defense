@@ -1,5 +1,7 @@
 package main.java.dungeon_manager.back.unit;
 
+import main.java.dungeon_manager.front.Drawer;
+
 public class Corpo extends Hero {
 
     public Corpo(String type, int[] position) {
@@ -10,5 +12,10 @@ public class Corpo extends Hero {
         super.depCooldown = 3;
         super.value = 5;
         super.range = 10;
+    }
+
+    @Override
+    public void accept(Drawer drawer) {
+        drawer.drawCorpo(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
 }

@@ -1,6 +1,7 @@
 package main.java.dungeon_manager.back.posable.turret;
 
 import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.front.Drawer;
 
 public abstract class Turret extends Posable {
 
@@ -42,5 +43,7 @@ public abstract class Turret extends Posable {
     public void setRange(int range) {
         this.range = range;
     }
+
+    public abstract void accept(Drawer drawer);
 }
 
