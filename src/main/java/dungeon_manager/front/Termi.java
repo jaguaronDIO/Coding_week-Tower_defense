@@ -57,7 +57,7 @@ public class Termi {
         for (String listPosables : shop.getShop().keySet()) {
             int x = Global.playingZoneWidth + Global.minLeft*2;
             for (Posable posable : shop.getShop().get(listPosables)) {
-                posable.setPosition(new int[]{x, y});
+                posable.setPosition(new int[]{y, x});
                 x += Global.CaseWidth + Global.espaceShop;
             }
             y += Global.CaseHeight + Global.espaceShop;

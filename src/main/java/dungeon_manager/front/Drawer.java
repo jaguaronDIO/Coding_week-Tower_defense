@@ -44,7 +44,7 @@ public class Drawer implements DrawerVisitor{
     public void drawUser(int i, int j) throws IOException {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                TextCharacter c = s.getBackCharacter(j+k, i+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
+                TextCharacter c = s.getBackCharacter(i+k, j+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
                 s.newTextGraphics().setCharacter(i+k, j+l, c);
             }
         }
@@ -54,7 +54,7 @@ public class Drawer implements DrawerVisitor{
     public void drawEmpty(int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j+k, i+l, new TextCharacter('.'));
+                s.setCharacter(i+k, j+l, new TextCharacter('.'));
             }
         }
     }
@@ -82,7 +82,7 @@ public class Drawer implements DrawerVisitor{
     public void drawWall(Wall wall, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+                s.setCharacter(j+k, i+l, new TextCharacter('#'));
             }
         }
     }
@@ -109,16 +109,16 @@ public class Drawer implements DrawerVisitor{
          */
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+                s.setCharacter(j+k, i+l, new TextCharacter('#'));
             }
         }
 
         for (int k=0; k<3; k=k+1) {
             for (int l=0; l<3; l=l+1) {
-                s.setCharacter(i+k+1, j+l+1, new TextCharacter('@'));
+                s.setCharacter(j+k+1, i+l+1, new TextCharacter('@'));
             }
         }
-        s.setCharacter(i+2, j+2, new TextCharacter('@'));
+        s.setCharacter(j+2, i+2, new TextCharacter('@'));
 
     }
 
@@ -126,7 +126,7 @@ public class Drawer implements DrawerVisitor{
     public void drawObjective(Objective objective, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
+                s.setCharacter(i * Global.CaseWidth + k + Global.minLeft, j * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
             }
         }
 
