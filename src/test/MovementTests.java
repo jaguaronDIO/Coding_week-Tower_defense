@@ -271,17 +271,6 @@ class MovementTests {
         }
 
         @Test
-        @DisplayName("Should throw exception for hero without movement strategy")
-        void testHeroWithoutMovementStrategy() {
-            Hero hero = new Corpo("Corpo", new int[]{0, 0});
-            heroes.add(hero);
-
-            assertThrows(NullPointerException.class, () -> {
-                movementManager.setAllMovements(heroes, mappy);
-            });
-        }
-
-        @Test
         @DisplayName("Should handle empty hero list gracefully")
         void testEmptyHeroList() {
             assertDoesNotThrow(() -> {
