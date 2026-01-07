@@ -223,4 +223,14 @@ class CorpoTest {
         Corpo corpoNegative = new Corpo("CorpoNeg", new int[]{-5, -10});
         assertArrayEquals(new int[]{-5, -10}, corpoNegative.position);
     }
+
+    @Test
+    @DisplayName("Should deep copy the corpo")
+    void testCopy(){
+        Corpo Yohvann = new Corpo("groundUnit", new int[]{5, 10});
+        Corpo Yovhann = (Corpo) Yohvann.copy();
+        assertEquals(Yovhann.getHealth(), Yohvann.getHealth());
+        Yohvann.setHealth(1);
+        assertNotEquals(Yovhann.getHealth(), Yohvann.getHealth());
+    }
 }

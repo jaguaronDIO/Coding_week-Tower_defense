@@ -4,11 +4,17 @@ import main.java.dungeon_manager.front.Drawer;
 
 public class MachineGunTurret extends Turret {
 
-    public MachineGunTurret(){
+    public MachineGunTurret(int max_level){
+        super(max_level);
         this.damage = 50;
         this.attackCooldown = 20;
         this.range = 10;
         super.value = 15;
+    }
+
+    @Override
+    public String getName() {
+        return "Mitrailleuse";
     }
 
     @Override
@@ -21,7 +27,13 @@ public class MachineGunTurret extends Turret {
         super.level += 1;
         this.damage = (int) (damage*1.2);
         this.attackCooldown = (int) (attackCooldown*0.8);
-        return (int) (value*1.4);
+        this.range = (int) (range*1.1);
+        this.value = (int) (value*1.4);
+        return value;
+    }
+
+    public MachineGunTurret copy() {
+        return new MachineGunTurret(this.level);
     }
 
     @Override

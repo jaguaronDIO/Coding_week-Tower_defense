@@ -7,9 +7,16 @@ public class Objective extends Posable {
     private String type;
 
     public Objective(String type){
+        super(0);
         this.type = type;
         super.value = -1;
     }
+
+    @Override
+    public String getName() {
+        return type;
+    }
+
     @Override
     public int sell() {
         return value;
@@ -32,6 +39,10 @@ public class Objective extends Posable {
 
     public String getType() {
         return type;
+    }
+
+    public Objective copy() {
+        return new Objective(getType());
     }
 
     @Override

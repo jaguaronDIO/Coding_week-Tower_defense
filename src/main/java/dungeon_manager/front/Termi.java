@@ -39,10 +39,10 @@ public class Termi {
             Objective objective = new Objective("Waaaaaah");
             objective.setPosition(new int[]{2,9});
 
-            MachineGunTurret machineGunTurret = new MachineGunTurret();
+            MachineGunTurret machineGunTurret = new MachineGunTurret(1);
             machineGunTurret.setPosition(new int[]{7,3});
 
-            SpikeTrap spikeTrap = new SpikeTrap();
+            SpikeTrap spikeTrap = new SpikeTrap(1);
             spikeTrap.setPosition(new int[]{10,10});
 
             Corpo corpo = new Corpo("Bob", new int[]{9,9});

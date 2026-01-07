@@ -16,6 +16,33 @@ public abstract class Posable {
         this.position = position;
     }
 
+    public Posable(int max_level){
+        this.max_level = max_level;
+        this.level = 1;
+    }
+
+    public abstract String getName();
+
+    public int getLevel(){
+        return level;
+    }
+
+    public void setLevel(int level){
+        this.level = level;
+    }
+
+    public int getMaxLevel(){
+        return max_level;
+    }
+
+    public void setMaxLevel(int max_level){
+        this.max_level = max_level;
+    }
+
+    public int getValue(){
+        return value;
+    }
+
     public abstract int sell();
 
     public abstract int upgrade();
