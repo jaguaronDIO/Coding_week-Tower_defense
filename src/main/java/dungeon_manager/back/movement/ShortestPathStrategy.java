@@ -1,6 +1,7 @@
 package main.java.dungeon_manager.back.movement;
 
 import main.java.dungeon_manager.back.Mappy;
+import main.java.dungeon_manager.back.Global;
 
 import java.util.*;
 
@@ -73,8 +74,8 @@ public class ShortestPathStrategy implements MovementStrategy {
      */
     private ArrayList<int[]> bfs(int startX, int startY, int targetX, int targetY, Mappy mappy) {
         // Validate boundaries
-        if (startX < 0 || startX >= 10 || startY < 0 || startY >= 22 ||
-                targetX < 0 || targetX >= 10 || targetY < 0 || targetY >= 22) {
+        if (startX < 0 || startX >= Global.mapNblines || startY < 0 || startY >= Global.mapNbCol ||
+                targetX < 0 || targetX >= Global.mapNblines || targetY < 0 || targetY >= Global.mapNbCol) {
             return null;
         }
 
@@ -96,7 +97,7 @@ public class ShortestPathStrategy implements MovementStrategy {
         queue.offer(new int[]{startX, startY});
 
         // Visited array
-        boolean[][] visited = new boolean[10][22];
+        boolean[][] visited = new boolean[Global.mapNblines][Global.mapNbCol];
         visited[startX][startY] = true;
 
         // Parent map to reconstruct path
@@ -120,7 +121,7 @@ public class ShortestPathStrategy implements MovementStrategy {
                 int newY = y + dir[1];
 
                 // Check boundaries
-                if (newX < 0 || newX >= 10 || newY < 0 || newY >= 22) {
+                if (newX < 0 || newX >= Global.mapNblines || newY < 0 || newY >= Global.mapNbCol) {
                     continue;
                 }
 
