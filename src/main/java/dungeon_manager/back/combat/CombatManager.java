@@ -51,6 +51,7 @@ public class CombatManager {
     }
 
 
+
     public void remove(Hero hero) {
         heroes.remove(hero);
     }
