@@ -2,7 +2,9 @@ package main.java.dungeon_manager.back.shop;
 
 public interface ShopInterface {
 
-    public void buy(int money);
+    void buy(int money);
+    void sell(int money);
+    void setMoney(int money);
+    int getMoney();
 
-    public void sell(int money);
 }

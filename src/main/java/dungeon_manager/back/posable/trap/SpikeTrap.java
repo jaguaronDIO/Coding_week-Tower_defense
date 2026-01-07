@@ -4,8 +4,6 @@ import main.java.dungeon_manager.front.Drawer;
 
 public class SpikeTrap extends Trap{
 
-    private int cooldown;
-
     public SpikeTrap(int max_level){
         super(max_level);
         super.damage = 40;

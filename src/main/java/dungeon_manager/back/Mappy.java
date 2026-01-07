@@ -39,7 +39,7 @@ public class Mappy {
     public boolean correctInfo(){
             if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof Objective )){
                 return false;
-            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "Old_Tech")) ) {
+            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "OldTech")) ) {
                 return false;
             }
 

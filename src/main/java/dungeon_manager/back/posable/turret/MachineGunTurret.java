@@ -10,6 +10,7 @@ public class MachineGunTurret extends Turret {
         this.attackCooldown = 20;
         this.range = 10;
         super.value = 15;
+        super.active = true;
     }
 
     @Override
