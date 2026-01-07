@@ -1,6 +1,9 @@
 package main.java.dungeon_manager.back.combat;
 
+import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.trap.Trap;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.unit.Hero;
 
@@ -11,22 +14,39 @@ public class CombatManager {
     private List<Turret> vacant_turrets;
     private List<Hero> vacant_heroes;
     private List<Shoot> battle;
+    private List<Trap> traps;
+    private Objective objective;
 
     public CombatManager() {
         vacant_turrets = new ArrayList<>();
         vacant_heroes = new ArrayList<>();
         battle = new ArrayList<>();
+        traps = new ArrayList<>();
+        objective = null;
+    }
+
+    public void setObjective(Objective obj){
+        if(objective == null && obj.getType().equals("OldTech")){
+            objective = obj;
+        }
     }
 
     public void add(Hero hero) {
         vacant_heroes.add(hero);
     }
 
+    public void add(Objective obj) {};
+
+    public void add(Wall w) {};
+
+    public void add(Trap trap) {
+        traps.add(trap);
+    };
+
     public void add(Turret turret) {
             vacant_turrets.add(turret);
 
     }
-
 
 
     public void remove(Hero hero) {
@@ -45,6 +65,13 @@ public class CombatManager {
 
     public List<Hero> get_vacant_heroes() {
         return vacant_heroes;
+    }
+
+    public List<Trap> get_traps() {
+        return traps;
+    }
+    public Objective getObjective() {
+        return objective;
     }
 
 
@@ -211,6 +238,8 @@ public void proceed_battle(){
             }
         }
 }
+
+
 
 
 
