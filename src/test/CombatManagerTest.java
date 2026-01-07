@@ -70,8 +70,8 @@ class CombatManagerTest {
         combat_manager.clean();
         assertEquals(2,combat_manager.get_heroes().size());
         assertEquals(2,combat_manager.get_heroes().size());
-        heroes.getFirst().setHealth(0);
-        Turret turret = turrets.getFirst() ;
+        heroes.get(0).setHealth(0);
+        Turret turret = turrets.get(0) ;
         turret.sell();
         combat_manager.clean();
         assertEquals(1,combat_manager.get_vacant_turrets().size());
@@ -84,7 +84,7 @@ class CombatManagerTest {
 
     @Test
     void test_affect_and_liberate_force_free(){
-        combat_manager.affect(turrets.getFirst(),heroes.get(1));
+        combat_manager.affect(turrets.get(0),heroes.get(1));
         assertEquals(1,combat_manager.get_vacant_turrets().size());
         combat_manager.liberate();
         assertEquals(2, combat_manager.get_vacant_turrets().size());
@@ -111,7 +111,7 @@ class CombatManagerTest {
 
     @Test
     void test_affect_and_liberate_force_force() {
-        combat_manager.affect(turrets.getFirst(),heroes.get(1));
+        combat_manager.affect(turrets.get(0),heroes.get(1));
         assertEquals(1,combat_manager.get_vacant_turrets().size());
         combat_manager.liberate(heroes.get(1));
         assertEquals(2, combat_manager.get_vacant_turrets().size());
@@ -120,7 +120,7 @@ class CombatManagerTest {
     @Test
     void test_affect_until_die() {
         combat_manager.affect_all();
-        while (heroes.getFirst().getHealth() >= 0){
+        while (heroes.get(0).getHealth() >= 0){
             combat_manager.proceed_battle();
         }
         // la normalement il est mort

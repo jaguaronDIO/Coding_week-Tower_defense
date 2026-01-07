@@ -228,7 +228,7 @@ public Hero to_shoot(Turret turret) {
     if(heroes.isEmpty()){
         return null;
     }
-    Hero my_hero = heroes.getFirst();
+    Hero my_hero = heroes.get(0);
     for(Hero hero : heroes) {
         if(hero.getDist() < my_hero.getDist()){
             my_hero = hero;
