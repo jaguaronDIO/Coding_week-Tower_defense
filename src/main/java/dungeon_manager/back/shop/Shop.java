@@ -1,21 +1,27 @@
 package main.java.dungeon_manager.back.shop;
 
+import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.Trap;
-import main.java.dungeon_manager.back.posable.turret.Turret;
+
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Arrays;
 
 public class Shop implements ShopInterface{
 
     private int money;
-    private HashMap<String, ArrayList<Posable>> shop;
+    private boolean[][][] CaseAccess;
+    private Posable[] shop;
     
-    public Shop(int money, HashMap<String, ArrayList<Posable>> shop) {
+    public Shop(int money,Posable[] shop) {
         this.money = money;
         this.shop = shop;
+        this.CaseAccess = new boolean[Global.mapNblines][Global.mapNbCol][shop.length];
+        for (int i = 0; i < Global.mapNblines; i++) {
+            for (int j = 0; j < Global.mapNbCol; j++) {
+                Arrays.fill(CaseAccess[i][j],true);
+            }
+        }
     }
 
     @Override
@@ -36,12 +42,31 @@ public class Shop implements ShopInterface{
         return money;
     }
     
-    public void setShop(HashMap<String, ArrayList<Posable>> shop) {
-        this.shop = shop;
+    public void setShop(ArrayList<Posable> shop) {
+        this.shop = new Posable[shop.size()];
+        for (int i = 0; i < shop.size(); i++) {
+            this.shop[i] = shop.get(i);
+        }
+        this.CaseAccess = new boolean[Global.mapNblines][Global.mapNbCol][this.shop.length];
+        for (int i = 0; i < Global.mapNblines; i++) {
+            for (int j = 0; j < Global.mapNbCol; j++) {
+                Arrays.fill(CaseAccess[i][j],true);
+            }
+        }
+
+
     }
 
-    public HashMap<String, ArrayList<Posable>> getShop() {
+    public Posable[] getOriginalShop(){
         return shop;
+    }
+
+    public boolean[][][] getCaseAccess() {
+        return CaseAccess;
+    }
+
+    public ArrayList<Posable> getShop() {
+        return new ArrayList<>(Arrays.asList(this.shop));
     }
 
     public boolean checkMoney(int money) {
@@ -54,19 +79,30 @@ public class Shop implements ShopInterface{
         }
     }
 
-    public ArrayList<Posable> getCaseShop(ArrayList<Posable> Posed){
+    public ArrayList<Posable> getCaseShop(int x, int y) {
         ArrayList<Posable> caseShop = new ArrayList<>();
-        for (Posable p : Posed){
-            if (p instanceof Turret || p instanceof Trap) {
-                return caseShop;
-            }
-            if (p instanceof Wall){
-                caseShop.addAll(this.shop.get("Turrets"));
-                return caseShop;
+        for (int i = 0; i < this.shop.length; i++) {
+            if(CaseAccess[x][y][i]){
+                caseShop.add(this.shop[i]);
             }
         }
-        caseShop.addAll(this.shop.get("Walls"));
-        caseShop.addAll(this.shop.get("Traps"));
         return caseShop;
+    }
+
+    public void setCaseAccessNone(int x, int y) {
+         Arrays.fill(CaseAccess[x][y],false);
+    }
+
+    public void setCaseAccess(int x, int y,ArrayList<Posable> available) {
+        for (int i = 0; i < this.shop.length; i++) {
+            CaseAccess[x][y][i] = available.contains(this.shop[i]);
+        }
+    }
+
+    //Does not set back at true what was false
+    public void setCaseAccess(int x, int y,ArrayList<Posable> available,boolean[] right) {
+        for (int i = 0; i < this.shop.length; i++) {
+            CaseAccess[x][y][i] = (available.contains(this.shop[i]) && right[i]) ;
+        }
     }
 }
