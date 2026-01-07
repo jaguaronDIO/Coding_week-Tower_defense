@@ -29,11 +29,16 @@ public class Game {
     private Mappy map;
     private Shop shop;
     private ArrayList<Posable> posables;
-    private ArrayList<Hero> heroes;
+    private ArrayList<Hero> heroes; //Liste de héros concrètement présent
     private ArrayList<Waves> waves;
     private int numWaves;
     private MovementManager movementManager;
     private CombatManager combatManager;
+    private boolean inBattle;
+    private ArrayList<Integer> timer;
+    private int level;
+    private boolean win;
+    private boolean inWaves;
 
     public Game() {
         this.PV = 20; //TODO reflechir si on le garde comme ca
@@ -44,6 +49,11 @@ public class Game {
         this.numWaves = 0;
         this.movementManager = new MovementManager();
         this.combatManager = new CombatManager();
+        this.inBattle = false;
+        this.timer = new ArrayList<>();
+        this.level = 1;
+        this.win = false;
+        this.inWaves = false;
         MachineGunTurret mgt = new MachineGunTurret(1);
         Wall E = new Wall();
         SpikeTrap spikeTrap = new SpikeTrap(1);
@@ -94,7 +104,7 @@ public class Game {
         this.posables = posables;
     }
 
-    public ArrayList<Hero> getHeroes(ArrayList<Hero> heroes) {
+    public ArrayList<Hero> getHeroes() {
         return heroes;
     }
 
@@ -134,6 +144,42 @@ public class Game {
         this.combatManager = combatManager;
     }
 
+    public boolean isInBattle() {
+        return inBattle;
+    }
+
+    public void setInBattle(boolean inBattle) {
+        this.inBattle = inBattle;
+    }
+
+    public int getCurentTimer() {
+        return timer.getFirst();
+    }
+
+    public void addTimer(int timer) {
+        this.timer.add(timer);
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public boolean hasWon() {
+        return this.win && !this.inBattle;
+    }
+
+    public boolean isInWaves() {
+        return inWaves;
+    }
+
+    public ArrayList<Hero> getHeroesofWaves() {
+        return this.waves.get(this.numWaves).getHeros();
+    }
+
     /* ----------------------gestion des heros -------------------------- */
 
     //TODO gestion des heros (mort)
@@ -143,17 +189,38 @@ public class Game {
     public void createHeroes() {
         // on cree les heros par waves, en admettant que le timer est bon
         int nbHeroesCreate = this.getWaves().get(numWaves).getSpawn();
-        for (int i = 0; i < nbHeroesCreate; i=i+1) {
+        for (int i = 0; i < nbHeroesCreate; i = i + 1) {
             heroes.add(waves.get(numWaves).spawnHero(map.getEntrances().getFirst()));
         }
     }
 
-    public void removeDeadHeros() {
+    public void createHero() {
+        if (this.waves.get(numWaves).getCooldown() == 0) {
+            Hero hero = waves.get(numWaves).spawnHero(map.getEntrances().getFirst());
+            if(hero != null) {
+                heroes.add(hero);
+                combatManager.add(hero);
+            }
+
+        }
+    }
+
+    public void clean() {
+        ArrayList<Hero> heroes = new ArrayList<>(this.heroes);
+        for (Hero hero : heroes) {
+            if(hero == null){
+                this.heroes.remove(hero);
+            } else if(hero.getHealth() <= 0){
+                this.heroes.remove(hero);
+                this.shop.sell(hero.getvalue());
+            }
+        }
+        posables.removeIf(pos -> pos == null || pos.isSold());
         combatManager.clean();
     }
 
     public void setHeroesMovements() {
-        movementManager.setAllMovements(heroes, map);
+        movementManager.setAllMovements(this.getHeroesofWaves(), map);
     }
 
     public void moveHeroes() {
@@ -164,26 +231,107 @@ public class Game {
     /* ---------------- gestion de la map --------------------*/
 
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
-    public void DoAPurchase(int x, int y, Posable posable) {
-        boolean check = this.map.construct(x, y, posable);
-        if (check) {
-            this.shop.buy(posable.getValue());
-            combatManager.add(posable);
+    public void Purchase(int x, int y, Posable posable) {
+        if (this.shop.checkMoney(posable.value)) {
+            if (this.map.construct(x, y, posable)) {
+                this.shop.buy(posable.getValue());
+                combatManager.add(posable);
+                this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
+            }
         }
     }
 
     // quand sell, map fait deconstruire, renvoie -1 si pas vendu, valeur gagne si reussi a vendre, dire a shop l'argent gagne
-    public void DoASale(int x, int y) {
-        int value = this.map.sell(x,y);
-        if (value > 0) {
+    public void Sell(int x, int y) {
+        int value = this.map.sell(x, y);
+        if (value >= 0) {
             this.shop.sell(value);
-            combatManager.clean();
+            this.clean();
+            this.combatManager.clean();
+            this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
         }
     }
 
 
-    //TODO gestion de la vie du joueur
     public boolean isDead() {
         return (this.PV <= 0);
     }
+
+    public void beHurt() {
+        this.PV -= this.combatManager.hurt_player();
+    }
+
+    public void update() {
+        this.updateWaveTimer();
+        if (inBattle) {
+            this.combatManager.proceed_battle();
+            this.beHurt();
+            this.clean();
+            this.movementManager.move(this.heroes);
+        }
+    }
+
+    public void decreaseWavesCounter() {
+        this.waves.get(numWaves).decreaseCooldwn();
+    }
+
+    public void decreaseTimer() {
+        if (this.timer.isEmpty()) {
+            this.win = true;
+        } else {
+            this.timer.set(0, this.timer.getFirst() - 1);
+            if (this.timer.getFirst() <= 0) {
+                this.timer.removeFirst();
+                this.inBattle = true;
+                this.inWaves = true;
+            }
+        }
+    }
+
+    public void updateCurrentWave() {
+        if(isInWaves()){
+            if(this.numWaves >= this.waves.size()) {
+                this.win = true;
+            } else {
+                if (this.waves.get(numWaves).getCooldown() == 0) {
+                    this.createHero();
+                    if (this.waves.get(numWaves).getSpawn() == 0) {
+                        this.numWaves++;
+                        this.inWaves = false;
+                        if (this.numWaves == this.waves.size()) {
+                            this.win = true;
+
+                        }
+                    }
+                } else {
+                    this.decreaseWavesCounter();
+                }
+            }
+        }
+
+    }
+
+    public void updateWaveTimer() {
+        if(inBattle) {
+            if(inWaves) {
+                this.updateCurrentWave();
+            } else {
+                if(this.heroes.isEmpty()) {
+                    this.inBattle = false;
+                }
+            }
+        } else {
+            this.decreaseTimer();
+        }
+    }
+
+    public void goToWave(){
+        if(!inBattle) {
+            this.timer.set(0,0);
+        }
+    }
+
+
 }
+
+

@@ -35,7 +35,7 @@ public class MovementManager {
 
             if (res != null && !res.isEmpty() && path != null) {
                 hero.setMovements(res);
-                hero.setDist(path.size());
+                hero.setDist(path.size()*Global.CaseHeight);
             } else {
                 // No valid movements
                 hero.setMovements(new ArrayList<>()); // empty list
@@ -56,7 +56,7 @@ public class MovementManager {
 
         if (res != null && !res.isEmpty() && path != null) {
             hero.setMovements(res);
-            hero.setDist(path.size());
+            hero.setDist(path.size()*Global.CaseHeight);
         } else {
             // No valid movements
             hero.setMovements(new ArrayList<>()); // empty list

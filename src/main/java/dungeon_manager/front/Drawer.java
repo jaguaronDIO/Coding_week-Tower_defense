@@ -44,8 +44,8 @@ public class Drawer implements DrawerVisitor{
     public void drawUser(int i, int j) throws IOException {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                TextCharacter c = s.getBackCharacter(i+k, j+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
-                s.newTextGraphics().setCharacter(i+k, j+l, c);
+                TextCharacter c = s.getBackCharacter(j+k, i+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
+                s.newTextGraphics().setCharacter(j+k, i+l, c);
             }
         }
     }
@@ -54,7 +54,7 @@ public class Drawer implements DrawerVisitor{
     public void drawEmpty(int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('.'));
+                s.setCharacter(j+k, i+l, new TextCharacter('.'));
             }
         }
     }
@@ -65,9 +65,9 @@ public class Drawer implements DrawerVisitor{
         int pos = 0;
         for (Character c : str.toCharArray()) {
             if (accepted) {
-                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
+                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
             } else {
-                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
+                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
             }
         }
     }
@@ -75,14 +75,14 @@ public class Drawer implements DrawerVisitor{
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
-        s.setCharacter(i, j, new TextCharacter('C'));
+        s.setCharacter(j, i, new TextCharacter('C'));
     }
 
     @Override
     public void drawWall(Wall wall, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+                s.setCharacter(j+k, i+l, new TextCharacter('#'));
             }
         }
     }
@@ -92,7 +92,7 @@ public class Drawer implements DrawerVisitor{
         // spike is *
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('*'));
+                s.setCharacter(j+k, i+l, new TextCharacter('*'));
             }
         }
     }
@@ -109,16 +109,16 @@ public class Drawer implements DrawerVisitor{
          */
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+                s.setCharacter(j+k, i+l, new TextCharacter('#'));
             }
         }
 
         for (int k=0; k<3; k=k+1) {
             for (int l=0; l<3; l=l+1) {
-                s.setCharacter(i+k+1, j+l+1, new TextCharacter('@'));
+                s.setCharacter(j+k+1, i+l+1, new TextCharacter('@'));
             }
         }
-        s.setCharacter(i+2, j+2, new TextCharacter('@'));
+        s.setCharacter(j+2, i+2, new TextCharacter('@'));
 
     }
 
@@ -126,7 +126,7 @@ public class Drawer implements DrawerVisitor{
     public void drawObjective(Objective objective, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i * Global.CaseWidth + k + Global.minLeft, j * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
+                s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
             }
         }
 

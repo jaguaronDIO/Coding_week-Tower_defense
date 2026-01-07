@@ -63,6 +63,7 @@ public class CombatManager {
     }
 
 
+
     public void remove(Hero hero) {
         heroes.remove(hero);
     }
@@ -227,7 +228,7 @@ public Hero to_shoot(Turret turret) {
     if(heroes.isEmpty()){
         return null;
     }
-    Hero my_hero = heroes.getFirst();
+    Hero my_hero = heroes.get(0);
     for(Hero hero : heroes) {
         if(hero.getDist() < my_hero.getDist()){
             my_hero = hero;
@@ -261,6 +262,7 @@ public int hurt_player(){
             if(hero.getHealth() > 0){
                 if(objective.getPosition()[0] == getCaseFromHeroPos(hero.getPosition())[0] && objective.getPosition()[1] == getCaseFromHeroPos(hero.getPosition())[1] ){
                     hero.setHealth(0);
+                    hero.setValue(0);
                     dmg++;
                 }
             }

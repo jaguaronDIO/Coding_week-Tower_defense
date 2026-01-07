@@ -9,6 +9,7 @@ import com.googlecode.lanterna.terminal.Terminal;
 import main.java.dungeon_manager.back.Case;
 import main.java.dungeon_manager.back.Game;
 import main.java.dungeon_manager.back.Global;
+import main.java.dungeon_manager.back.Waves;
 import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.shop.Shop;
@@ -99,6 +100,11 @@ public class Termi {
 
 
             game.getCombatManager().setObjective(game.getMap().getOldTech());
+            ArrayList<Waves> waves = new ArrayList<>();
+            Waves wave1 = new Waves();
+            wave1.addNbSpawnCooldownInWaves(1, 10);
+            waves.add(wave1);
+            game.setWaves(waves);
 
             initialyzePosShop(game.getShop());
 
@@ -113,11 +119,12 @@ public class Termi {
                         keepRunning = false;
                     } else if (keyStroke.getKeyType() == KeyType.Enter || keyStroke.getKeyType() == KeyType.Backspace){
                         if (inShop) {
-                            game.DoAPurchase(selected[0], selected[1], game.getShop().getSelected(posShop[0], posShop[1]));
+                            game.Purchase(selected[0], selected[1], game.getShop().getSelected(posShop[0], posShop[1]).copy());
                             inShop = false;
                         } else {
                             inShop = true;
-                            selected = new int[]{playerPosition[0]/Global.CaseWidth, playerPosition[1]/Global.CaseHeight};
+                            selected = new int[]{playerPosition[0]/Global.CaseWidth - 1, playerPosition[1]/Global.CaseHeight - 1};
+                            System.out.println(Arrays.toString(selected));
                             shopTemp = game.getShop().getCaseShop(game.getMap().getCase(selected[0], selected[1]).getPos());
                         }
                     } else {
@@ -125,6 +132,7 @@ public class Termi {
                             userMoveShop(keyStroke, posShop, game);
                         } else {
                             userMoveMap(keyStroke, playerPosition);
+                            System.out.println(Arrays.toString(playerPosition));
                         }
                     }
                 }
@@ -160,7 +168,7 @@ public class Termi {
                         int x_term = x*Global.CaseWidth;
                         int y_term = y*Global.CaseHeight;
                         if (game.getMap().getCase(x, y).getPos() == null){
-                            drawer.drawEmpty(y_term + Global.minLeft, x_term+Global.minTop);
+                            drawer.drawEmpty(x_term + Global.minLeft, y_term+Global.minTop);
                         } else {
                             game.getMap().getCase(x, y).getPos().accept(drawer);
                         }
@@ -170,6 +178,9 @@ public class Termi {
 
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
+//                if (inShop){
+//                    drawer.drawUser(shopTemp.get(0).getPosition()[0] + playerPosition[0], shopTemp.get(0).getPosition()[1] + playerPosition[1]);
+//                }
 
                 screen.refresh();
 
