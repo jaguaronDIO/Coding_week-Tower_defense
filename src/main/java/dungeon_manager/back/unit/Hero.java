@@ -7,6 +7,7 @@ public abstract class Hero extends Unit{
     protected List<int[]> movements;
     protected int damageToBase;
     protected int value;
+    protected int dist;
 
     public Hero(String type, int[] position ) {
         super(type, position);
@@ -35,5 +36,13 @@ public abstract class Hero extends Unit{
     @Override
     public int get_damage() {
         return damage;
+    }
+
+    public int getDist(){
+        return dist;
+    }
+
+    public void setDist(int dist){
+        this.dist = dist;
     }
 }

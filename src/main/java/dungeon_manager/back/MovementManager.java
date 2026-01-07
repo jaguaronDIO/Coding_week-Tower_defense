@@ -60,8 +60,13 @@ public class MovementManager {
 
     }
 
+    public void init(ArrayList<Hero> heroes, Map mappy){
+        for (Hero hero : heroes){
 
+        }
+    }
 
-    public void move (ArrayList<Hero> heroes, Map mappy){
+    public void move (ArrayList<Hero> heroes){
+
     }
 }
