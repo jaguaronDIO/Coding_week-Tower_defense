@@ -1,52 +1,64 @@
 package main.java.dungeon_manager.back.movement;
 
 import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.unit.Hero;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.*;
 
-public class ShortestPathStrategy implements MovementStrategy{
+public class ShortestPathStrategy implements MovementStrategy {
 
-    private ArrayList<int []> convertMovements(ArrayList<int []> mov){
-        Collections.reverse(mov);
-        ArrayList<int []> res = new ArrayList<>();
-        int [] prev_pos = mov.get(0);
-        mov.remove(0);
+    /**
+     * Converts a path of coordinates into movement commands
+     * @param path List of [x, y] coordinates from start to target
+     * @return List of [axis, target] movement commands
+     */
+    private ArrayList<int[]> convertMovements(ArrayList<int[]> path) {
+        if (path == null || path.size() <= 1) {
+            return new ArrayList<>();
+        }
+
+        Collections.reverse(path);
+        ArrayList<int[]> res = new ArrayList<>();
+        int[] prev_pos = path.get(0);
+
         boolean horizontal = false;
         boolean vertical = false;
         int[] current_elem = new int[2];
-        int diffx, diffy;
-        for (int [] pos : mov){
-            diffx = pos[0] - prev_pos[0];
-            diffy = pos[1] - prev_pos[1];
-            if (diffx != 0){
+
+        for (int i = 1; i < path.size(); i++) {
+            int[] pos = path.get(i);
+            int diffx = pos[0] - prev_pos[0];
+            int diffy = pos[1] - prev_pos[1];
+
+            if (diffx != 0) {
+                // Moving horizontally
                 if (horizontal) {
                     current_elem[1] += diffx / Math.abs(diffx);
                 } else {
-                    if (current_elem[1] != 0){
-                        res.add(new int[]{current_elem[0], current_elem[1]});;
+                    if (current_elem[1] != 0) {
+                        res.add(new int[]{current_elem[0], current_elem[1]});
                     }
                     vertical = false;
                     horizontal = true;
-                    current_elem[0] = 0;
-                    current_elem[1] = diffx / Math.abs(diffx);
+                    current_elem = new int[]{0, prev_pos[0] + (diffx / Math.abs(diffx))};
                 }
-            } else {
+            } else if (diffy != 0) {
+                // Moving vertically
                 if (vertical) {
                     current_elem[1] += diffy / Math.abs(diffy);
                 } else {
-                    if (current_elem[1] != 0){
-                        res.add(new int[]{current_elem[0], current_elem[1]});;
+                    if (current_elem[1] != 0) {
+                        res.add(new int[]{current_elem[0], current_elem[1]});
                     }
                     horizontal = false;
                     vertical = true;
-                    current_elem[0] = 1;
-                    current_elem[1] = diffy / Math.abs(diffy);
+                    current_elem = new int[]{1, prev_pos[1] + (diffy / Math.abs(diffy))};
                 }
             }
+
+            prev_pos = pos;
         }
 
+        // Add the last movement segment
         if (current_elem[1] != 0) {
             res.add(new int[]{current_elem[0], current_elem[1]});
         }
@@ -54,60 +66,127 @@ public class ShortestPathStrategy implements MovementStrategy{
         return res;
     }
 
-    private ArrayList<int []> dfs(int x, int y, int targetX, int targetY, boolean[][] visited, Mappy mappy) {
-        if (x < 0 || x >= 10 || y < 0 || y >= 22) {
+    /**
+     * BFS implementation to find shortest path
+     * Time Complexity: O(rows * cols)
+     * Space Complexity: O(rows * cols)
+     */
+    private ArrayList<int[]> bfs(int startX, int startY, int targetX, int targetY, Mappy mappy) {
+        // Validate boundaries
+        if (startX < 0 || startX >= 10 || startY < 0 || startY >= 22 ||
+                targetX < 0 || targetX >= 10 || targetY < 0 || targetY >= 22) {
             return null;
         }
-        if (x == targetX && y == targetY) {
-            ArrayList<int[]> sol = new ArrayList<>();
-            sol.add(new int[]{x, y});
-            return sol;
-        }
-        if (visited[x][y] || !mappy.getCase(x, y).isWalkable()) {
+
+        // Check if start and target are walkable
+        if (!mappy.getCase(startX, startY).isWalkable() ||
+                !mappy.getCase(targetX, targetY).isWalkable()) {
             return null;
         }
-        visited[x][y] = true;
 
-        int max_len = 1000000000;
-        ArrayList<int[]>  best_path = new ArrayList<>();
-        ArrayList<int[]>  current_path;
+        // If already at target
+        if (startX == targetX && startY == targetY) {
+            ArrayList<int[]> path = new ArrayList<>();
+            path.add(new int[]{startX, startY});
+            return path;
+        }
 
-        current_path = dfs(x + 1, y, targetX, targetY, visited, mappy);
-        if (current_path != null){
-            current_path.add(new int[]{x, y});
-            if (current_path.size() < max_len ){
-                max_len = current_path.size();
-                best_path = current_path;
-            }
-        }
-        current_path = dfs(x - 1, y, targetX, targetY, visited, mappy);
-        if (current_path != null){
-            current_path.add(new int[]{x, y});
-            if (current_path.size() < max_len ){
-                max_len = current_path.size();
-                best_path = current_path;
-            }
-        }
-        current_path = dfs(x , y+1, targetX, targetY, visited, mappy);
-        if (current_path != null){
-            current_path.add(new int[]{x, y});
-            if (current_path.size() < max_len ){
-                max_len = current_path.size();
-                best_path = current_path;
-            }
-        }
-        current_path = dfs(x, y-1, targetX, targetY, visited, mappy);
-        if (current_path != null) {
-            current_path.add(new int[]{x, y});
-            if (current_path.size() < max_len) {
-                best_path = current_path;
-            }
-        }
-        return best_path;
+        // Queue for BFS: stores [x, y] coordinates
+        Queue<int[]> queue = new LinkedList<>();
+        queue.offer(new int[]{startX, startY});
 
+        // Visited array
+        boolean[][] visited = new boolean[10][22];
+        visited[startX][startY] = true;
+
+        // Parent map to reconstruct path
+        Map<String, int[]> parent = new HashMap<>();
+        parent.put(startX + "," + startY, null);
+
+        // Directions: right, left, down, up
+        int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+        boolean found = false;
+
+        // BFS loop
+        while (!queue.isEmpty() && !found) {
+            int[] current = queue.poll();
+            int x = current[0];
+            int y = current[1];
+
+            // Explore all 4 directions
+            for (int[] dir : directions) {
+                int newX = x + dir[0];
+                int newY = y + dir[1];
+
+                // Check boundaries
+                if (newX < 0 || newX >= 10 || newY < 0 || newY >= 22) {
+                    continue;
+                }
+
+                // Check if already visited
+                if (visited[newX][newY]) {
+                    continue;
+                }
+
+                // Check if walkable
+                if (!mappy.getCase(newX, newY).isWalkable()) {
+                    continue;
+                }
+
+                // Mark as visited
+                visited[newX][newY] = true;
+
+                // Store parent for path reconstruction
+                parent.put(newX + "," + newY, new int[]{x, y});
+
+                // Check if we reached the target
+                if (newX == targetX && newY == targetY) {
+                    found = true;
+                    break;
+                }
+
+                // Add to queue for further exploration
+                queue.offer(new int[]{newX, newY});
+            }
+        }
+
+        // If target was not found
+        if (!found) {
+            return null;
+        }
+
+        // Reconstruct path from target to start
+        ArrayList<int[]> path = new ArrayList<>();
+        String current = targetX + "," + targetY;
+
+        while (current != null) {
+            String[] coords = current.split(",");
+            int x = Integer.parseInt(coords[0]);
+            int y = Integer.parseInt(coords[1]);
+            path.add(new int[]{x, y});
+
+            int[] parentCoords = parent.get(current);
+            if (parentCoords == null) {
+                current = null;
+            } else {
+                current = parentCoords[0] + "," + parentCoords[1];
+            }
+        }
+
+        // Path is currently from target to start, but we need start to target
+        // convertMovements will reverse it, so we return as-is
+        return path;
     }
 
-    public ArrayList<int []> compute(int x, int y, int targetX, int targetY, Mappy mappy){
-        return convertMovements(dfs(x,y, targetX, targetY, new boolean[10][22], mappy));
+    @Override
+    public ArrayList<int[]> compute(int x, int y, int targetX, int targetY, Mappy mappy) {
+        ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
+
+        if (path == null) {
+            return null;
+        }
+
+        return convertMovements(path);
     }
 }
