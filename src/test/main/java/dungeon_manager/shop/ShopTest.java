@@ -85,13 +85,13 @@ class ShopTest {
     @Test
     void getCaseShop() {
         ArrayList<Posable> Expected = new ArrayList<>();
-        assertEquals(Expected, shop.getCaseShop(Turrets), "Case shop should be empty");
-        assertEquals(Expected, shop.getCaseShop(Traps), "Case shop should be empty");
+        assertEquals(Expected, shop.getCaseShop(mgt), "Case shop should be empty");
+        assertEquals(Expected, shop.getCaseShop(spikeTrap), "Case shop should be empty");
         Expected.addAll(Turrets);
-        assertEquals(Expected, shop.getCaseShop(Walls), "Case shop should contain machinegun turrets");
+        assertEquals(Expected, shop.getCaseShop(E), "Case shop should contain machinegun turrets");
         Expected.clear();
         Expected.addAll(Walls);
         Expected.addAll(Traps);
-        assertEquals(Expected, shop.getCaseShop(new ArrayList<>()), "Case shop should contain walls and spike trap");
+        assertEquals(Expected, shop.getCaseShop(), "Case shop should contain walls and spike trap");
     }
 }

@@ -3,6 +3,7 @@ package main.java.dungeon_manager.front;
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
+import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
@@ -54,6 +55,19 @@ public class Drawer implements DrawerVisitor{
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
                 s.setCharacter(i+k, j+l, new TextCharacter('.'));
+            }
+        }
+    }
+
+    @Override
+    public void drawMoney(int value, int x, int y, boolean accepted){
+        String str = String.valueOf(value);
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            if (accepted) {
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
+            } else {
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
             }
         }
     }
@@ -112,7 +126,7 @@ public class Drawer implements DrawerVisitor{
     public void drawObjective(Objective objective, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('$'));
+                s.setCharacter(i * Global.CaseWidth + k + Global.minLeft, j * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
             }
         }
 
