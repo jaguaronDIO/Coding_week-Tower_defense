@@ -2,7 +2,10 @@ package main.java.dungeon_manager.back.unit;
 
 import main.java.dungeon_manager.back.movement.MovementStrategy;
 
+import main.java.dungeon_manager.front.Drawer;
+
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Hero extends Unit{
 
@@ -81,4 +84,7 @@ public abstract class Hero extends Unit{
         }
 
     }
+
+
+    public abstract void accept(Drawer drawer);
 }

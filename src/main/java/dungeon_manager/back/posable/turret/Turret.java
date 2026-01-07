@@ -9,6 +9,7 @@ public abstract class Turret extends Posable {
     protected int damage;
     protected int attackCooldown;
     protected boolean active;
+    private int currentCooldown;
 
     public Turret(int max_level) {
         super(max_level);
@@ -46,6 +47,20 @@ public abstract class Turret extends Posable {
 
     public int getDamage() {
         return damage;
+    }
+
+    public void resetCurrentCooldown(){
+        this.currentCooldown = this.attackCooldown;
+    }
+
+    public int attack(){
+        if (currentCooldown == 0) {
+            this.resetCurrentCooldown();
+            return damage;
+        } else {
+            this.currentCooldown -= 1;
+            return 0;
+        }
     }
 
     public int getRange() {
