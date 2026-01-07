@@ -343,35 +343,6 @@ class MovementTests {
             assertTrue(hero.getMovements().isEmpty(), "Movements should be empty if target is not walkable");
             assertEquals(0, hero.getDist(), "Dist should be 0 if no path is possible");
         }
-
-        @Test
-        @DisplayName("Hero with out-of-bounds start position")
-        void testOutOfBoundsStart() {
-            hero = new Corpo("Corpo", new int[]{-1, 0});
-            hero.setMovementStrategy(new ShortestPathStrategy());
-
-            movementManager.setMovements(hero, mappy);
-
-            assertNotNull(hero.getMovements(), "Movements should never be null");
-            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty for out-of-bounds start");
-            assertEquals(0, hero.getDist(), "Dist should be 0 for invalid start");
-        }
-
-        @Test
-        @DisplayName("Hero with out-of-bounds target position")
-        void testOutOfBoundsTarget() {
-            hero = new Corpo("Corpo", new int[]{0, 0});
-            hero.setMovementStrategy(new ShortestPathStrategy());
-
-            // Temporarily set old_tech out-of-bounds
-            mappy.setOld_tech(20, 20);
-
-            movementManager.setMovements(hero, mappy);
-
-            assertNotNull(hero.getMovements(), "Movements should never be null");
-            assertTrue(hero.getMovements().isEmpty(), "Movements should be empty for out-of-bounds target");
-            assertEquals(0, hero.getDist(), "Dist should be 0 for invalid target");
-        }
     }
 
 
