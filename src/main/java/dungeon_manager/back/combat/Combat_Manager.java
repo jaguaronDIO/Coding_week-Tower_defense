@@ -1,5 +1,6 @@
 package main.java.dungeon_manager.back.combat;
 
+import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.unit.Hero;
 
@@ -21,16 +22,20 @@ public class Combat_Manager {
         vacant_heroes.add(hero);
     }
 
-    public void add_turret(Turret turret) {
-        vacant_turrets.add(turret);
+    public void add_Posable(Posable pos) {
+        if (pos instanceof Turret) {
+            vacant_turrets.add((Turret) pos);
+        }
     }
 
     public void remove_hero(Hero hero) {
         vacant_heroes.remove(hero);
     }
 
-    public void remove_turret(Turret turret) {
-        vacant_turrets.remove(turret);
+    public void remove_turret(Posable pos) {
+        if (pos instanceof Turret) {
+            vacant_turrets.remove((Turret) pos);
+        }
     }
 
     public List<Turret> get_vacant_turrets() {
