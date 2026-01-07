@@ -9,6 +9,7 @@ public abstract class Posable {
     public int level;
     public int[] position;
 
+
     public int[]  getPosition() {
         return position;
     }

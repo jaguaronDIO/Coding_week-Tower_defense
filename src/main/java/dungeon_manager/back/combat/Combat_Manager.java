@@ -18,21 +18,20 @@ public class Combat_Manager {
         battle = new ArrayList<>();
     }
 
-    public void add_hero(Hero hero) {
+    public void add(Hero hero) {
         vacant_heroes.add(hero);
     }
 
-    public void add_Posable(Posable pos) {
-        if (pos instanceof Turret) {
-            vacant_turrets.add((Turret) pos);
-        }
+    public void add(Turret turret) {
+            vacant_turrets.add(turret);
+
     }
 
-    public void remove_hero(Hero hero) {
+    public void remove(Hero hero) {
         vacant_heroes.remove(hero);
     }
 
-    public void remove_turret(Posable pos) {
+    public void remove(Posable pos) {
         if (pos instanceof Turret) {
             vacant_turrets.remove((Turret) pos);
         }
