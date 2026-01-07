@@ -31,6 +31,24 @@ public class Case {
     }
 
     //Note : construire ne coûte pas directement d'argent, l'argent n'est retiré que si on a réussi à construire et sera calculer à ce moment-là.
+    public boolean construct(Posable pos,boolean inBattle) {
+        if(inBattle){
+            if (this.pos == null && this.constructible && pos != null && !(pos instanceof Turret)) {
+                if(pos instanceof Wall){
+                    return false;
+                }
+                this.pos = pos;
+                return true;
+            } else if ( pos instanceof Turret) {
+                this.pos = pos;
+                return true;
+            }
+            return false;
+        } else {
+           return this.construct(pos);
+        }
+    }
+    //De base on considère ne pas être inBattle de base
     public boolean construct(Posable pos) {
         if (this.pos == null && this.constructible && pos != null && !(pos instanceof Turret)) {
             this.pos = pos;
@@ -42,6 +60,28 @@ public class Case {
         return false;
     }
 
+    public int sell(boolean inBattle) {
+        if(inBattle){
+            if (this.pos != null && this.constructible) {
+                if(this.pos instanceof Wall){
+                    return -1;
+                }
+                int value = this.pos.sell();
+                if (value > -1) {
+                    if(this.pos instanceof Turret) {
+                        this.pos = new Wall();
+                    } else {
+                        this.pos = null;
+                    }
+                    return value;
+                }
+            }
+            return -1;
+        } else {
+            return this.sell();
+        }
+
+    }
 
     public int sell() {
         if (this.pos != null && this.constructible) {

@@ -1,0 +1,40 @@
+package main.java.dungeon_manager.back;
+
+public class Global {
+    public static int mapNblines = 10;
+    public static int mapNbCol = 14;
+    public static int NbLvl = 5;
+    public static int CaseHeight = 5;
+    public static int CaseWidth = 5;
+
+    public static int [] getCaseCenter(int[] casePos){
+        int[] res = new int[2];
+        res[0] = casePos[0]*CaseWidth + CaseWidth/2;
+        res[1] = casePos[1]*CaseHeight + CaseHeight/2;
+        return res;
+    }
+
+    public static int [] getCaseUpLeft(int[] casePos){
+        int[] res = new int[2];
+        res[0] = casePos[0]*CaseWidth;
+        res[1] = casePos[1]*CaseHeight;
+        return res;
+    }
+    
+
+    public static int [] getCaseFromHeroPos(int[] heroPos){
+        int[] res = new int[2];
+        res[0] = heroPos[0]/CaseWidth;
+        res[1] = heroPos[1]/CaseHeight;
+        return res;
+    }
+    public static int minLeft = 5;
+    public static int minTop = 5;
+    public static int shopWidth = 50;
+    public static int playingZoneWidth = mapNbCol*CaseWidth;
+    public static int playingZoneHeight = mapNblines*CaseHeight;
+    public static int terminalWidth = playingZoneWidth + minLeft + shopWidth;
+    public static int terminalHeight = playingZoneHeight + minTop*2;
+    public static int espaceShop = 3;
+    public static String[] keys = new String[]{"Turrets", "Traps", "Walls"};
+}

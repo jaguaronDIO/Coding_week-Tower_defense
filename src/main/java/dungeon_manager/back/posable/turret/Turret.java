@@ -5,10 +5,15 @@ import main.java.dungeon_manager.front.Drawer;
 
 public abstract class Turret extends Posable {
 
-    public int range;
-    public int damage;
-    public int attackCooldown;
-    public boolean active;
+    protected int range;
+    protected int damage;
+    protected int attackCooldown;
+    protected boolean active;
+    private int currentCooldown;
+
+    public Turret(int max_level) {
+        super(max_level);
+    }
 
     @Override
     public boolean crossable() {
@@ -20,6 +25,10 @@ public abstract class Turret extends Posable {
         return false;
     }
 
+    public void setAttackCooldown(int cooldown){
+        this.attackCooldown = cooldown;
+    }
+
     public int getAttackCooldown() {
         return attackCooldown;
     }
@@ -28,12 +37,30 @@ public abstract class Turret extends Posable {
         this.active = active;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
     public void setDamage(int damage) {
         this.damage = damage;
     }
 
     public int getDamage() {
         return damage;
+    }
+
+    public void resetCurrentCooldown(){
+        this.currentCooldown = this.attackCooldown;
+    }
+
+    public int attack(){
+        if (currentCooldown == 0) {
+            this.resetCurrentCooldown();
+            return damage;
+        } else {
+            this.currentCooldown -= 1;
+            return 0;
+        }
     }
 
     public int getRange() {

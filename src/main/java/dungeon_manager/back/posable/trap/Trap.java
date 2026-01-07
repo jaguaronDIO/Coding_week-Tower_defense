@@ -4,7 +4,13 @@ import main.java.dungeon_manager.back.posable.Posable;
 
 public abstract class Trap extends Posable {
 
-    public int damage;
+    protected int damage;
+    public int cooldown;
+    private int currentCooldown;
+
+    public Trap(int max_level) {
+        super(max_level);
+    }
 
     @Override
     public boolean crossable() {
@@ -23,5 +29,18 @@ public abstract class Trap extends Posable {
 
     public boolean walkable(){
         return true;
+    }
+
+    public void resetCurrentCooldown(){
+        this.currentCooldown = this.cooldown;
+    }
+    public int act(){
+        if (currentCooldown == 0) {
+            this.resetCurrentCooldown();
+            return damage;
+        } else {
+            this.currentCooldown -= 1;
+            return 0;
+        }
     }
 }

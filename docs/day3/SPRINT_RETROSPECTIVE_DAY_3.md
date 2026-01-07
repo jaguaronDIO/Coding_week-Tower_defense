@@ -1,0 +1,13 @@
+- shop terminé
+- instance de jeu terminée
+- MovementManager terminé
+- CombatManager minimal terminé (dépendances finales ne changeront pas)
+- Waves terminé
+- boucle de Gameplay fonctionnelle mais non complète
+- Factory concrête du premier niveau faite mais non testée
+- bdd finalisée et (et protégée contre injections sql)
+- sprites minimaux pour version web
+- impresssion yovhann et anne-cécile : contents de la journée 
+- impression nathaël : neutre sur la journée 
+- impression nathan : avoir dépensé beacoup d'énergie pour un résultat en deça de ses attentes sur la journée 
+- impression tout le monde : bon espoir de finalisation du jeu version web minimale demain
