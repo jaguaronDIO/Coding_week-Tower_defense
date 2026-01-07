@@ -18,6 +18,8 @@ public class ShortestPathStrategy implements MovementStrategy {
         }
 
         Collections.reverse(path);
+        path.replaceAll(Global::getCaseCenter);
+
         ArrayList<int[]> res = new ArrayList<>();
         int[] prev_pos = path.get(0);
 
@@ -63,7 +65,6 @@ public class ShortestPathStrategy implements MovementStrategy {
         if (current_elem[1] != 0) {
             res.add(new int[]{current_elem[0], current_elem[1]});
         }
-
         return res;
     }
 
