@@ -16,12 +16,16 @@ class WavesTest {
     @BeforeEach
     void setUp() {
         wave = new Waves();
-        wave.nbSpawnAndCooldown.add(new int[]{3, 10});
-        wave.nbSpawnAndCooldown.add(new int[]{6, 5});
+        wave.setCooldownInWaves(0, 10);
+        wave.setCooldownInWaves(1, 5);
+        wave.setNbSpawnInWaves(0, 3);
+        wave.setNbSpawnInWaves(1, 6);
         Corpo Bob = new Corpo("Bob", new int[]{3, 12});
         Corpo Tom = new Corpo("Tom", new int[]{4, 9});
-        wave.heros.add(Bob);
-        wave.heros.add(Tom);
+        ArrayList<Hero> heroes = new ArrayList<>();
+        heroes.add(Bob);
+        heroes.add(Tom);
+        wave.setHeros(heroes);
     }
 
     @Test

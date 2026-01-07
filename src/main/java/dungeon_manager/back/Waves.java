@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Waves {
-    public ArrayList<Hero> heros;
-    public ArrayList<int[]> nbSpawnAndCooldown; //spawn en 0, cooldown en 1
-    public int partialWave;
+    private ArrayList<Hero> heros;
+    private ArrayList<int[]> nbSpawnAndCooldown; //spawn en 0, cooldown en 1
+    private int partialWave;
 
     public Waves() {
         heros = new ArrayList<>();
@@ -114,9 +114,10 @@ public class Waves {
             int nbToSpawn = this.getNbSpawInWaves(this.getPartialWave());
             int x = random.nextInt(5);
             int y = random.nextInt(5);
-            Corpo corpo = new Corpo("Bob", new int[]{x+caseSpawn[0], y+caseSpawn[1]});
+            Hero hero = (Hero) this.heros.get(this.partialWave).copy();
+            hero.setPosition(new int[]{hero.getPosition()[0]+x, hero.getPosition()[1]+y});
             this.setNbSpawnInWaves(this.getPartialWave(), nbToSpawn-1);
-            return corpo;
+            return hero;
         } else if (this.getCooldownInWaves(this.getPartialWave()) <= 0 && this.getNbSpawInWaves(this.getPartialWave()) == 0) {
             this.increasePartialWaves();
             return null;
@@ -125,9 +126,4 @@ public class Waves {
         }
     }
 
-    /*
-    TODO
-    - découper Manage waves
-    - en fonction du cooldown debuter une nouvelle vague (deux fonctions différentes)
-     */
 }

@@ -1,5 +1,6 @@
 package main.java.dungeon_manager.back;
 
+import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.shop.Shop;
 import main.java.dungeon_manager.back.unit.Hero;
@@ -24,6 +25,9 @@ public class Game {
     private Shop shop;
     private ArrayList<Posable> posables;
     private ArrayList<Hero> heroes;
+    private ArrayList<Waves> waves;
+    private int numWaves;
+    private MovementManager movementManager;
 
     public Game() {
         this.PV = 20; //TODO reflechir si on le garde comme ca
@@ -31,7 +35,12 @@ public class Game {
         this.shop = new Shop();
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
+        this.waves = new ArrayList<>();
+        this.numWaves = 0;
+        this.movementManager = new MovementManager();
     }
+
+    /* --------------------- getter et setter ------------------------------*/
 
     public int getPV() {
         return PV;
@@ -73,18 +82,63 @@ public class Game {
         this.heroes = heroes;
     }
 
-    //TODO gestion des heros (ajout, mort, deplacement, spawn)
+    public ArrayList<Waves> getWaves() {
+        return this.waves;
+    }
 
-    //TODO gestion des posables (ajout mais pas retrait)
+    public void setWaves(ArrayList<Waves> waves) {
+        this.waves = waves;
+    }
 
-    //TODO gestion du map
-    // achat, vente
+    public int getNumWaves() {
+        return numWaves;
+    }
+
+    public void setNumWaves(int numWaves) {
+        this.numWaves = numWaves;
+    }
+
+    public MovementManager getMovementManager() {
+        return movementManager;
+    }
+
+    public void setMovementManager(MovementManager movementManager) {
+        this.movementManager = movementManager;
+    }
+
+    /* ----------------------gestion des heros -------------------------- */
+
+    //TODO gestion des heros (mort)
+
+    // waves -> recoit la liste de prototype de heros
+    // game -> contient les vrais heros qui sont cree par la wave
+    public void createHeroes() {
+        // on cree les heros par waves, en admettant que le timer est bon
+        int nbHeroesCreate = this.getWaves().get(numWaves).getSpawn();
+        for (int i = 0; i < nbHeroesCreate; i=i+1) {
+            heroes.add(waves.get(numWaves).spawnHero(map.getEntrances().getFirst()));
+        }
+    }
+
+    //TODO mort
+
+    public void setHeroesMovements() {
+        movementManager.setAllMovements(heroes, map);
+    }
+
+    public void moveHeroes() {
+        movementManager.move(heroes);
+    }
+
+
+    /* ---------------- gestion de la map --------------------*/
 
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void DoAPurchase(int x, int y, Posable posable) {
         boolean check = this.map.construct(x, y, posable);
         if (check) {
             this.shop.buy(posable.getValue());
+            // TODO ajouter posable au CombatManager
         }
     }
 
@@ -93,6 +147,7 @@ public class Game {
         int value = this.map.sell(x,y);
         if (value > 0) {
             this.shop.sell(value);
+            //TODO retirer posable du CombatManager
         }
     }
 
