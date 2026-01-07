@@ -103,6 +103,7 @@ public class Mappy {
     }
 
     public boolean construct(int x, int y,Posable pos){
+        pos.setPosition(new int[]{x*Global.CaseWidth + Global.minLeft,y*Global.CaseHeight + Global.minTop});
         if(mappy[x][y].construct(pos)){
             if(this.isValid()){
                 return true;

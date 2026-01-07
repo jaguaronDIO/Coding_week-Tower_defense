@@ -1,6 +1,7 @@
 package main.java.dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
@@ -8,6 +9,8 @@ import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.unit.Corpo;
+
+import java.io.IOException;
 
 public class Drawer implements DrawerVisitor{
 
@@ -35,6 +38,25 @@ public class Drawer implements DrawerVisitor{
      */
 
     //public void draw(Screen s, int i, int j, Hero h)
+
+    @Override
+    public void drawUser(int i, int j) throws IOException {
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                TextCharacter c = s.getBackCharacter(i+k, j+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
+                s.newTextGraphics().setCharacter(i+k, j+l, c);
+            }
+        }
+    }
+
+    @Override
+    public void drawEmpty(int i, int j) {
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('.'));
+            }
+        }
+    }
 
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {

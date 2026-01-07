@@ -7,6 +7,8 @@ import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.unit.Corpo;
 
 public interface DrawerVisitor {
+    void drawEmpty(int i, int j);
+    void drawUser(int i, int j) throws Exception;
     void drawCorpo(Corpo corpo, int i, int j);
     void drawWall(Wall wall, int i, int j);
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
