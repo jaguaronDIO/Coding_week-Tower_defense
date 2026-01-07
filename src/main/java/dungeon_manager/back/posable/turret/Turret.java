@@ -8,6 +8,7 @@ public abstract class Turret extends Posable {
     public int range;
     public int damage;
     public int attackCooldown;
+    private int currentCooldown;
     public boolean active;
 
     @Override
@@ -34,6 +35,20 @@ public abstract class Turret extends Posable {
 
     public int getDamage() {
         return damage;
+    }
+
+    public void resetCurrentCooldown(){
+        this.currentCooldown = this.attackCooldown;
+    }
+
+    public int attack(){
+        if (currentCooldown == 0) {
+            this.resetCurrentCooldown();
+            return damage;
+        } else {
+            this.currentCooldown -= 1;
+            return 0;
+        }
     }
 
     public int getRange() {
