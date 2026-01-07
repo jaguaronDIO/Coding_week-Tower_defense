@@ -2,10 +2,14 @@ package main.java.dungeon_manager.back;
 
 import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.back.posable.Wall;
+import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
+import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.shop.Shop;
 import main.java.dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Game {
     // chef d'orchestre
@@ -32,12 +36,25 @@ public class Game {
     public Game() {
         this.PV = 20; //TODO reflechir si on le garde comme ca
         this.map = new Mappy();
-        this.shop = new Shop();
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
         this.waves = new ArrayList<>();
         this.numWaves = 0;
         this.movementManager = new MovementManager();
+        MachineGunTurret mgt = new MachineGunTurret(1);
+        Wall E = new Wall();
+        SpikeTrap spikeTrap = new SpikeTrap(1);
+        HashMap<String, ArrayList<Posable>> shopItems = new HashMap<>();
+        ArrayList<Posable> Turrets = new ArrayList<>();
+        Turrets.add(mgt);
+        shopItems.put("Turrets", Turrets);
+        ArrayList<Posable> Traps = new ArrayList<>();
+        Traps.add(spikeTrap);
+        shopItems.put("Traps", Traps);
+        ArrayList<Posable> Walls = new ArrayList<>();
+        Walls.add(E);
+        shopItems.put("Walls", Walls);
+        shop = new Shop(100, shopItems);
     }
 
     /* --------------------- getter et setter ------------------------------*/

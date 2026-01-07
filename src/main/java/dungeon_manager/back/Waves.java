@@ -77,6 +77,10 @@ public class Waves {
         }
     }
 
+    public void addNbSpawnCooldownInWaves(int nbSpawn, int cooldown) {
+        this.nbSpawnAndCooldown.add(new int[] {nbSpawn, cooldown});
+    }
+
     public int getSpawn() {
         if (nbSpawnAndCooldown.size() <= this.getPartialWave()) {
             System.out.printf("nbSpawn can't be get, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), this.getPartialWave());
