@@ -1,5 +1,6 @@
 package main.java.dungeon_manager.back.movement;
 
+import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.unit.Hero;
 
@@ -9,13 +10,13 @@ import java.util.Collections;
 public class MovementManager {
 
     public void setAllMovements(ArrayList<Hero> heroes, Mappy mappy){
-        ArrayList<int []> res;
         for (Hero hero : heroes){
-            int x = hero.getPosition()[0];
-            int y = hero.getPosition()[1];
+            int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
+            int x = heroPos[0];
+            int y = heroPos[1];
             int targetX = mappy.getOld_tech()[0];
             int targetY = mappy.getOld_tech()[1];
-            res = hero.getMovementStrategy().compute(x, y, targetX, targetY, mappy);
+            ArrayList<int []> res = hero.getMovementStrategy().compute(x, y, targetX, targetY, mappy);
             if (res != null) {
                 hero.setMovements(res);
             }
