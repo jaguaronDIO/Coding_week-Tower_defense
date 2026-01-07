@@ -25,7 +25,7 @@ public class ShortestPathStrategy implements MovementStrategy{
                     current_elem[1] += diffx / Math.abs(diffx);
                 } else {
                     if (current_elem[1] != 0){
-                        res.add(current_elem);
+                        res.add(new int[]{current_elem[0], current_elem[1]});;
                     }
                     vertical = false;
                     horizontal = true;
@@ -37,7 +37,7 @@ public class ShortestPathStrategy implements MovementStrategy{
                     current_elem[1] += diffy / Math.abs(diffy);
                 } else {
                     if (current_elem[1] != 0){
-                        res.add(current_elem);
+                        res.add(new int[]{current_elem[0], current_elem[1]});;
                     }
                     horizontal = false;
                     vertical = true;
@@ -45,6 +45,10 @@ public class ShortestPathStrategy implements MovementStrategy{
                     current_elem[1] = diffy / Math.abs(diffy);
                 }
             }
+        }
+
+        if (current_elem[1] != 0) {
+            res.add(new int[]{current_elem[0], current_elem[1]});
         }
 
         return res;
@@ -104,6 +108,6 @@ public class ShortestPathStrategy implements MovementStrategy{
     }
 
     public ArrayList<int []> compute(int x, int y, int targetX, int targetY, Mappy mappy){
-        return convertMovements(dfs(x,y, targetX, targetY, new boolean[][]{}, mappy));
+        return convertMovements(dfs(x,y, targetX, targetY, new boolean[10][22], mappy));
     }
 }
