@@ -38,16 +38,16 @@ public class Termi {
 
     public static int[] userMoveShop(KeyStroke keyStroke, int[] posShop, Game game){
         if (keyStroke.getKeyType() == KeyType.ArrowUp) {
-            posShop[1] = Math.max(0, posShop[1] - 1);
-        }
-        if (keyStroke.getKeyType() == KeyType.ArrowDown) {
-             posShop[1] = Math.min(game.getShop().getShop().get(Global.keys[posShop[0]]).size() - 1, posShop[1] + 1);
-        }
-        if (keyStroke.getKeyType() == KeyType.ArrowLeft) {
             posShop[0] = Math.max(0, posShop[0] - 1);
         }
+        if (keyStroke.getKeyType() == KeyType.ArrowDown) {
+             posShop[0] = Math.min(game.getShop().getShop().size() - 1, posShop[0] + 1);
+        }
+        if (keyStroke.getKeyType() == KeyType.ArrowLeft) {
+            posShop[1] = Math.max(0, posShop[1] - 1);
+        }
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
-            posShop[0] = Math.min(game.getShop().getShop().size() - 1, posShop[0] + 1);
+            posShop[1] = Math.min(game.getShop().getShop().get(Global.keys[posShop[0]]).size() - 1, posShop[1] + 1);
         }
         return posShop;
     }
