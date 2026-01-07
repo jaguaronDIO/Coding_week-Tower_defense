@@ -12,6 +12,7 @@ public class Shop implements ShopInterface{
 
     private int money;
     private HashMap<String, ArrayList<Posable>> shop;
+    private int pos_x, pos_y;
     
     public Shop(int money, HashMap<String, ArrayList<Posable>> shop) {
         this.money = money;
@@ -27,7 +28,12 @@ public class Shop implements ShopInterface{
     public void sell(int money) {
         this.money += money;
     }
-    
+
+    public Posable getSelected(int x, int y) {
+        ArrayList<String> a = new ArrayList<>(this.shop.keySet());
+        return this.shop.get(a.get(x)).get(y);
+    }
+
     public void setMoney(int money) {
         this.money = money;
     }
@@ -44,6 +50,7 @@ public class Shop implements ShopInterface{
         return shop;
     }
 
+
     public boolean checkMoney(int money) {
         if (this.money - money  > 0){
             return true;
@@ -54,17 +61,19 @@ public class Shop implements ShopInterface{
         }
     }
 
-    public ArrayList<Posable> getCaseShop(ArrayList<Posable> Posed){
+    public ArrayList<Posable> getCaseShop(Posable Posed){
         ArrayList<Posable> caseShop = new ArrayList<>();
-        for (Posable p : Posed){
-            if (p instanceof Turret || p instanceof Trap) {
-                return caseShop;
-            }
-            if (p instanceof Wall){
-                caseShop.addAll(this.shop.get("Turrets"));
-                return caseShop;
-            }
+        if (Posed instanceof Turret || Posed instanceof Trap) {
+            return caseShop;
+        } else if (Posed instanceof Wall){
+            caseShop.addAll(this.shop.get("Turrets"));
+            return caseShop;
         }
+        return null;
+    }
+
+    public ArrayList<Posable> getCaseShop(){
+        ArrayList<Posable> caseShop = new ArrayList<>();
         caseShop.addAll(this.shop.get("Walls"));
         caseShop.addAll(this.shop.get("Traps"));
         return caseShop;

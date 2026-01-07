@@ -107,4 +107,6 @@ class CaseTest {
         assertFalse(c.isCrossable());
     }
 
+    //TODO : test pas construire ni vendre mur pendant tatakai
+
 }

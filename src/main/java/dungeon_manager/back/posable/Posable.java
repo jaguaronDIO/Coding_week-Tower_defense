@@ -65,4 +65,6 @@ public abstract class Posable {
     public abstract boolean walkable();
 
     public abstract void accept(Drawer drawer);
+
+    public abstract Posable copy();
 }

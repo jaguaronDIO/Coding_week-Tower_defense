@@ -33,7 +33,7 @@ class MovementTests {
             strategy = new ShortestPathStrategy();
             mappy = new Mappy();
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
         }
 
         @Test
@@ -152,7 +152,7 @@ class MovementTests {
             mappy = new Mappy();
             heroes = new ArrayList<>();
             mappy.setEntrance(0,0);
-            mappy.setOld_tech(9,9);
+            mappy.setOldTech(9,9);
         }
 
         @Test
@@ -277,7 +277,7 @@ class MovementTests {
             movementManager = new MovementManager();
             mappy = new Mappy();
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
 
             hero = new Corpo("Corpo", new int[]{0, 0});
             hero.setMovementStrategy(new ShortestPathStrategy());
@@ -362,7 +362,7 @@ class MovementTests {
 
             // Valid map setup
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 9);
+            mappy.setOldTech(9, 9);
         }
 
         @Test
@@ -398,8 +398,8 @@ class MovementTests {
             // Verify last hero path ends at target (old_tech)
             ArrayList<int[]> lastHeroPath = paths.get(2);
             int[] lastStep = lastHeroPath.get(lastHeroPath.size() - 1);
-            assertEquals(mappy.getOld_tech()[0], lastStep[0]);
-            assertEquals(mappy.getOld_tech()[1], lastStep[1]);
+            assertEquals(mappy.getOldTechPos()[0], lastStep[0]);
+            assertEquals(mappy.getOldTechPos()[1], lastStep[1]);
         }
 
 

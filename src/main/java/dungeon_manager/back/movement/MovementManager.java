@@ -5,7 +5,6 @@ import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class MovementManager {
@@ -16,8 +15,8 @@ public class MovementManager {
             int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
             int x = heroPos[0];
             int y = heroPos[1];
-            int targetX = mappy.getOld_tech()[0];
-            int targetY = mappy.getOld_tech()[1];
+            int targetX = mappy.getOldTechPos()[0];
+            int targetY = mappy.getOldTechPos()[1];
             res.add(hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy));
         }
         return res;
@@ -28,8 +27,8 @@ public class MovementManager {
             int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
             int x = heroPos[0];
             int y = heroPos[1];
-            int targetX = mappy.getOld_tech()[0];
-            int targetY = mappy.getOld_tech()[1];
+            int targetX = mappy.getOldTechPos()[0];
+            int targetY = mappy.getOldTechPos()[1];
 
             ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
             ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
@@ -49,8 +48,8 @@ public class MovementManager {
         int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
         int x = heroPos[0];
         int y = heroPos[1];
-        int targetX = mappy.getOld_tech()[0];
-        int targetY = mappy.getOld_tech()[1];
+        int targetX = mappy.getOldTechPos()[0];
+        int targetY = mappy.getOldTechPos()[1];
 
         ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
         ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
