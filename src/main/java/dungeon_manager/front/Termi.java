@@ -57,7 +57,7 @@ public class Termi {
         for (String listPosables : shop.getShop().keySet()) {
             int x = Global.playingZoneWidth + Global.minLeft*2;
             for (Posable posable : shop.getShop().get(listPosables)) {
-                posable.setPosition(new int[]{y, x});
+                posable.setPosition(new int[]{x, y});
                 x += Global.CaseWidth + Global.espaceShop;
             }
             y += Global.CaseHeight + Global.espaceShop;
@@ -123,7 +123,7 @@ public class Termi {
                             inShop = false;
                         } else {
                             inShop = true;
-                            selected = new int[]{playerPosition[0]/Global.CaseWidth - 1, playerPosition[1]/Global.CaseHeight - 1};
+                            selected = new int[]{playerPosition[1]/Global.CaseWidth - 1, playerPosition[0]/Global.CaseHeight - 1};
                             System.out.println(Arrays.toString(selected));
                             shopTemp = game.getShop().getCaseShop(game.getMap().getCase(selected[0], selected[1]).getPos());
                         }
@@ -174,7 +174,6 @@ public class Termi {
                         }
                     }
                 }
-
 
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
