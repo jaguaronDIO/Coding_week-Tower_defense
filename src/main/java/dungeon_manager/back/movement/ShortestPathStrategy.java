@@ -1,6 +1,7 @@
 package main.java.dungeon_manager.back.movement;
 
 import main.java.dungeon_manager.back.Mappy;
+import main.java.dungeon_manager.back.Global;
 
 import java.util.*;
 
@@ -17,6 +18,8 @@ public class ShortestPathStrategy implements MovementStrategy {
         }
 
         Collections.reverse(path);
+        path.replaceAll(Global::getCaseCenter);
+
         ArrayList<int[]> res = new ArrayList<>();
         int[] prev_pos = path.get(0);
 
@@ -26,43 +29,34 @@ public class ShortestPathStrategy implements MovementStrategy {
 
         for (int i = 1; i < path.size(); i++) {
             int[] pos = path.get(i);
-            int diffx = pos[0] - prev_pos[0];
-            int diffy = pos[1] - prev_pos[1];
+            int[] prev = path.get(i - 1);
 
-            if (diffx != 0) {
-                // Moving horizontally
-                if (horizontal) {
-                    current_elem[1] += diffx / Math.abs(diffx);
-                } else {
-                    if (current_elem[1] != 0) {
-                        res.add(new int[]{current_elem[0], current_elem[1]});
-                    }
-                    vertical = false;
+            if (pos[0] != prev[0]) { // horizontal
+                if (!horizontal) {
+                    if (current_elem[1] != 0) res.add(current_elem);
                     horizontal = true;
-                    current_elem = new int[]{0, prev_pos[0] + (diffx / Math.abs(diffx))};
-                }
-            } else if (diffy != 0) {
-                // Moving vertically
-                if (vertical) {
-                    current_elem[1] += diffy / Math.abs(diffy);
+                    vertical = false;
+                    current_elem = new int[]{0, pos[0]};
                 } else {
-                    if (current_elem[1] != 0) {
-                        res.add(new int[]{current_elem[0], current_elem[1]});
-                    }
-                    horizontal = false;
+                    current_elem[1] = pos[0];
+                }
+            } else if (pos[1] != prev[1]) { // vertical
+                if (!vertical) {
+                    if (current_elem[1] != 0) res.add(current_elem);
                     vertical = true;
-                    current_elem = new int[]{1, prev_pos[1] + (diffy / Math.abs(diffy))};
+                    horizontal = false;
+                    current_elem = new int[]{1, pos[1]};
+                } else {
+                    current_elem[1] = pos[1];
                 }
             }
-
-            prev_pos = pos;
         }
+
 
         // Add the last movement segment
         if (current_elem[1] != 0) {
             res.add(new int[]{current_elem[0], current_elem[1]});
         }
-
         return res;
     }
 
@@ -73,8 +67,8 @@ public class ShortestPathStrategy implements MovementStrategy {
      */
     private ArrayList<int[]> bfs(int startX, int startY, int targetX, int targetY, Mappy mappy) {
         // Validate boundaries
-        if (startX < 0 || startX >= 10 || startY < 0 || startY >= 22 ||
-                targetX < 0 || targetX >= 10 || targetY < 0 || targetY >= 22) {
+        if (startX < 0 || startX >= Global.mapNblines || startY < 0 || startY >= Global.mapNbCol ||
+                targetX < 0 || targetX >= Global.mapNblines || targetY < 0 || targetY >= Global.mapNbCol) {
             return null;
         }
 
@@ -96,7 +90,7 @@ public class ShortestPathStrategy implements MovementStrategy {
         queue.offer(new int[]{startX, startY});
 
         // Visited array
-        boolean[][] visited = new boolean[10][22];
+        boolean[][] visited = new boolean[Global.mapNblines][Global.mapNbCol];
         visited[startX][startY] = true;
 
         // Parent map to reconstruct path
@@ -120,7 +114,7 @@ public class ShortestPathStrategy implements MovementStrategy {
                 int newY = y + dir[1];
 
                 // Check boundaries
-                if (newX < 0 || newX >= 10 || newY < 0 || newY >= 22) {
+                if (newX < 0 || newX >= Global.mapNblines || newY < 0 || newY >= Global.mapNbCol) {
                     continue;
                 }
 
@@ -179,8 +173,18 @@ public class ShortestPathStrategy implements MovementStrategy {
         return path;
     }
 
+    public ArrayList<int []> getPath(int x, int y, int targetX, int targetY, Mappy mappy){
+        ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
+
+        if (path == null) {
+            return null;
+        }
+        Collections.reverse(path);
+        return path;
+    }
+
     @Override
-    public ArrayList<int[]> compute(int x, int y, int targetX, int targetY, Mappy mappy) {
+    public ArrayList<int[]> getMovements(int x, int y, int targetX, int targetY, Mappy mappy) {
         ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
 
         if (path == null) {

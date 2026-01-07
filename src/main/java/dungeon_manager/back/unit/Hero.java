@@ -2,7 +2,10 @@ package main.java.dungeon_manager.back.unit;
 
 import main.java.dungeon_manager.back.movement.MovementStrategy;
 
+import main.java.dungeon_manager.front.Drawer;
+
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Hero extends Unit{
 
@@ -34,8 +37,12 @@ public abstract class Hero extends Unit{
     }
 
     public void setMovements(ArrayList<int[]> movements) {
-        this.movements = movements;
-        this.currentMovement = movements.get(0);
+        this.movements = movements != null ? movements : new ArrayList<>();
+        if (!this.movements.isEmpty()) {
+            this.currentMovement = movements.get(0);
+        } else {
+            this.currentMovement = null;
+        }
     }
 
     public int getvalue() {
@@ -77,4 +84,7 @@ public abstract class Hero extends Unit{
         }
 
     }
+
+
+    public abstract void accept(Drawer drawer);
 }
