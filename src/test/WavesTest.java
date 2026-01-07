@@ -16,7 +16,6 @@ class WavesTest {
     @BeforeEach
     void setUp() {
         wave = new Waves();
-        wave.setCooldownInWaves(0, 10);
         wave.addNbSpawnCooldownInWaves(3, 10);
         wave.addNbSpawnCooldownInWaves(6, 5);
         Corpo Bob = new Corpo("Bob", new int[]{3, 12});
