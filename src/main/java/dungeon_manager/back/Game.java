@@ -8,7 +8,6 @@ import java.util.ArrayList;
 
 public class Game {
     // chef d'orchestre
-    // possede : instance de map et plein d'autres (shop...), liste de posables (peut-etre pas) et liste de heros effectivement en jeu
     // en suivant les regles, game doit tout faire pour que ça fonctionne (aura des appels par actions joueur et gameplay)
     // a etat construction (pas vague, pas combat), etat combat (limite construction, vaque en cours)
     // demande au mvt manager chemin prevu des heros
@@ -19,6 +18,7 @@ public class Game {
     // gere PV joueur (sous traite changement a combat manager)
     // savoir quelle case est selectionnee et faire le lien avec le shop
     // score ?
+    // savoir quel hero est mort
     private int PV;
     private Mappy map;
     private Shop shop;
@@ -71,5 +71,34 @@ public class Game {
 
     public void setHeroes(ArrayList<Hero> heroes) {
         this.heroes = heroes;
+    }
+
+    //TODO gestion des heros (ajout, mort, deplacement, spawn)
+
+    //TODO gestion des posables (ajout mais pas retrait)
+
+    //TODO gestion du map
+    // achat, vente
+
+    // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
+    public void DoAPurchase(int x, int y, Posable posable) {
+        boolean check = this.map.construct(x, y, posable);
+        if (check) {
+            this.shop.buy(posable.getValue());
+        }
+    }
+
+    // quand sell, map fait deconstruire, renvoie -1 si pas vendu, valeur gagne si reussi a vendre, dire a shop l'argent gagne
+    public void DoASale(int x, int y) {
+        int value = this.map.sell(x,y);
+        if (value > 0) {
+            this.shop.sell(value);
+        }
+    }
+
+
+    //TODO gestion de la vie du joueur
+    public boolean isDead() {
+        return (this.PV <= 0);
     }
 }
