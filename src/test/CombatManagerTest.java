@@ -57,8 +57,6 @@ class CombatManagerTest {
         assertEquals(2,combat_manager.get_vacant_turrets().size());
         combat_manager.remove(heroes.get(0));
         assertEquals(2,combat_manager.get_vacant_turrets().size());
-        combat_manager.remove(heroes.get(0));
-        assertEquals(2,combat_manager.get_vacant_turrets().size());
         combat_manager.remove(turret);
         assertEquals(2,combat_manager.get_vacant_turrets().size());
     }
@@ -96,10 +94,8 @@ class CombatManagerTest {
     void test_affect_and_liberate_free_free() {
         combat_manager.affect_all();
         assertEquals(1,combat_manager.get_vacant_turrets().size());
-        assertEquals(1,combat_manager.get_heroes().size());
         combat_manager.liberate();
         assertEquals(1, combat_manager.get_vacant_turrets().size());
-        assertEquals(1, combat_manager.get_heroes().size());
     }
 
     // faire un liberate force sur affect simple

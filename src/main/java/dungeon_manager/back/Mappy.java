@@ -123,7 +123,7 @@ public class Mappy {
         if(old_tech == null){
             old_tech = new int[]{x,y};
             mappy[x][y].setConstructible(false);
-            mappy[x][y].setPos(new Objective("Old_Tech"));
+            mappy[x][y].setPos(new Objective("OldTech"));
         }
     }
 
