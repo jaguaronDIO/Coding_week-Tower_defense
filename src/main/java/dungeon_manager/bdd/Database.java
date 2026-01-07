@@ -97,7 +97,7 @@ public class Database {
     }
 
     public void createTableGames() throws SQLException {
-        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, score INT, money INT, level INT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
+        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, score INT, money INT, level INT, player INT, serialised_game TEXT, FOREIGN KEY (player) REFERENCES Players(player_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, games);
         this.closeStatement(stmt);
@@ -169,4 +169,17 @@ public class Database {
         this.closeStatement(prep_del_player);
         this.closeStatement(prep_del_game);
     }
+
+    public boolean checkConnexionPlayer(String username, String password) throws SQLException {
+        String searcher = "SELECT * FROM players WHERE username=? AND password=?;";
+        var stmt2 = this.getConnection().prepareStatement(searcher);
+        stmt2.setString(1, username);
+        stmt2.setString(2, password); //TODO : hacher les mots de passe !
+        ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
+        var res = resultSet.getString("username");
+        this.closeStatement(stmt2);
+        return res != null;
+    }
+
+    //TODO recup l'objet serialise game
 }
