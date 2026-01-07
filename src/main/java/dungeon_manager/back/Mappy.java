@@ -9,9 +9,9 @@ import java.util.Objects;
 
 public class Mappy {
     private Case[][] mappy;
-    //Pour aller plus vite, on garde en mémoire où sont les hero_entrance et les old_tech
-    private List<int[]> hero_entrances;
-    int[] old_tech;
+    //Pour aller plus vite, on garde en mémoire où sont les hero_entrance et les oldTechPos
+    private List<int[]> heroEntrances;
+    int[] oldTechPos; 
 
     public Mappy(){
         mappy = new Case[Global.mapNblines][Global.mapNbCol]; //Taille temporaire
@@ -20,8 +20,8 @@ public class Mappy {
                 mappy[i][j] = new Case();
             }
         }
-        old_tech = null;
-        hero_entrances = new ArrayList<>();
+        oldTechPos = null;
+        heroEntrances = new ArrayList<>();
     }
 
     public Case getCase(int x, int y){
@@ -37,13 +37,13 @@ public class Mappy {
     }
 
     public boolean correctInfo(){
-            if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof Objective )){
+            if(!(mappy[oldTechPos[0]][oldTechPos[1]].getPos() instanceof Objective )){
                 return false;
-            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "Old_Tech")) ) {
+            } else if( !(Objects.equals(((Objective) mappy[oldTechPos[0]][oldTechPos[1]].getPos()).getType(), "OldTech")) ) {
                 return false;
             }
 
-        for(int[] hero_entrance : hero_entrances){
+        for(int[] hero_entrance : heroEntrances){
             if(!(mappy[hero_entrance[0]][hero_entrance[1]].getPos() instanceof Objective )){
                 return false;
             } else if( !(Objects.equals(((Objective) mappy[hero_entrance[0]][hero_entrance[1]].getPos()).getType(), "Entrance")) ) {
@@ -87,8 +87,8 @@ public class Mappy {
         }
 
     public boolean isValid(){
-        for(int[] hero_entrance : hero_entrances){
-            if(!has_way(hero_entrance,old_tech)){
+        for(int[] hero_entrance : heroEntrances){
+            if(!has_way(hero_entrance,oldTechPos)){
                 return false;
             }
         }
@@ -103,7 +103,7 @@ public class Mappy {
     }
 
     public boolean construct(int x, int y,Posable pos){
-        pos.setPosition(new int[]{x*Global.CaseWidth + Global.minLeft,y*Global.CaseHeight + Global.minTop});
+        pos.setPosition(new int[]{y*Global.CaseWidth + Global.minLeft,x*Global.CaseHeight + Global.minTop});
         if(mappy[x][y].construct(pos)){
             if(this.isValid()){
                 return true;
@@ -116,15 +116,19 @@ public class Mappy {
 
     public void setEntrance(int x, int y){
         mappy[x][y].setConstructible(false);
-        mappy[x][y].setPos(new Objective("Entrance"));
-        hero_entrances.add(new int[]{x,y});
+        Objective Entrance = new Objective("Entrance");
+        Entrance.setPosition(new int[]{x, y});
+        mappy[x][y].setPos(Entrance);
+        heroEntrances.add(new int[]{x,y});
     }
 
-    public void setOld_tech(int x, int y){
-        if(old_tech == null){
-            old_tech = new int[]{x,y};
+    public void setOldTech(int x, int y){
+        if(oldTechPos == null){
+            oldTechPos = new int[]{x,y};
             mappy[x][y].setConstructible(false);
-            mappy[x][y].setPos(new Objective("Old_Tech"));
+            Objective OldTech = new Objective("OldTech");
+            OldTech.setPosition(oldTechPos);
+            mappy[x][y].setPos(OldTech);
         }
     }
 
@@ -133,12 +137,14 @@ public class Mappy {
     }
 
     public List<int[]> getEntrances(){
-        return hero_entrances;
+        return heroEntrances;
     }
 
-    public int[] getOld_tech(){
-        return old_tech;
+    public int[] getOldTechPos(){
+        return oldTechPos;
     }
 
-
+    public Objective getOldTech(){
+        return (Objective) mappy[oldTechPos[0]][oldTechPos[1]].getPos();
+    }
 }

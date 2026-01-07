@@ -18,6 +18,8 @@ public class ShortestPathStrategy implements MovementStrategy {
         }
 
         Collections.reverse(path);
+        path.replaceAll(Global::getCaseCenter);
+
         ArrayList<int[]> res = new ArrayList<>();
         int[] prev_pos = path.get(0);
 
@@ -27,43 +29,34 @@ public class ShortestPathStrategy implements MovementStrategy {
 
         for (int i = 1; i < path.size(); i++) {
             int[] pos = path.get(i);
-            int diffx = pos[0] - prev_pos[0];
-            int diffy = pos[1] - prev_pos[1];
+            int[] prev = path.get(i - 1);
 
-            if (diffx != 0) {
-                // Moving horizontally
-                if (horizontal) {
-                    current_elem[1] += diffx / Math.abs(diffx);
-                } else {
-                    if (current_elem[1] != 0) {
-                        res.add(new int[]{current_elem[0], current_elem[1]});
-                    }
-                    vertical = false;
+            if (pos[0] != prev[0]) { // horizontal
+                if (!horizontal) {
+                    if (current_elem[1] != 0) res.add(current_elem);
                     horizontal = true;
-                    current_elem = new int[]{0, prev_pos[0] + (diffx / Math.abs(diffx))};
-                }
-            } else if (diffy != 0) {
-                // Moving vertically
-                if (vertical) {
-                    current_elem[1] += diffy / Math.abs(diffy);
+                    vertical = false;
+                    current_elem = new int[]{0, pos[0]};
                 } else {
-                    if (current_elem[1] != 0) {
-                        res.add(new int[]{current_elem[0], current_elem[1]});
-                    }
-                    horizontal = false;
+                    current_elem[1] = pos[0];
+                }
+            } else if (pos[1] != prev[1]) { // vertical
+                if (!vertical) {
+                    if (current_elem[1] != 0) res.add(current_elem);
                     vertical = true;
-                    current_elem = new int[]{1, prev_pos[1] + (diffy / Math.abs(diffy))};
+                    horizontal = false;
+                    current_elem = new int[]{1, pos[1]};
+                } else {
+                    current_elem[1] = pos[1];
                 }
             }
-
-            prev_pos = pos;
         }
+
 
         // Add the last movement segment
         if (current_elem[1] != 0) {
             res.add(new int[]{current_elem[0], current_elem[1]});
         }
-
         return res;
     }
 
@@ -180,8 +173,18 @@ public class ShortestPathStrategy implements MovementStrategy {
         return path;
     }
 
+    public ArrayList<int []> getPath(int x, int y, int targetX, int targetY, Mappy mappy){
+        ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
+
+        if (path == null) {
+            return null;
+        }
+        Collections.reverse(path);
+        return path;
+    }
+
     @Override
-    public ArrayList<int[]> compute(int x, int y, int targetX, int targetY, Mappy mappy) {
+    public ArrayList<int[]> getMovements(int x, int y, int targetX, int targetY, Mappy mappy) {
         ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
 
         if (path == null) {

@@ -1,25 +1,16 @@
 package main.java.dungeon_manager.front;
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.terminal.TerminalFactory;
-import com.googlecode.lanterna.terminal.TerminalResizeListener;
+import main.java.dungeon_manager.back.Game;
 import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.unit.Corpo;
 
 import java.io.IOException;
-import java.util.Map;
 
 public class Termi {
 
@@ -45,34 +36,14 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            // init de tests...
-            Wall wall = new Wall();
-//            wall.setPosition(new int[]{1,3});
+            Game game = new Game();
 
-            Objective objective = new Objective("Waaaaaah");
-            Objective spanw_ennemis = new Objective("Beuuuurk");
+            game.getMap().setOldTech(5, 9);
+            game.getMap().setEntrance(0, 0);
 
-//            objective.setPosition(new int[]{2,9});
+            game.getCombatManager().setObjective(game.getMap().getOldTech());
 
-            MachineGunTurret machineGunTurret = new MachineGunTurret(1);
-//            machineGunTurret.setPosition(new int[]{7,3});
 
-            SpikeTrap spikeTrap = new SpikeTrap(1);
-//            spikeTrap.setPosition(new int[]{10,10});
-
-//            Corpo corpo = new Corpo("Bob", new int[]{9,9});
-
-            Mappy mappy = new Mappy();
-            mappy.construct(3, 5, wall.copy());
-            mappy.construct(3, 6, wall.copy());
-            mappy.construct(3, 7, wall.copy());
-            mappy.construct(4, 7, wall.copy());
-            mappy.construct(5, 7, wall.copy());
-            mappy.construct(6, 7, machineGunTurret.copy());
-            mappy.construct(4, 4, spikeTrap.copy());
-            mappy.construct(4, 8, spikeTrap.copy());
-            mappy.construct(5, 8, objective.copy());
-            mappy.construct(5, 9, spanw_ennemis.copy());
 
             while (keepRunning) {
 
@@ -87,13 +58,13 @@ public class Termi {
                         playerPosition[1] = Math.max(Global.minTop, playerPosition[1] - Global.CaseHeight);
                     }
                     if (keyStroke.getKeyType() == KeyType.ArrowDown) {
-                        playerPosition[1] = Math.min(Global.playingZoneWidth, playerPosition[1] + Global.CaseHeight);
+                        playerPosition[1] = Math.min(Global.playingZoneHeight, playerPosition[1] + Global.CaseHeight);
                     }
                     if (keyStroke.getKeyType() == KeyType.ArrowLeft) {
                         playerPosition[0] = Math.max(Global.minLeft, playerPosition[0] - Global.CaseWidth);
                     }
                     if (keyStroke.getKeyType() == KeyType.ArrowRight) {
-                        playerPosition[0] = Math.min(Global.playingZoneHeight, playerPosition[0] + Global.CaseWidth);
+                        playerPosition[0] = Math.min(Global.playingZoneWidth, playerPosition[0] + Global.CaseWidth);
                     }
                 }
 
@@ -114,10 +85,10 @@ public class Termi {
                     for (int y=0; y<Global.mapNbCol; y++){
                         int x_term = x*Global.CaseWidth;
                         int y_term = y*Global.CaseHeight;
-                        if (mappy.getCase(x, y).getPos() == null){
-                            drawer.drawEmpty(x_term + Global.minLeft, y_term+Global.minTop);
+                        if (game.getMap().getCase(x, y).getPos() == null){
+                            drawer.drawEmpty(y_term + Global.minLeft, x_term+Global.minTop);
                         } else {
-                            mappy.getCase(x, y).getPos().accept(drawer);
+                            game.getMap().getCase(x, y).getPos().accept(drawer);
                         }
                     }
                 }

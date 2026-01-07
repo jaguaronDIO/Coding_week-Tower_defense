@@ -18,7 +18,7 @@ class MappyTest {
         wall = new Wall();
         mappy = new Mappy();
         mappy.setEntrance(0,0);
-        mappy.setOld_tech(0,2);
+        mappy.setOldTech(0,2);
         for(int i = 0; i < 3; i++){
             mappy.setCase(i,3,wall);
             mappy.setConstructible(i,3,false);
@@ -82,13 +82,13 @@ class MappyTest {
     }
 
     @Test
-    void setOld_tech(){
-        mappy.setOld_tech(0,4);
+    void setOldTech(){
+        mappy.setOldTech(0,4);
         assertTrue(mappy.isValid());
         mappy.setCase(0,1,wall);
         mappy.setCase(1,1,wall);
         assertFalse(mappy.isValid());
-        mappy.setOld_tech(0,1);
+        mappy.setOldTech(0,1);
         assertFalse(mappy.isValid());
     }
 }
