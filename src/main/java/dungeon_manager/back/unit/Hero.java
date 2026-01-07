@@ -1,0 +1,84 @@
+package main.java.dungeon_manager.back.unit;
+
+import main.java.dungeon_manager.back.movement.MovementStrategy;
+
+import java.util.ArrayList;
+
+public abstract class Hero extends Unit{
+
+    protected ArrayList<int[]> movements;
+    protected int damageToBase;
+    protected int value;
+    protected int[] currentMovement;
+    protected int dist;
+    protected MovementStrategy movementStrategy;
+
+    public Hero(String type, int[] position ) {
+        super(type, position);
+    }
+
+    public MovementStrategy getMovementStrategy(){
+        return movementStrategy;
+    }
+
+    public void setMovementStrategy(MovementStrategy mvStrat){
+        movementStrategy = mvStrat;
+    }
+
+    public int get_damage_base(){
+        return damageToBase;
+    }
+
+    public ArrayList<int[]> getMovements() {
+        return movements;
+    }
+
+    public void setMovements(ArrayList<int[]> movements) {
+        this.movements = movements != null ? movements : new ArrayList<>();
+        if (!this.movements.isEmpty()) {
+            this.currentMovement = movements.get(0);
+        } else {
+            this.currentMovement = null;
+        }
+    }
+
+    public int getvalue() {
+        return value;
+    }
+
+    public void setValue(int value) {
+        this.value = value;
+    }
+
+    @Override
+    public int get_damage() {
+        return damage;
+    }
+
+    public int getDist(){
+        return dist;
+    }
+
+    public void setDist(int dist){
+        this.dist = dist;
+    }
+
+    public void move(){
+
+        if (!inCombat) {
+            if (position[currentMovement[0]] < currentMovement[1]){
+                position[currentMovement[0]]++;
+            }else if (position[currentMovement[0]] > currentMovement[1]){
+                position[currentMovement[0]]--;
+            }
+        }
+
+        if (position[currentMovement[0]] == currentMovement[1]) {
+            movements.remove(0);
+            if (!movements.isEmpty()) {
+                currentMovement = movements.get(0);
+            }
+        }
+
+    }
+}

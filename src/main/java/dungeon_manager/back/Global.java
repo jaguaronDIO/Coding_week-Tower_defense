@@ -1,0 +1,23 @@
+package main.java.dungeon_manager.back;
+
+public class Global {
+    public static int mapNblines = 10;
+    public static int mapNbCol = 14;
+    public static int NbLvl = 5;
+    public static int CaseHeight = 5;
+    public static int CaseWidth = 5;
+
+    public static int [] getCaseCenter(int[] casePos){
+        int[] res = new int[2];
+        res[0] = casePos[0]*CaseWidth + CaseWidth/2;
+        res[1] = casePos[1]*CaseHeight + CaseHeight/2;
+        return res;
+    }
+
+    public static int [] getCaseFromHeroPos(int[] heroPos){
+        int[] res = new int[2];
+        res[0] = heroPos[0]/CaseWidth;
+        res[1] = heroPos[1]/CaseHeight;
+        return res;
+    }
+}
