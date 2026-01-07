@@ -1,5 +1,6 @@
 package test;
 
+import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
@@ -32,7 +33,7 @@ class MovementTests {
             mappy = new Mappy();
             // Set entrance and old_tech for valid map
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 21);
+            mappy.setOld_tech(9, 9);
         }
 
         @Test
@@ -81,8 +82,8 @@ class MovementTests {
         @DisplayName("Should return null when path is blocked")
         void testBlockedPath() {
             // Create a vertical wall blocking the path
-            for (int y = 0; y < 22; y++) {
-                if (y != 0 && y != 21) { // Don't block entrance and old_tech
+            for (int y = 0; y < Global.mapNbCol; y++) {
+                if (y != 0 && y != 9) { // Don't block entrance and old_tech
                     mappy.setCase(5, y, new Wall());
                 }
             }
@@ -175,7 +176,7 @@ class MovementTests {
         @Test
         @DisplayName("Should handle diagonal-like paths (staircase pattern)")
         void testDiagonalPath() {
-            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 21, mappy);
+            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 9, mappy);
 
             assertNotNull(movements);
             assertFalse(movements.isEmpty());
@@ -188,14 +189,14 @@ class MovementTests {
         @Test
         @DisplayName("Should handle maximum distance path")
         void testMaximumDistancePath() {
-            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 21, mappy);
+            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 9, mappy);
 
             assertNotNull(movements);
 
             // Verify all movements are valid
             for (int[] movement : movements) {
                 assertTrue(movement[0] >= 0 && movement[0] <= 1);
-                assertTrue(movement[1] >= 0 && movement[1] <= 21);
+                assertTrue(movement[1] >= 0 && movement[1] <= 9);
             }
         }
 
@@ -232,7 +233,7 @@ class MovementTests {
 
             // Set up valid map
             mappy.setEntrance(0, 0);
-            mappy.setOld_tech(9, 21);
+            mappy.setOld_tech(9, 9);
         }
 
         @Test
@@ -447,8 +448,8 @@ class MovementTests {
         @DisplayName("Should handle hero with blocked path")
         void testHeroWithBlockedPath() {
             // Block the path
-            for (int y = 0; y < 22; y++) {
-                if (y != 0 && y != 21) {
+            for (int y = 0; y < Global.mapNbCol; y++) {
+                if (y != 0 && y != 9) {
                     mappy.setCase(5, y, new Wall());
                 }
             }
