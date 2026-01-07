@@ -7,7 +7,7 @@ public interface GameFactory {
     Game createGame();
     void createMap();
     void createShop();
-    Waves createWave(int nb_wave);
+    Waves createWave(int nb_wave, int[] Entrance);
     void createWaves();
 
 
