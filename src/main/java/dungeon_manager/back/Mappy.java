@@ -39,7 +39,7 @@ public class Mappy {
     public boolean correctInfo(){
             if(!(mappy[old_tech[0]][old_tech[1]].getPos() instanceof Objective )){
                 return false;
-            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "Old_Tech")) ) {
+            } else if( !(Objects.equals(((Objective) mappy[old_tech[0]][old_tech[1]].getPos()).getType(), "OldTech")) ) {
                 return false;
             }
 
@@ -123,7 +123,7 @@ public class Mappy {
         if(old_tech == null){
             old_tech = new int[]{x,y};
             mappy[x][y].setConstructible(false);
-            mappy[x][y].setPos(new Objective("Old_Tech"));
+            mappy[x][y].setPos(new Objective("OldTech"));
         }
     }
 
