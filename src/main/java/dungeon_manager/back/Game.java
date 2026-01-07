@@ -32,4 +32,44 @@ public class Game {
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
     }
+
+    public int getPV() {
+        return PV;
+    }
+
+    public void setPV(int PV) {
+        this.PV = PV;
+    }
+
+    public Mappy getMap() {
+        return map;
+    }
+
+    public void setMap(Mappy map) {
+        this.map = map;
+    }
+
+    public Shop getShop() {
+        return shop;
+    }
+
+    public void setShop(Shop shop) {
+        this.shop = shop;
+    }
+
+    public ArrayList<Posable> getPosables() {
+        return posables;
+    }
+
+    public void setPosables(ArrayList<Posable> posables) {
+        this.posables = posables;
+    }
+
+    public ArrayList<Hero> getHeroes(ArrayList<Hero> heroes) {
+        return heroes;
+    }
+
+    public void setHeroes(ArrayList<Hero> heroes) {
+        this.heroes = heroes;
+    }
 }
