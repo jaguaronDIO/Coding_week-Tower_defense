@@ -50,6 +50,18 @@ public class CombatManager {
 
     }
 
+    public void add(Posable posable) {
+        if (posable instanceof Turret) {
+            add((Turret) posable);
+        } else if (posable instanceof Trap) {
+            add((Trap) posable);
+        } else if (posable instanceof Objective) {
+            add((Objective) posable);
+        } else if (posable instanceof Wall) {
+            add((Wall)  posable);
+        }
+    }
+
 
     public void remove(Hero hero) {
         heroes.remove(hero);

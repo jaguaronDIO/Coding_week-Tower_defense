@@ -1,5 +1,6 @@
 package main.java.dungeon_manager.back;
 
+import main.java.dungeon_manager.back.combat.CombatManager;
 import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
@@ -32,6 +33,7 @@ public class Game {
     private ArrayList<Waves> waves;
     private int numWaves;
     private MovementManager movementManager;
+    private CombatManager combatManager;
 
     public Game() {
         this.PV = 20; //TODO reflechir si on le garde comme ca
@@ -41,6 +43,7 @@ public class Game {
         this.waves = new ArrayList<>();
         this.numWaves = 0;
         this.movementManager = new MovementManager();
+        this.combatManager = new CombatManager();
         MachineGunTurret mgt = new MachineGunTurret(1);
         Wall E = new Wall();
         SpikeTrap spikeTrap = new SpikeTrap(1);
@@ -123,6 +126,14 @@ public class Game {
         this.movementManager = movementManager;
     }
 
+    public CombatManager getCombatManager() {
+        return this.combatManager;
+    }
+
+    public void setCombatManager(CombatManager combatManager) {
+        this.combatManager = combatManager;
+    }
+
     /* ----------------------gestion des heros -------------------------- */
 
     //TODO gestion des heros (mort)
@@ -137,7 +148,9 @@ public class Game {
         }
     }
 
-    //TODO mort
+    public void removeDeadHeros() {
+        combatManager.clean();
+    }
 
     public void setHeroesMovements() {
         movementManager.setAllMovements(heroes, map);
@@ -155,7 +168,7 @@ public class Game {
         boolean check = this.map.construct(x, y, posable);
         if (check) {
             this.shop.buy(posable.getValue());
-            // TODO ajouter posable au CombatManager
+            combatManager.add(posable);
         }
     }
 
@@ -164,7 +177,7 @@ public class Game {
         int value = this.map.sell(x,y);
         if (value > 0) {
             this.shop.sell(value);
-            //TODO retirer posable du CombatManager
+            combatManager.clean();
         }
     }
 
