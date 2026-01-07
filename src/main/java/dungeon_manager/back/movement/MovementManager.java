@@ -31,16 +31,31 @@ public class MovementManager {
             int targetX = mappy.getOld_tech()[0];
             int targetY = mappy.getOld_tech()[1];
             ArrayList<int []> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
+            hero.setDist(hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy).size());
             if (res != null) {
                 hero.setMovements(res);
             }
         }
     }
 
+    public void setMovements(Hero hero, Mappy mappy){
+        int[] heroPos = Global.getCaseFromHeroPos(hero.getPosition());
+        int x = heroPos[0];
+        int y = heroPos[1];
+        int targetX = mappy.getOld_tech()[0];
+        int targetY = mappy.getOld_tech()[1];
+        ArrayList<int []> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
+        hero.setDist(hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy).size());
+        if (res != null) {
+            hero.setMovements(res);
+        }
+
+    }
+
     public void move (ArrayList<Hero> heroes){
         for (Hero hero : heroes){
             hero.move();
-
+            hero.setDist(hero.getDist()-1);
         }
     }
 }
