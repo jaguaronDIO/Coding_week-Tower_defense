@@ -173,8 +173,18 @@ public class ShortestPathStrategy implements MovementStrategy {
         return path;
     }
 
+    public ArrayList<int []> getPath(int x, int y, int targetX, int targetY, Mappy mappy){
+        ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
+
+        if (path == null) {
+            return null;
+        }
+        Collections.reverse(path);
+        return path;
+    }
+
     @Override
-    public ArrayList<int[]> compute(int x, int y, int targetX, int targetY, Mappy mappy) {
+    public ArrayList<int[]> getMovements(int x, int y, int targetX, int targetY, Mappy mappy) {
         ArrayList<int[]> path = bfs(x, y, targetX, targetY, mappy);
 
         if (path == null) {
