@@ -14,7 +14,7 @@ public class Corpo extends Hero {
         super.range = 10;
     }
 
-    @Override
+
     public void accept(Drawer drawer) {
         drawer.drawCorpo(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
