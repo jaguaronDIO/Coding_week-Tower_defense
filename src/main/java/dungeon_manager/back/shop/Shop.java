@@ -11,6 +11,7 @@ import java.util.HashMap;
 public class Shop implements ShopInterface{
 
     private int money;
+    
     private HashMap<String, ArrayList<Posable>> shop;
     
     public Shop(int money, HashMap<String, ArrayList<Posable>> shop) {
