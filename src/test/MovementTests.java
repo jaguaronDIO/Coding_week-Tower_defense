@@ -39,7 +39,7 @@ class MovementTests {
         @Test
         @DisplayName("Should find straight horizontal path on empty map")
         void testStraightHorizontalPath() {
-            ArrayList<int[]> movements = strategy.compute(0, 5, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 5, 5, 5, mappy);
 
             assertNotNull(movements);
             assertFalse(movements.isEmpty());
@@ -56,7 +56,7 @@ class MovementTests {
         @Test
         @DisplayName("Should find straight vertical path on empty map")
         void testStraightVerticalPath() {
-            ArrayList<int[]> movements = strategy.compute(5, 0, 5, 10, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(5, 0, 5, 10, mappy);
 
             assertNotNull(movements);
             assertFalse(movements.isEmpty());
@@ -71,7 +71,7 @@ class MovementTests {
         @Test
         @DisplayName("Should find L-shaped path")
         void testLShapedPath() {
-            ArrayList<int[]> movements = strategy.compute(0, 0, 5, 10, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 0, 5, 10, mappy);
 
             assertNotNull(movements);
             assertTrue(movements.size() >= 2); // Should have at least 2 segments for L-shape
@@ -92,7 +92,7 @@ class MovementTests {
                 }
             }
 
-            ArrayList<int[]> movements = strategy.compute(0, 10, 9, 10, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 10, 9, 10, mappy);
 
             // Path exists by going around the wall
             assertNotNull(movements);
@@ -101,7 +101,7 @@ class MovementTests {
         @Test
         @DisplayName("Should return path when start equals target")
         void testSameStartAndEnd() {
-            ArrayList<int[]> movements = strategy.compute(5, 5, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(5, 5, 5, 5, mappy);
 
             assertNotNull(movements);
             // Empty path or minimal path is acceptable
@@ -110,7 +110,7 @@ class MovementTests {
         @Test
         @DisplayName("Should return null for out of bounds start position")
         void testOutOfBoundsStart() {
-            ArrayList<int[]> movements = strategy.compute(-1, 5, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(-1, 5, 5, 5, mappy);
 
             assertNull(movements);
         }
@@ -118,7 +118,7 @@ class MovementTests {
         @Test
         @DisplayName("Should return null for out of bounds target position")
         void testOutOfBoundsTarget() {
-            ArrayList<int[]> movements = strategy.compute(5, 5, 20, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(5, 5, 20, 5, mappy);
 
             assertNull(movements);
         }
@@ -126,7 +126,7 @@ class MovementTests {
         @Test
         @DisplayName("Should handle negative coordinates")
         void testNegativeCoordinates() {
-            ArrayList<int[]> movements = strategy.compute(-1, -1, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(-1, -1, 5, 5, mappy);
 
             assertNull(movements);
         }
@@ -138,7 +138,7 @@ class MovementTests {
             mappy.setCase(5, 10, new Wall());
             mappy.setCase(5, 11, new Wall());
 
-            ArrayList<int[]> movements = strategy.compute(4, 10, 6, 11, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(4, 10, 6, 11, mappy);
 
             assertNotNull(movements);
             assertFalse(movements.isEmpty());
@@ -149,7 +149,7 @@ class MovementTests {
         void testNonWalkableStart() {
             mappy.setCase(0, 0, new Wall());
 
-            ArrayList<int[]> movements = strategy.compute(0, 0, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 0, 5, 5, mappy);
 
             assertNull(movements);
         }
@@ -159,7 +159,7 @@ class MovementTests {
         void testNonWalkableTarget() {
             mappy.setCase(5, 5, new Wall());
 
-            ArrayList<int[]> movements = strategy.compute(0, 0, 5, 5, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 0, 5, 5, mappy);
 
             assertNull(movements);
         }
@@ -171,7 +171,7 @@ class MovementTests {
             mappy.setCase(3, 10, new Wall());
             mappy.setCase(4, 10, new Wall());
 
-            ArrayList<int[]> movements1 = strategy.compute(2, 10, 5, 10, mappy);
+            ArrayList<int[]> movements1 = strategy.getMovements(2, 10, 5, 10, mappy);
 
             assertNotNull(movements1);
             // Path should go around the obstacles
@@ -180,7 +180,7 @@ class MovementTests {
         @Test
         @DisplayName("Should handle diagonal-like paths (staircase pattern)")
         void testDiagonalPath() {
-            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 9, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 0, 9, 9, mappy);
 
             assertNotNull(movements);
             assertFalse(movements.isEmpty());
@@ -193,7 +193,7 @@ class MovementTests {
         @Test
         @DisplayName("Should handle maximum distance path")
         void testMaximumDistancePath() {
-            ArrayList<int[]> movements = strategy.compute(0, 0, 9, 9, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 0, 9, 9, mappy);
 
             assertNotNull(movements);
 
@@ -214,7 +214,7 @@ class MovementTests {
                 mappy.setCase(x, 11, new Wall());
             }
 
-            ArrayList<int[]> movements = strategy.compute(0, 10, 9, 10, mappy);
+            ArrayList<int[]> movements = strategy.getMovements(0, 10, 9, 10, mappy);
 
             assertNotNull(movements);
         }
