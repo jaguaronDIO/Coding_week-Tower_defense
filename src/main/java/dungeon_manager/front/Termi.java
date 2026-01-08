@@ -16,6 +16,7 @@ import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Monster.Monster;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
 
@@ -221,6 +222,9 @@ public class Termi {
 
                 for (Hero hero : game.getHeroes()) {
                     hero.accept(drawer);
+                }
+                for (Monster monster : game.getMonsters()) {
+                    monster.accept(drawer);
                 }
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
