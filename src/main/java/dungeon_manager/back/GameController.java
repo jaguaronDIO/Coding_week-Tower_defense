@@ -106,7 +106,7 @@ public class GameController {
     public List<UnitDTO> getHeroes() {
         return game.getHeroes().stream()
                 .map(hero -> {
-                    int[] cell = Global.getCaseFromHeroPos(hero.getPosition());
+                    int[] cell = hero.getPosition();
                     return new UnitDTO(
                             cell[0],
                             cell[1],
@@ -120,7 +120,7 @@ public class GameController {
     public List<UnitDTO> getMonsters() {
         return game.getMonsters().stream()
                 .map(monster -> {
-                    int[] cell = Global.getCaseFromHeroPos(monster.getPosition());
+                    int[] cell = monster.getPosition();
                     return new UnitDTO(
                             cell[0],
                             cell[1],

@@ -7,6 +7,8 @@
   let GRID_LENGTH = 10;
   let GRID_WIDTH = 22;
   let CELL_SIZE = 32;
+  let CASE_HEIGHT = 5;
+  let CASE_WIDTH = 5;
 
   type ShopItem = {
     id: string;
@@ -42,6 +44,9 @@
 
   let heroes: Unit[] = [];
   let monsters: Unit[] = [];
+  const UNIT_SCALE = 0.2; // 1/5th of a cell
+  $: UNIT_SIZE = CELL_SIZE * UNIT_SCALE;
+
 
 
 
@@ -73,6 +78,8 @@
       const global = await res.json();
       GRID_LENGTH = global[0];
       GRID_WIDTH = global[1];
+      CASE_HEIGHT = global[2];
+      CASE_WIDTH = global[3];
 
       // Calculate CELL_SIZE dynamically
       const sizeByWidth = Math.floor(MAX_GRID_PIXEL_SIZE / GRID_WIDTH);
@@ -275,10 +282,11 @@
 
   .unit {
     position: absolute;
-    width: var(--cell-size);
-    height: var(--cell-size);
-    image-rendering: pixelated; /* optional but nice */
+    width: var(--unit-size);
+    height: var(--unit-size);
+    image-rendering: pixelated;
   }
+
 
 
 </style>
@@ -314,8 +322,10 @@
             class="unit"
             src={unitSpriteMap[hero.type]}
             style="
-              left: {hero.y * CELL_SIZE}px;
-              top: {hero.x * CELL_SIZE}px;
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {(hero.y+1) * CELL_SIZE - CELL_SIZE/2 }px;
+              top: {(hero.x+1) * CELL_SIZE - CELL_SIZE/2 }px;
             "
             alt={hero.type}
           />
@@ -326,8 +336,10 @@
             class="unit"
             src={unitSpriteMap[monster.type]}
             style="
-              left: {monster.y * CELL_SIZE}px;
-              top: {monster.x * CELL_SIZE}px;
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {(monster.y+1) * CELL_SIZE - CELL_SIZE/2}px;
+              top: {(monster.x+1) * CELL_SIZE - CELL_SIZE/2}px;
             "
             alt={monster.type}
           />
