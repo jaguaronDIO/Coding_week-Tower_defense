@@ -29,9 +29,10 @@
   };
 
   const unitSpriteMap: Record<string, string> = {
-    CORPO: "/sprites/Heroes/corpo.png",
-    SBIRE: "/sprites/Monsters/sbire.png"
+    CORPO: "/sprites/Units/corpoRight1.png",
+    SBIRE: "/sprites/Units/sbire.png"
   };
+
 
   type Unit = {
     x: number;
@@ -124,11 +125,6 @@
     await fetchGrid();
   }
 
-  onMount(async () => {
-    await fetchGlobal();
-    await fetchGrid();
-  });
-
   async function fetchWaveState() {
     try {
       const res = await fetch(`${BASE_URL}/wave/state`);
@@ -146,17 +142,6 @@
     await fetchWaveState();
   }
 
-  onMount(async () => {
-    await fetchGlobal();
-    await fetchGrid();
-    await fetchWaveState();
-
-    waveInterval = window.setInterval(async () => {
-      await fetchGrid();
-      await fetchWaveState();
-    }, 500);
-  });
-
   import { onDestroy } from "svelte";
 
   onDestroy(() => {
@@ -173,13 +158,31 @@
     monsters = await monstersRes.json();
   }
 
+  async function updateGame() {
+    await fetch(`${BASE_URL}/updateGame`, {
+      method: "POST"
+    });
+  }
+  
+
+
   onMount(async () => {
     await fetchGlobal();
     await fetchGrid();
+    await fetchWaveState();
     await fetchUnits();
+
+    waveInterval = window.setInterval(async () => {
+      await updateGame();
+      await fetchGrid();
+      await fetchWaveState();
+      await fetchUnits();
+    }, 300);
   });
 
-  setInterval(fetchUnits, 300);
+  $: console.log("Heroes updated:", heroes);
+
+
 
 </script>
 
@@ -199,13 +202,6 @@
     padding: 1rem;
     box-shadow: 0 0 25px rgba(127,90,240,0.4), inset 0 0 30px rgba(45,226,230,0.1);
     border: 1px solid rgba(127,90,240,0.4);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-width), var(--cell-size));
-    grid-template-rows: repeat(var(--grid-length), var(--cell-size));
-    gap: 1px;
   }
 
   .cell-btn {
@@ -259,29 +255,40 @@
   .cancel { margin-top: 1rem; width: 100%; }
 
   .grid-wrapper {
-    position: relative;
+  position: relative;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-width), var(--cell-size));
+    grid-template-rows: repeat(var(--grid-length), var(--cell-size));
+    gap: 1px;
+    z-index: 1;
   }
 
   .units-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 2;
   }
 
   .unit {
     position: absolute;
     width: var(--cell-size);
     height: var(--cell-size);
+    image-rendering: pixelated; /* optional but nice */
   }
+
 
 </style>
 
 <div class="container">
   <div class="game-box">
-    <div class="grid-wrapper">
+    <div class="grid-wrapper" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
       <div
         class="grid"
-        style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;"
+        
       >
         {#each grid as row}
           {#each row as cell}

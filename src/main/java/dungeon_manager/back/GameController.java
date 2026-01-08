@@ -6,6 +6,7 @@ import dungeon_manager.back.posable.Posable;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
 import org.springframework.http.HttpStatus;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -98,7 +99,9 @@ public class GameController {
 
     @PostMapping("/wave/start")
     public void startWave() {
+        System.out.println("game.gotoWave" );
         game.goToWave();
+        System.out.println("Heroes count: " + game.getHeroes().size());
     }
 
     @GetMapping("/heroes")
@@ -129,6 +132,11 @@ public class GameController {
                 .toList();
     }
 
+    @PostMapping("/updateGame")
+    public void updateGame() {
+        game.update();
+        System.out.println("updated " );
+    }
 
 
 }
