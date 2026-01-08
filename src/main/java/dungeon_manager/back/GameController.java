@@ -74,7 +74,7 @@ public class GameController {
                         HttpStatus.BAD_REQUEST, "Invalid posable type"
                 ));
 
-        game.Purchase(req.x(), req.y(), prototype);
+        game.Purchase(req.y(), req.x(), prototype);
     }
 
 }
