@@ -5,11 +5,13 @@ import dungeon_manager.back.movement.MovementManager;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -234,7 +236,7 @@ public class Game {
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
         if (this.shop.checkMoney(posable.value)) {
-            if (this.map.construct(x, y, posable)) {
+            if (this.map.construct(x, y, posable.copy(), inBattle)) {
                 this.shop.buy(posable.getValue());
                 combatManager.add(posable);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
@@ -344,6 +346,25 @@ public class Game {
             this.timer.set(0,0);
         }
     }
+
+    public ArrayList<Posable> getCaseShop(int x, int y) {
+        return this.shop.getCaseShop(x,y);
+    }
+
+    public ArrayList<Posable> getCaseShop(int x, int y, Class<?> type) {
+        ArrayList<Posable> caseShop = new ArrayList<>(this.shop.getCaseShop(x,y));
+        if(type.isInstance(Turret.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Turret));
+        } else if(type.isInstance(Wall.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Wall));
+        } else if(type.isInstance(Trap.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Trap));
+        }
+        return caseShop;
+    }
+
+
+
 
 
 }
