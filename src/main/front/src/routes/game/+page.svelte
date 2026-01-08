@@ -212,8 +212,8 @@
         role="button"
         tabindex="0"
       >
-        <div class="shop" on:click|stopPropagation on:keydown|stopPropagation>
-          <h2>Shop</h2>
+        <div class="shop" on:click|stopPropagation on:keydown|stopPropagation role="dialog" aria-labelledby="shop-title" tabindex="-1">
+          <h2 id="shop-title">Shop</h2>
           {#each shopItems as item}
             <button class="shop-item" on:click={() => buy(item)} type="button">
               <strong>{item.name}</strong>
