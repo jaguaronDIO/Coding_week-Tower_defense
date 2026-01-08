@@ -1,13 +1,13 @@
-package main.java.dungeon_manager.back.posable;
+package dungeon_manager.back.posable;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public abstract class Posable {
 
-    public int value;
-    public int max_level;
-    public int level;
-    public int[] position;
+    protected int value;
+    protected int max_level;
+    protected int level;
+    protected int[] position;
     protected boolean sold;
 
 
@@ -16,12 +16,6 @@ public abstract class Posable {
     }
     public void setPosition(int[] position) {
         this.position = position;
-    }
-    public int[] getUnitPosition() {
-        int[] unitPos = new int[2];
-        unitPos[0] = this.position[0] * 5 + 2 ;
-        unitPos[1] = this.position[1] * 5 + 2 ; // TODO: remplacer par variable statique
-        return unitPos;
     }
 
     public Posable(int max_level){

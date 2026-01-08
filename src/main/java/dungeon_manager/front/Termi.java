@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.front;
+package dungeon_manager.front;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -6,21 +6,24 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import main.java.dungeon_manager.back.Case;
-import main.java.dungeon_manager.back.Game;
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Waves;
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.shop.Shop;
+import dungeon_manager.back.Game;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Monster.Monster;
+import dungeon_manager.gameFactory.GameFactory;
+import dungeon_manager.gameFactory.GameFactoryLevel1;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Termi {
 
-    public static int[] userMoveMap(KeyStroke keyStroke, int[] playerPosition){
+    public static void userMoveMap(KeyStroke keyStroke, int[] playerPosition){
         if (keyStroke.getKeyType() == KeyType.ArrowUp) {
             playerPosition[1] = Math.max(Global.minTop, playerPosition[1] - Global.CaseHeight);
         }
@@ -33,34 +36,56 @@ public class Termi {
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
             playerPosition[0] = Math.min(Global.playingZoneWidth, playerPosition[0] + Global.CaseWidth);
         }
-        return playerPosition;
     }
 
-    public static int[] userMoveShop(KeyStroke keyStroke, int[] posShop, Game game){
+    public static int userMoveShop(KeyStroke keyStroke, int posShop, Game game, int[] selected){
         if (keyStroke.getKeyType() == KeyType.ArrowUp) {
-            posShop[0] = Math.max(0, posShop[0] - 1);
+            if (game.getMap().getCase(selected[0], selected[1]).getPos() != null){
+                posShop = Math.max(0, posShop - game.getShoppy(selected[0], selected[1]).size()) ;
+            } else {
+                posShop = Math.max(0, posShop - game.getShoppy(selected[0], selected[1]).size() - 1) ;
+            }
         }
         if (keyStroke.getKeyType() == KeyType.ArrowDown) {
-             posShop[0] = Math.min(game.getShop().getShop().size() - 1, posShop[0] + 1);
+            if (game.getMap().getCase(selected[0], selected[1]).getPos() != null){
+                posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + game.getShoppy(selected[0], selected[1]).size());
+            } else {
+                posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + game.getShoppy(selected[0], selected[1]).size() - 1);
+            }
         }
         if (keyStroke.getKeyType() == KeyType.ArrowLeft) {
-            posShop[1] = Math.max(0, posShop[1] - 1);
+            posShop = Math.max(0, posShop - 1);
         }
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
-            posShop[1] = Math.min(game.getShop().getShop().get(Global.keys[posShop[0]]).size() - 1, posShop[1] + 1);
+            posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + 1);
         }
+        System.out.println(posShop);
         return posShop;
     }
 
-    public static void initialyzePosShop(Shop shop) {
-        int y = Global.minTop;
-        for (String listPosables : shop.getShop().keySet()) {
-            int x = Global.playingZoneWidth + Global.minLeft*2;
-            for (Posable posable : shop.getShop().get(listPosables)) {
-                posable.setPosition(new int[]{x, y});
-                x += Global.CaseWidth + Global.espaceShop;
+    public static void initialyzePosCaseShop(ArrayList<Posable> caseShop) {
+        int y_turret= Global.mapNbCol + 2;
+        int y_wall = Global.mapNbCol + 2;
+        int y_trap = Global.mapNbCol + 2;
+        int y_spawner = Global.mapNbCol + 2;
+        for (Posable posable : caseShop ) {
+            int x_trap = 4;
+            int x_turret = 0;
+            int x_wall = 2;
+            int x_spawner = 6;
+            if (posable instanceof Turret) {
+                posable.setPosition(new int[]{x_turret, y_turret});
+                x_turret += 1;
+            } else if (posable instanceof Trap) {
+                posable.setPosition(new int[]{x_trap, y_trap});
+                x_trap += 1;
+            } else if (posable instanceof Wall) {
+                posable.setPosition(new int[]{x_wall, y_wall});
+                x_wall += 1;
+            } else if (posable instanceof Spawner) {
+                posable.setPosition(new int[]{x_spawner,y_spawner});
+                x_spawner += 1;
             }
-            y += Global.CaseHeight + Global.espaceShop;
         }
     }
 
@@ -82,7 +107,7 @@ public class Termi {
             boolean inShop = false;
             int[] selected = null;
             ArrayList<Posable> shopTemp = new ArrayList<>();
-            int[] posShop = new int[]{0,0};
+            int posShop = 0;
 
             //Et là on initialise un drawer, qui s'occupera de dessiner ce qu'il faut
             Drawer drawer = new Drawer();
@@ -91,65 +116,83 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            Game game = new Game();
-
-            game.getMap().setOldTech(5, 9);
-            game.getMap().setEntrance(0, 0);
-            System.out.println(Arrays.toString(game.getMap().getEntrances().get(0)));
-            System.out.println(Arrays.toString(game.getMap().getOldTechPos()));
-
-
-            game.getCombatManager().setObjective(game.getMap().getOldTech());
-            ArrayList<Waves> waves = new ArrayList<>();
-            Waves wave1 = new Waves();
-            wave1.addNbSpawnCooldownInWaves(1, 10);
-            waves.add(wave1);
-            game.setWaves(waves);
-
-            initialyzePosShop(game.getShop());
+            GameFactory gameFactory = new GameFactoryLevel1();
+            Game game = gameFactory.createGame();
 
             while (keepRunning) {
 
-                screen.clear(); // Puis, on vide l'écran virtuel
+                screen.clear(); // On vide l'écran virtuel
+
+                if (game.hasWon()) {
+                    drawer.drawMessageEnd(true);
+                    screen.refresh();
+                    Thread.sleep(3000);
+                    break;
+                }
+                if (game.hasLost()) {
+                    drawer.drawMessageEnd(false);
+                    screen.refresh();
+                    Thread.sleep(3000);
+                    break;
+                }
 
                 KeyStroke keyStroke = screen.pollInput(); //Prends l'input
 
                 if (keyStroke != null) { //S'il y en a : réalise l'action associée
+                    if (keyStroke.getCharacter() != null) {
+                        if (keyStroke.getCharacter().equals('w')) {
+                            game.goToWave();
+                        }
+                        if (keyStroke.getCharacter().equals('s')) {
+                            inShop = !inShop;
+                            posShop = 0;
+                            selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
+                            shopTemp = game.getShoppy(selected[0], selected[1]);
+                            initialyzePosCaseShop(shopTemp);
+                        }
+                    }
                     if (keyStroke.getKeyType() == KeyType.Escape || keyStroke.getKeyType() == KeyType.EOF) {
                         keepRunning = false;
-                    } else if (keyStroke.getKeyType() == KeyType.Enter || keyStroke.getKeyType() == KeyType.Backspace){
+                    } else if (keyStroke.getKeyType() == KeyType.Backspace && inShop){
+                        game.Sell(selected[0], selected[1]);
+                        initialyzePosCaseShop(shopTemp);
+                    } else if (keyStroke.getKeyType() == KeyType.Enter) {
                         if (inShop) {
-                            game.Purchase(selected[0], selected[1], game.getShop().getSelected(posShop[0], posShop[1]).copy());
+                            if (!shopTemp.isEmpty()) {
+                                game.Purchase(selected[0], selected[1], shopTemp.get(posShop));
+                            }
                             inShop = false;
                         } else {
                             inShop = true;
-                            selected = new int[]{playerPosition[1]/Global.CaseWidth - 1, playerPosition[0]/Global.CaseHeight - 1};
-                            System.out.println(Arrays.toString(selected));
-                            shopTemp = game.getShop().getCaseShop(game.getMap().getCase(selected[0], selected[1]).getPos());
+                            posShop = 0;
+                            selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
+                            shopTemp = game.getShoppy(selected[0], selected[1]);
+                            initialyzePosCaseShop(shopTemp);
                         }
                     } else {
                         if (inShop) {
-                            userMoveShop(keyStroke, posShop, game);
+                            posShop = userMoveShop(keyStroke, posShop, game, selected);
+
                         } else {
                             userMoveMap(keyStroke, playerPosition);
-                            System.out.println(Arrays.toString(playerPosition));
                         }
                     }
                 }
 
-                if (inShop){
-                    for (String posableName : Global.keys){
-                        for (Posable p : game.getShop().getShop().get(posableName)){
-                            p.accept(drawer);
-                            int moneyPos_x =  p.getPosition()[0] + Global.getCaseCenter(p.getPosition())[0];
-                            int moneyPos_y = p.getPosition()[1] + Global.CaseHeight + Global.espaceShop;
-                            if (shopTemp != null) {
-                                drawer.drawMoney(p.getValue(), moneyPos_x, moneyPos_y, shopTemp.contains(p));
-                            } else {
-                                drawer.drawMoney(p.getValue(), moneyPos_x, moneyPos_y, false);
-                            }
+                game.update();
+
+                if (inShop) {
+                    for (Posable p : shopTemp) {
+                        p.accept(drawer);
+                        int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
+                        int TitletextPos_y = p.getPosition()[0]*Global.CaseHeight + Global.CaseHeight/2;
+                        int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
+                        if (shopTemp != null) {
+                            drawer.drawCosts(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
+                            drawer.drawCategoryTitle(p.getName(), TitletextPos_x, TitletextPos_y);
                         }
                     }
+
                 }
 
                 // Ici, il faut gérer le jeu, ses positions, etc
@@ -162,13 +205,13 @@ public class Termi {
 //                spikeTrap.accept(drawer);
 //                corpo.accept(drawer);
 
-                for (int x=0; x<Global.mapNblines; x++){
+                for (int x = 0; x < Global.mapNblines; x++) {
 
-                    for (int y=0; y<Global.mapNbCol; y++){
-                        int x_term = x*Global.CaseWidth;
-                        int y_term = y*Global.CaseHeight;
-                        if (game.getMap().getCase(x, y).getPos() == null){
-                            drawer.drawEmpty(x_term + Global.minLeft, y_term+Global.minTop);
+                    for (int y = 0; y < Global.mapNbCol; y++) {
+                        int x_term = x * Global.CaseWidth;
+                        int y_term = y * Global.CaseHeight;
+                        if (game.getMap().getCase(x, y).getPos() == null) {
+                            drawer.drawEmpty(x_term + Global.minLeft, y_term + Global.minTop);
                         } else {
                             game.getMap().getCase(x, y).getPos().accept(drawer);
                         }
@@ -176,10 +219,20 @@ public class Termi {
                 }
 
 
+                for (Hero hero : game.getHeroes()) {
+                    hero.accept(drawer);
+                }
+                for (Monster monster : game.getMonsters()) {
+                    monster.accept(drawer);
+                }
+
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
-//                if (inShop){
-//                    drawer.drawUser(shopTemp.get(0).getPosition()[0] + playerPosition[0], shopTemp.get(0).getPosition()[1] + playerPosition[1]);
-//                }
+                if (inShop && !shopTemp.isEmpty()){
+                    drawer.drawUser(shopTemp.get(posShop).getPosition()[1]*Global.CaseWidth + Global.minLeft, shopTemp.get(posShop).getPosition()[0]*Global.CaseHeight + Global.minTop);
+                }
+                drawer.drawUserMoney(game.getShop().getMoney());
+                drawer.drawHealth(game.getPV(), Global.MaxHealth);
+                drawer.drawControls();
 
                 screen.refresh();
 

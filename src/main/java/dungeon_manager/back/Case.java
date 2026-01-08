@@ -1,9 +1,9 @@
-package main.java.dungeon_manager.back;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.turret.Turret;
+package dungeon_manager.back;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.turret.Turret;
 
-import main.java.dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Posable;
 
 public class Case {
     private Posable pos;
@@ -39,7 +39,7 @@ public class Case {
                 }
                 this.pos = pos;
                 return true;
-            } else if ( pos instanceof Turret) {
+            } else if ( pos instanceof Turret && this.constructible && this.pos instanceof Wall) {
                 this.pos = pos;
                 return true;
             }
@@ -88,7 +88,9 @@ public class Case {
             int value = this.pos.sell();
             if (value > -1) {
                 if(this.pos instanceof Turret) {
-                    this.pos = new Wall();
+                    Wall E = new Wall();
+                    E.setPosition(new int[]{this.pos.getPosition()[0], this.pos.getPosition()[1]});
+                    this.pos = E;
                 } else {
                     this.pos = null;
                 }

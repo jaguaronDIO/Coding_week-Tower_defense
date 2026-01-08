@@ -1,15 +1,17 @@
-package main.java.dungeon_manager.front;
+package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Monster.Sbire;
+import dungeon_manager.back.posable.spawner.Spawner;
 
 import java.io.IOException;
 
@@ -42,47 +44,57 @@ public class Drawer implements DrawerVisitor{
 
     @Override
     public void drawUser(int i, int j) throws IOException {
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                TextCharacter c = s.getBackCharacter(i+k, j+l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
-                s.newTextGraphics().setCharacter(i+k, j+l, c);
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                TextCharacter c = s.getBackCharacter(i + k, j + l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
+                s.newTextGraphics().setCharacter(i + k, j + l, c);
             }
         }
     }
 
     @Override
     public void drawEmpty(int i, int j) {
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j+k, i+l, new TextCharacter('.'));
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(j + k, i + l, new TextCharacter('.'));
             }
         }
     }
 
     @Override
-    public void drawMoney(int value, int x, int y, boolean accepted){
+    public void drawCosts(int value, int x, int y, boolean accepted){
         String str = String.valueOf(value);
         int pos = 0;
         for (Character c : str.toCharArray()) {
             if (accepted) {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
+                s.setCharacter(x + pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
             } else {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
+                s.setCharacter(x + pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
             }
+            pos += 1;
+        }
+    }
+
+    @Override
+    public void drawCategoryTitle(String title, int x, int y) {
+        int pos = 0;
+        for (Character c : title.toCharArray()) {
+            s.setCharacter(x + pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
         }
     }
 
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
-        s.setCharacter(j, i, new TextCharacter('C'));
+        s.setCharacter(i, j, new TextCharacter('C').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
     }
 
     @Override
     public void drawWall(Wall wall, int i, int j) {
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
             }
         }
     }
@@ -90,12 +102,22 @@ public class Drawer implements DrawerVisitor{
     @Override
     public void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j) {
         // spike is *
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('*'));
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('*'));
             }
         }
     }
+
+    @Override
+    public void drawSpawner(Spawner spawner, int i, int j) {
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('o'));
+            }
+        }
+    }
+
 
     @Override
     public void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j) {
@@ -107,42 +129,88 @@ public class Drawer implements DrawerVisitor{
         #@@@#
         #####
          */
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                s.setCharacter(i+k, j+l, new TextCharacter('#'));
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
             }
         }
 
-        for (int k=0; k<3; k=k+1) {
-            for (int l=0; l<3; l=l+1) {
-                s.setCharacter(i+k+1, j+l+1, new TextCharacter('@'));
+        for (int k = 0; k < 3; k = k + 1) {
+            for (int l = 0; l < 3; l = l + 1) {
+                s.setCharacter(i + k + 1, j + l + 1, new TextCharacter('@'));
             }
         }
-        s.setCharacter(i+2, j+2, new TextCharacter('@'));
+        s.setCharacter(i + 2, j + 2, new TextCharacter('@'));
 
     }
 
     @Override
     public void drawObjective(Objective objective, int i, int j) {
-        for (int k=0; k<5; k=k+1) {
-            for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                if (objective.getType().equals("OldTech")) {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+                } else {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                }
             }
         }
 
     }
 
-    /*
     @Override
-    public void drawGame(Game game){
-        //map, liste hero, liste de posables
-        for (Posable posable:la liste de posables) {
-            posable.accept(this)
+    public void drawSbire(Sbire sbire, int i, int j) {
+        s.setCharacter(i, j, new TextCharacter('S').withForegroundColor(TextColor.ANSI.WHITE_BRIGHT).withBackgroundColor(TextColor.ANSI.RED_BRIGHT));
+    }
+
+
+
+
+    @Override
+    public void drawHealth(int currentHealth, int maxHealth){
+        String str = "Health: " + currentHealth + " /" + maxHealth;
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+            pos += 1;
         }
 
-        for (Hero hero, liste de heros) {
-            hero.accept()
+    }
+
+    @Override
+    public void drawMessageEnd(boolean win) {
+        int pos = 0;
+        if (win) {
+            for (char c : Global.messageWin.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth / 2 + pos, Global.playingZoneHeight / 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+                pos += 1;
+            }
+        } else {
+            for (char c : Global.messageLose.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth / 2 + pos, Global.playingZoneHeight / 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                pos += 1;
+            }
         }
     }
-     */
+
+    @Override
+    public void drawUserMoney(int value){
+
+        String str = "Money: " + value + " EuroDollars";
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW_BRIGHT));
+            pos += 1;
+        }
+    }
+
+    @Override
+    public void drawControls(){
+        int pos = 0;
+        for (Character c : Global.Controls.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
+        }    }
+
+
 }

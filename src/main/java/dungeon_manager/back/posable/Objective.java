@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.posable;
+package dungeon_manager.back.posable;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public class Objective extends Posable {
 
@@ -41,6 +41,7 @@ public class Objective extends Posable {
         return type;
     }
 
+    @Override
     public Objective copy() {
         return new Objective(getType());
     }

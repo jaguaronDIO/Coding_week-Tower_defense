@@ -1,4 +1,8 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
+
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.Turret;
 
 public class Global {
     public static int mapNblines = 10;
@@ -6,6 +10,7 @@ public class Global {
     public static int NbLvl = 5;
     public static int CaseHeight = 5;
     public static int CaseWidth = 5;
+    public static int MaxHealth = 20;
 
     public static int [] getCaseCenter(int[] casePos){
         int[] res = new int[2];
@@ -30,11 +35,14 @@ public class Global {
     }
     public static int minLeft = 5;
     public static int minTop = 5;
-    public static int shopWidth = 50;
+    public static int shopWidth = 100;
     public static int playingZoneWidth = mapNbCol*CaseWidth;
     public static int playingZoneHeight = mapNblines*CaseHeight;
     public static int terminalWidth = playingZoneWidth + minLeft + shopWidth;
     public static int terminalHeight = playingZoneHeight + minTop*2;
     public static int espaceShop = 3;
-    public static String[] keys = new String[]{"Turrets", "Traps", "Walls"};
+    public static Class<?>[] posClasses = new Class<?>[]{Turret.class, Trap.class, Wall.class};
+    public static String Controls = "S: shop // Enter: buy // Backspace: sell // w: startLevel // Arrows: move // Escape: quit";
+    public static String messageWin = " You win!";
+    public static String messageLose = "You lose!";
 }

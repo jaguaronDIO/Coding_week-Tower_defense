@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
 import java.util.Arrays;
 

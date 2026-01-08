@@ -1,7 +1,9 @@
-package main.java.dungeon_manager.back.posable.turret;
+package dungeon_manager.back.posable.turret;
 
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.front.Drawer;
+import dungeon_manager.back.unit.Hero.Hero;
+
 
 public abstract class Turret extends Posable {
 
@@ -72,5 +74,10 @@ public abstract class Turret extends Posable {
     }
 
     public abstract void accept(Drawer drawer);
+
+    public void affect(Hero hero) {};
+
+    @Override
+    public abstract Turret copy();
 }
 
