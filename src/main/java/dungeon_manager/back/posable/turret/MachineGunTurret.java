@@ -7,7 +7,7 @@ public class MachineGunTurret extends Turret {
     public MachineGunTurret(int max_level){
         super(max_level);
         this.damage = 50;
-        this.attackCooldown = 20;
+        this.attackCooldown = 2;
         this.range = 10;
         super.value = 15;
         super.active = true;

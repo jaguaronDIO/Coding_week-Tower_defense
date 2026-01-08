@@ -109,7 +109,7 @@ public class GameFactoryLevel1 implements GameFactory {
     @Override
     public void createWaves(){
         this.timers = new ArrayList<>();
-        this.timers.add(9999999);
+        this.timers.add(999999);
         this.timers.add(120);
         this.timers.add(80);
         for(int i=0;i<3;i++){

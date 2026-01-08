@@ -75,7 +75,7 @@ public class Drawer implements DrawerVisitor{
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
-        s.setCharacter(j, i, new TextCharacter('C'));
+        s.setCharacter(j + Global.minLeft, i + Global.minTop, new TextCharacter('C'));
     }
 
     @Override

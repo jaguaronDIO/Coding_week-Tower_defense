@@ -203,6 +203,7 @@ public class Game {
             if(hero != null) {
                 heroes.add(hero);
                 combatManager.add(hero);
+                movementManager.setMovements(hero, this.map);
             }
 
         }

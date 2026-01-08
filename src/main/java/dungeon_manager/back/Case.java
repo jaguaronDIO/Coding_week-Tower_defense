@@ -39,7 +39,7 @@ public class Case {
                 }
                 this.pos = pos;
                 return true;
-            } else if ( pos instanceof Turret) {
+            } else if ( pos instanceof Turret && this.constructible && this.pos instanceof Wall) {
                 this.pos = pos;
                 return true;
             }
