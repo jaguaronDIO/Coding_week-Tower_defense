@@ -238,22 +238,30 @@ public Hero to_shoot(Turret turret) {
 }
 
 public void affect_all(){
-        for(Turret turret : vacant_turrets) {
-            if(turret.isActive() && !turret.isSold()) {
-                Hero hero = this.to_shoot(turret);
-                if(hero != null) {
-                    this.affect(turret,hero);
-                }
+    ArrayList<Turret> turrets = new ArrayList<>(vacant_turrets);
+    for(Turret turret : vacant_turrets) {
+        if(turret.isActive() && !turret.isSold()) {
+            Hero hero = this.to_shoot(turret);
+            if(hero != null) {
+                this.affect(turret,hero);
             }
         }
+    }
 }
 
 public void proceed_battle(){
-        for(Shoot shoot : battle) {
-            if(shoot.turret.isActive() && !shoot.turret.isSold()){
-                shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
-            }
+    this.affect_all();
+    for(Shoot shoot : battle) {
+        if(shoot.turret.isActive() && !shoot.turret.isSold()){
+            System.out.println(shoot.hero.getHealth());
+            shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
+            System.out.println(shoot.hero.getHealth());
         }
+    }
+//        for (Hero h : heroes){
+//            System.out.println(h.getHealth());
+//        }
+    this.liberate();
 }
 
 public int hurt_player(){

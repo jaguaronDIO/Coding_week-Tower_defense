@@ -237,11 +237,12 @@ public class Game {
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
         if (this.shop.checkMoney(posable.value)) {
-            if (this.map.construct(x, y, posable.copy(), inBattle)) {
+            Posable posableCopy = posable.copy();
+            if (this.map.construct(x, y, posableCopy, inBattle)) {
                 this.shop.buy(posable.getValue());
-                combatManager.add(posable);
+                combatManager.add(posableCopy);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
-                if(posable instanceof Wall){
+                if(posableCopy instanceof Wall){
                     ArrayList<Posable> buyable = new ArrayList<>(this.shop.getShop());
                     buyable.removeIf(pos -> !(pos instanceof Turret));
                     this.shop.setCaseAccess(x,y,buyable,right[x][y]);
@@ -283,6 +284,9 @@ public class Game {
         if (inBattle) {
             this.combatManager.proceed_battle();
             this.beHurt();
+//            for (Hero h : heroes) {
+//                System.out.println(h.getHealth());
+//            }
             this.clean();
             this.movementManager.move(this.heroes);
         }

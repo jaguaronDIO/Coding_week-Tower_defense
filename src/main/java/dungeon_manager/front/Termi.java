@@ -52,9 +52,6 @@ public class Termi {
             if (game.getMap().getCase(selected[0], selected[1]).getPos() != null){
                 posShop = Math.min(game.getCaseShop(selected[0], selected[1]).size() - 1, posShop + game.getCaseShop(selected[0], selected[1], game.getMap().getCase(selected[0], selected[1]).getPos().getClass()).size());
             } else {
-                System.out.println("taille magasin");
-                System.out.println(game.getCaseShop(selected[0], selected[1]).size());
-                System.out.println(game.getShop().getShop().size());
                 posShop = Math.min(game.getCaseShop(selected[0], selected[1]).size() - 1, posShop + game.getCaseShop(selected[0], selected[1]).size() - 1);
             }
         }

@@ -1,4 +1,4 @@
-package test.dungeon_manager;
+package test.main.java.dungeon_manager;
 
 import dungeon_manager.back.Mappy;
 import dungeon_manager.back.posable.Objective;
