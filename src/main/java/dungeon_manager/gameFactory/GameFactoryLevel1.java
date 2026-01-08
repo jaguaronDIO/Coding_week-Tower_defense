@@ -33,7 +33,7 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setWaves(waves);
         game.setFirstShop(shop);
         game.setTimer(timers);
-        game.getCombatManager().setObjective((Objective) mappy.getCase(mappy.getOld_tech()[0],mappy.getOld_tech()[1]).getPos()); //TODO faire proprement avec fonction approprié
+        game.getCombatManager().setObjective(mappy.getOldTech()); //TODO faire proprement avec fonction approprié
         return game;
     };
 
