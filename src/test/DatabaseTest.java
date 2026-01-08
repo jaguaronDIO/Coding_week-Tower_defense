@@ -1,6 +1,6 @@
 package test;
 
-import main.java.dungeon_manager.bdd.Database;
+import dungeon_manager.bdd.Database;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
