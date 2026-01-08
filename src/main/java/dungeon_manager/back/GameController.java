@@ -99,9 +99,7 @@ public class GameController {
 
     @PostMapping("/wave/start")
     public void startWave() {
-        System.out.println("game.gotoWave" );
         game.goToWave();
-        System.out.println("Heroes count: " + game.getHeroes().size());
     }
 
     @GetMapping("/heroes")
@@ -135,7 +133,6 @@ public class GameController {
     @PostMapping("/updateGame")
     public void updateGame() {
         game.update();
-        System.out.println("updated " );
     }
 
 

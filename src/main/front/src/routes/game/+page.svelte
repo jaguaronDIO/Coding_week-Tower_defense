@@ -181,8 +181,6 @@
     }, CLOCK);
   });
 
-  $: console.log("Heroes updated:", heroes);
-
 
 
 </script>
