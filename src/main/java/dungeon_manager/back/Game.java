@@ -236,7 +236,7 @@ public class Game {
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
         if (this.shop.checkMoney(posable.value)) {
-            if (this.map.construct(x, y, posable)) {
+            if (this.map.construct(x, y, posable.copy(), inBattle)) {
                 this.shop.buy(posable.getValue());
                 combatManager.add(posable);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
@@ -351,7 +351,7 @@ public class Game {
         return this.shop.getCaseShop(x,y);
     }
 
-    public ArrayList<Posable> getCaseShop(int x, int y, Class<Posable> type) {
+    public ArrayList<Posable> getCaseShop(int x, int y, Class<?> type) {
         ArrayList<Posable> caseShop = new ArrayList<>(this.shop.getCaseShop(x,y));
         if(type.isInstance(Turret.class)) {
             caseShop.removeIf(pos -> !(pos instanceof Turret));

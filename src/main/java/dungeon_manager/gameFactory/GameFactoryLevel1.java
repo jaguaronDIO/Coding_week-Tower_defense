@@ -25,9 +25,17 @@ public class GameFactoryLevel1 implements GameFactory {
     private ArrayList<Waves> waves;
     private ArrayList<Integer> timers;
 
+    public GameFactoryLevel1(){
+        this.waves = new ArrayList<>();
+        this.timers = new ArrayList<>();
+    }
+
     @Override
     public Game createGame(){
         Game game = new Game();
+        this.createMap();
+        this.createWaves();
+        this.createShop();
         game.setLevel(1);
         game.setMap(mappy);
         game.setWaves(waves);
@@ -50,10 +58,9 @@ public class GameFactoryLevel1 implements GameFactory {
         Turret turret = new MachineGunTurret(1);
         //Trap trap = new SpikeTrap(1);
         Wall wall = new Wall();
-        Posable[] buy = new  Posable[3];
+        Posable[] buy = new  Posable[2];
         buy[0] = turret;
         buy[1] = wall;
-        buy[2] = turret;
         Shop shop = new Shop(100,buy);
         this.shop = shop;
 
@@ -101,6 +108,7 @@ public class GameFactoryLevel1 implements GameFactory {
 
     @Override
     public void createWaves(){
+        this.timers = new ArrayList<>();
         this.timers.add(9999999);
         this.timers.add(120);
         this.timers.add(80);
