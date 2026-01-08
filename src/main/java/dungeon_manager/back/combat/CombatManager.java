@@ -239,7 +239,7 @@ public Hero to_shoot(Turret turret) {
 
 public void affect_all(){
     ArrayList<Turret> turrets = new ArrayList<>(vacant_turrets);
-    for(Turret turret : vacant_turrets) {
+    for(Turret turret : turrets) {
         if(turret.isActive() && !turret.isSold()) {
             Hero hero = this.to_shoot(turret);
             if(hero != null) {
