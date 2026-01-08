@@ -66,7 +66,7 @@ public class GameFactoryLevel1 implements GameFactory {
         buy[1] = wall;
         buy[2] = trap;
         buy[3] = spawner;
-        Shop shop = new Shop(100,buy);
+        Shop shop = new Shop(900,buy);
         this.shop = shop;
 
     };
@@ -84,9 +84,7 @@ public class GameFactoryLevel1 implements GameFactory {
                 hero_wave.add((Hero) Johny.copy());
                 info = new ArrayList<>();
                 info.add(new int[]{10,0});
-                waves.setHeros(hero_wave);
-                waves.setNbSpawnAndCooldown(info);
-                return  waves;
+                break;
 
             case 1:
                 hero_wave = new ArrayList<>();
@@ -95,20 +93,22 @@ public class GameFactoryLevel1 implements GameFactory {
                 info.add(new int[]{10,0});
                 hero_wave.add((Hero) Johny.copy());
                 info.add(new int[]{15,60});
-                return  waves;
+                break;
 
-                default:
+            default:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
                 hero_wave.add((Hero) Johny.copy());
-                    hero_wave.add((Hero) Johny.copy());
-                    hero_wave.add((Hero) Johny.copy());
-                    info.add(new int[]{10,0});
-                    info.add(new int[]{15,30});
-                    info.add(new int[]{15,20});
-                    return  waves;
-
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                info.add(new int[]{10,0});
+                info.add(new int[]{15,30});
+                info.add(new int[]{15,20});
+                break;
         }
+        waves.setHeros(hero_wave);
+        waves.setNbSpawnAndCooldown(info);
+        return waves;
     };
 
     @Override

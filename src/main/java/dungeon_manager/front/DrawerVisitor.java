@@ -2,6 +2,7 @@ package dungeon_manager.front;
 
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.unit.Hero.Corpo;
@@ -17,6 +18,8 @@ public interface DrawerVisitor {
     void drawSbire(Sbire sbire, int i, int j);
     void drawWall(Wall wall, int i, int j);
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
+    void drawSpawner(Spawner spawner, int i, int j);
+
     void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j);
     void drawObjective(Objective objective, int i, int j);
     void drawHealth(int currentHealth, int maxHealth);

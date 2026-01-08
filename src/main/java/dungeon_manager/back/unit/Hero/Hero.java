@@ -75,17 +75,18 @@ public abstract class Hero extends Unit {
                 } else if (position[currentMovement[0]] > currentMovement[1]) {
                     position[currentMovement[0]]--;
                 }
-            }
 
-            if (position[currentMovement[0]] == currentMovement[1]) {
-                movements.remove(0);
-                if (!movements.isEmpty()) {
-                    currentMovement = movements.get(0);
+
+                if (position[currentMovement[0]] == currentMovement[1]) {
+                    movements.remove(0);
+                    if (!movements.isEmpty()) {
+                        currentMovement = movements.get(0);
+                    }
                 }
+                this.resetCooldown();
+            } else {
+                this.decreaseCooldown();
             }
-            this.resetCooldown();
-        } else {
-            this.decreaseCooldown();
         }
     }
 

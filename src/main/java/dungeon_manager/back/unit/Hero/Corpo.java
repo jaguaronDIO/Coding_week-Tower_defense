@@ -15,9 +15,12 @@ public class Corpo extends Hero {
         super.health = 100;
         super.damageToBase = 1;
         super.depCooldown = 3;
+        super.currentCooldown = 3;
+        super.atkCooldown = 3;
+        super.currentAtkCooldown = 3;
         super.value = 5;
         super.range = 10;
-        super.triggerRange = 15;
+        super.triggerRange = 5;
         super.movements = new ArrayList<>();
         super.movementStrategy = new ShortestPathStrategy();
     }
@@ -35,6 +38,6 @@ public class Corpo extends Hero {
 
 
     public void accept(Drawer drawer) {
-        drawer.drawCorpo(this, this.getPosition()[0], this.getPosition()[1]);
+        drawer.drawCorpo(this, this.getPosition()[1] + Global.minLeft, this.getPosition()[0] + Global.minTop);
     }
 }

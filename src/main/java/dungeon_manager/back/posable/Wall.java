@@ -1,5 +1,6 @@
 package dungeon_manager.back.posable;
 
+import dungeon_manager.back.Global;
 import dungeon_manager.front.Drawer;
 
 public class Wall extends Posable {
@@ -36,7 +37,7 @@ public class Wall extends Posable {
 
     @Override
     public void accept(Drawer drawer) {
-        drawer.drawWall(this, this.getPosition()[0] ,this.getPosition()[1]);
+        drawer.drawWall(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft , this.getPosition()[0]*Global.CaseHeight + Global.minTop);
     }
 
     @Override

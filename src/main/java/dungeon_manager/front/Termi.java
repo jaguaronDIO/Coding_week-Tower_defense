@@ -85,8 +85,7 @@ public class Termi {
             } else if (posable instanceof Wall) {
                 posable.setPosition(new int[]{x_wall, y_wall});
                 x_wall += Global.CaseWidth + Global.espaceShop;
-            }
-            else if (posable instanceof Spawner) {
+            } else if (posable instanceof Spawner) {
                 posable.setPosition(new int[]{x_spawner,y_spawner});
             }
         }
