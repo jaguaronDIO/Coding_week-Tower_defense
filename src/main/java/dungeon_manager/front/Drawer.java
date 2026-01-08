@@ -160,7 +160,7 @@ public class Drawer implements DrawerVisitor{
 
     @Override
     public void drawSbire(Sbire sbire, int i, int j) {
-        s.setCharacter(j, i, new TextCharacter('S'));
+        s.setCharacter(i, j, new TextCharacter('S').withForegroundColor(TextColor.ANSI.WHITE_BRIGHT).withBackgroundColor(TextColor.ANSI.RED_BRIGHT));
     }
 
 

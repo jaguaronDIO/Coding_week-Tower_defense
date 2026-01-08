@@ -238,6 +238,7 @@ public class Game {
                 this.shop.sell(hero.getvalue());
             }
         }
+        ArrayList<Posable> posables = new ArrayList<>(this.posables);
         for(Posable pos : posables) {
             if(pos == null){
                 this.posables.remove(pos);
@@ -245,9 +246,10 @@ public class Game {
                 if(pos instanceof Spawner){
                     monster_to_kill.add(pos.getPosition());
                 }
-                posables.remove(pos);
+                this.posables.remove(pos);
             }
         }
+        ArrayList<Monster> monsters = new ArrayList<>(this.monsters);
         for(Monster monster : monsters) {
             if(monster == null || monster.getHealth() <= 0){
                 this.monsters.remove(monster);
@@ -310,6 +312,9 @@ public class Game {
     }
 
     public void update() {
+        if(!monsters.isEmpty()){
+            System.out.println("Health :" + monsters.get(0).getHealth() + "; Cooldown :" + monsters.get(0).getCurrentAtkCooldown() + "inCmbt :" + monsters.get(0).isInCombat());
+        }
         this.spawn();
         this.updateWaveTimer();
         this.movementManager.move_monster(this.monsters);

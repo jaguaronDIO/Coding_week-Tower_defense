@@ -12,7 +12,7 @@ public class Sbire extends Monster {
     public Sbire(String type, int[] position) {
         super(type, position);
         super.damage = 10;
-        super.health = 40;
+        super.health = 60;
         super.depCooldown = 5;
         super.currentCooldown = 5;
         super.atkCooldown = 5;
@@ -29,6 +29,6 @@ public class Sbire extends Monster {
 
 
     public void accept(Drawer drawer) {
-        drawer.drawSbire(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft, this.getPosition()[0]*Global.CaseHeight + Global.minTop);
+        drawer.drawSbire(this, this.getPosition()[1] + Global.minLeft, this.getPosition()[0] + Global.minTop);
     }
 }
