@@ -2,6 +2,7 @@ package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Objective;
@@ -12,6 +13,8 @@ import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.unit.Corpo;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Drawer implements DrawerVisitor{
 
@@ -60,22 +63,32 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
-    public void drawMoney(int value, int x, int y, boolean accepted){
+    public void drawCosts(int value, int x, int y, boolean accepted){
         String str = String.valueOf(value);
         int pos = 0;
         for (Character c : str.toCharArray()) {
             if (accepted) {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
             } else {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
             }
+            pos += 1;
+        }
+    }
+
+    @Override
+    public void drawCategoryTitle(String title, int x, int y) {
+        int pos = 0;
+        for (Character c : title.toCharArray()) {
+            s.setCharacter(x + pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
         }
     }
 
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
-        s.setCharacter(j, i, new TextCharacter('C'));
+        s.setCharacter(j + Global.minLeft, i + Global.minTop, new TextCharacter('C').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
     }
 
     @Override
@@ -126,23 +139,32 @@ public class Drawer implements DrawerVisitor{
     public void drawObjective(Objective objective, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
+                if (objective.getType().equals("OldTech")) {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+                } else {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                }
             }
         }
 
     }
 
-    /*
     @Override
-    public void drawGame(Game game){
-        //map, liste hero, liste de posables
-        for (Posable posable:la liste de posables) {
-            posable.accept(this)
-        }
+    public void drawControls(){
+        int pos = 0;
+        for (Character c : Global.Controls.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
+        }    }
 
-        for (Hero hero, liste de heros) {
-            hero.accept()
+    @Override
+    public void drawUserMoney(int value){
+
+        String str = "Money: " + value + " EuroDollars";
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW_BRIGHT));
+            pos += 1;
         }
     }
-     */
 }

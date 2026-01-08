@@ -1,4 +1,4 @@
-package test.dungeon_manager.posable;
+package test.main.java.dungeon_manager.posable;
 
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.Wall;
