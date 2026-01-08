@@ -22,6 +22,10 @@ public abstract class Monster extends Unit {
         return this.matricule;
     }
 
+    public void setMatricule(int[] matricule) {
+        this.matricule = matricule;
+    }
+
     public void setOriginalPosition(int[] originalPosition) {
         this.originalPosition = originalPosition;
         this.matricule = Global.getCaseFromHeroPos(this.originalPosition);
