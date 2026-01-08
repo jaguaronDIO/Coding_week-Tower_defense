@@ -19,7 +19,7 @@
   type GridCell = {
     x: number;
     y: number;
-    type: string; // "EMPTY", "WALL", "TURRET", "TRAP"
+    type: string;
   };
 
   let grid: GridCell[][] = [];
@@ -27,7 +27,6 @@
   let shopItems: ShopItem[] = [];
   let selectedCell: { x: number; y: number } | null = null;
 
-  // Map type to sprite image
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
     WALL: "/sprites/Posables/wall.JPG",
@@ -35,13 +34,19 @@
     TRAP: "/sprites/Posable/mine.png",
   };
 
+  const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
+
   async function fetchGlobal() {
     try {
       const res = await fetch(`${BASE_URL}/Global`);
       const global = await res.json();
       GRID_LENGTH = global[0];
       GRID_WIDTH = global[1];
-      CELL_SIZE = global[2]; // optional, or calculate size
+
+      // Calculate CELL_SIZE dynamically
+      const sizeByWidth = Math.floor(MAX_GRID_PIXEL_SIZE / GRID_WIDTH);
+      const sizeByHeight = Math.floor(MAX_GRID_PIXEL_SIZE / GRID_LENGTH);
+      CELL_SIZE = Math.min(sizeByWidth, sizeByHeight);
     } catch (err) {
       console.error("Failed to fetch global:", err);
     }
@@ -71,8 +76,8 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        x: selectedCell.y, // swap for backend row/col
-        y: selectedCell.x,
+        x: selectedCell.x, // backend row/col swap
+        y: selectedCell.y,
         type: item.id
       })
     });
@@ -100,9 +105,9 @@
 
   .game-box {
     position: relative;
-    padding: 1.5rem;
     background: linear-gradient(180deg, rgba(20,10,40,0.95), rgba(10,5,25,0.95));
     border-radius: 14px;
+    padding: 1rem;
     box-shadow: 0 0 25px rgba(127,90,240,0.4), inset 0 0 30px rgba(45,226,230,0.1);
     border: 1px solid rgba(127,90,240,0.4);
   }
@@ -140,7 +145,6 @@
   }
 
   .shop h2 { margin-bottom: 1rem; color: var(--neon-cyan); }
-
   .shop-item {
     display: flex;
     flex-direction: column;
@@ -151,17 +155,17 @@
     border: 1px solid rgba(45,226,230,0.3);
     cursor: pointer;
   }
-
   .shop-item:hover { background: rgba(45,226,230,0.25); }
-
   .price { align-self: flex-end; color: var(--neon-pink); }
-
   .cancel { margin-top: 1rem; width: 100%; }
 </style>
 
 <div class="container">
   <div class="game-box">
-    <div class="grid" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
+    <div
+      class="grid"
+      style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;"
+    >
       {#each grid as row}
         {#each row as cell}
           <img
@@ -169,7 +173,7 @@
             src={spriteMap[cell.type] || spriteMap.EMPTY}
             alt={cell.type}
             on:click={() => handleCellClick(cell)}
-            title={`(${cell.y}, ${cell.x})`}
+            title={`(${cell.x}, ${cell.y})`}
           />
         {/each}
       {/each}
@@ -179,7 +183,6 @@
       <div class="overlay" on:click={() => shopOpen = false}>
         <div class="shop" on:click|stopPropagation>
           <h2>Shop</h2>
-
           {#each shopItems as item}
             <button class="shop-item" on:click={() => buy(item)}>
               <strong>{item.name}</strong>
@@ -187,7 +190,6 @@
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
-
           <button class="cancel" on:click={() => shopOpen = false}>Cancel</button>
         </div>
       </div>
