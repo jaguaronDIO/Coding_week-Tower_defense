@@ -2,6 +2,7 @@ package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Objective;
@@ -144,17 +145,9 @@ public class Drawer implements DrawerVisitor{
 
     }
 
-    /*
     @Override
-    public void drawGame(Game game){
-        //map, liste hero, liste de posables
-        for (Posable posable:la liste de posables) {
-            posable.accept(this)
-        }
+    public void drawControls(){
+        TextGraphics controls = s.newTextGraphics().putString(Global.playingZoneHeight - Global.CaseHeight, Global.playingZoneWidth + Global.CaseWidth, Global.Controls);
 
-        for (Hero hero, liste de heros) {
-            hero.accept()
-        }
     }
-     */
 }

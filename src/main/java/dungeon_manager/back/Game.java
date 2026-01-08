@@ -148,6 +148,8 @@ public class Game {
         this.inBattle = inBattle;
     }
 
+    public ArrayList<Integer> getAllTimer() { return this.timer;}
+
     public int getCurentTimer() {
         return timer.get(0);
     }
@@ -284,9 +286,6 @@ public class Game {
         if (inBattle) {
             this.combatManager.proceed_battle();
             this.beHurt();
-//            for (Hero h : heroes) {
-//                System.out.println(h.getHealth());
-//            }
             this.clean();
             this.movementManager.move(this.heroes);
         }

@@ -120,25 +120,40 @@ public class Termi {
 
             GameFactory gameFactory = new GameFactoryLevel1();
             Game game = gameFactory.createGame();
+            System.out.println(game.getAllTimer());
+            System.out.println(game.getWaves());
 
             while (keepRunning) {
 
                 screen.clear(); // On vide l'écran virtuel
 
+                if (game.hasWon()) {
+                    keepRunning = false;
+                }
+
                 KeyStroke keyStroke = screen.pollInput(); //Prends l'input
 
                 if (keyStroke != null) { //S'il y en a : réalise l'action associée
                     if (keyStroke.getCharacter() != null) {
-                        System.out.println(keyStroke.getCharacter());
                         if (keyStroke.getCharacter().equals('w')) {
                             game.goToWave();
+                            System.out.println(game.getAllTimer());
+                        }
+                        if (keyStroke.getCharacter().equals('s')) {
+                            inShop = !inShop;
+                            posShop = 0;
+                            selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
+                            shopTemp = game.getShop().getCaseShop(selected[0], selected[1]);
+                            initialyzePosCaseShop(shopTemp);
                         }
                     }
                     if (keyStroke.getKeyType() == KeyType.Escape || keyStroke.getKeyType() == KeyType.EOF) {
                         keepRunning = false;
-                    } else if (keyStroke.getKeyType() == KeyType.Enter || keyStroke.getKeyType() == KeyType.Backspace) {
+                    } else if (keyStroke.getKeyType() == KeyType.Backspace && inShop){
+                        game.Sell(selected[0], selected[1]);
+                        initialyzePosCaseShop(shopTemp);
+                    } else if (keyStroke.getKeyType() == KeyType.Enter) {
                         if (inShop) {
-                            System.out.println(posShop);
                             game.Purchase(selected[0], selected[1], shopTemp.get(posShop));
                             inShop = false;
                         } else {
@@ -158,7 +173,6 @@ public class Termi {
                     }
                 }
                 game.update();
-
 
                 if (inShop) {
                     for (Posable p : shopTemp) {
@@ -203,11 +217,11 @@ public class Termi {
                 }
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
-                if (inShop){
+                if (inShop && !shopTemp.isEmpty()){
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[0], shopTemp.get(posShop).getPosition()[1]);
                 }
 
-
+                drawer.drawControls();
 
                 screen.refresh();
 
