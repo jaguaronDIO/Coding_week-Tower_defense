@@ -39,6 +39,7 @@ public class Wall extends Posable {
         drawer.drawWall(this, this.getPosition()[0] ,this.getPosition()[1]);
     }
 
+    @Override
     public Wall copy(){
         return new Wall();
     }

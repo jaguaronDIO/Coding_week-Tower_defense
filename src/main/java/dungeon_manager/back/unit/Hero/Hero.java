@@ -1,13 +1,14 @@
-package dungeon_manager.back.unit;
+package dungeon_manager.back.unit.Hero;
 
 import dungeon_manager.back.movement.MovementStrategy;
 
+import dungeon_manager.back.unit.Unit;
 import dungeon_manager.front.Drawer;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Hero extends Unit{
+public abstract class Hero extends Unit {
 
     protected ArrayList<int[]> movements;
     protected int damageToBase;
@@ -66,25 +67,31 @@ public abstract class Hero extends Unit{
         this.dist = dist;
     }
 
-    public void move(){
-
+    public void move() {
         if (!inCombat) {
-            if (position[currentMovement[0]] < currentMovement[1]){
-                position[currentMovement[0]]++;
-            }else if (position[currentMovement[0]] > currentMovement[1]){
-                position[currentMovement[0]]--;
+            if (this.currentCooldown == 0) {
+                if (position[currentMovement[0]] < currentMovement[1]) {
+                    position[currentMovement[0]]++;
+                } else if (position[currentMovement[0]] > currentMovement[1]) {
+                    position[currentMovement[0]]--;
+                }
             }
-        }
 
-        if (position[currentMovement[0]] == currentMovement[1]) {
-            movements.remove(0);
-            if (!movements.isEmpty()) {
-                currentMovement = movements.get(0);
+            if (position[currentMovement[0]] == currentMovement[1]) {
+                movements.remove(0);
+                if (!movements.isEmpty()) {
+                    currentMovement = movements.get(0);
+                }
             }
+            this.resetCooldown();
+        } else {
+            this.decreaseCooldown();
         }
-
     }
 
+
+    @Override
+    public abstract Hero copy() ;
 
     public abstract void accept(Drawer drawer);
 }

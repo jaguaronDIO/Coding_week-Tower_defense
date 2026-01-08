@@ -9,13 +9,23 @@ public abstract class Unit {
     protected int health;
     protected int damage;
     protected int depCooldown;
+    protected int currentCooldown;
     protected int range;
+    protected int triggerRange;
     protected boolean inCombat;
 
     public Unit(String type, int[] position) {
         
         this.type = type;
         this.position = position;
+    }
+
+    public int getTriggerRange() {
+        return triggerRange;
+    }
+
+    public void setTriggerRange(int triggerRange) {
+        this.triggerRange = triggerRange;
     }
 
     public String getType() {
@@ -40,10 +50,15 @@ public abstract class Unit {
 
     public void setDepCooldown(int depCooldown) {
         this.depCooldown = depCooldown;
+        this.currentCooldown = depCooldown;
     }
 
     public int getDepCooldown() {
         return depCooldown;
+    }
+
+    public int getCurrentCooldown() {
+        return currentCooldown;
     }
 
     public void setRange(int range) {
@@ -69,12 +84,26 @@ public abstract class Unit {
     }
 
     public void move(int direction){
-        switch (direction){
-            case 0: position[0]--; break;
-            case 1: position[0]++; break;
-            case 2: position[1]--; break;
-            case 3: position[1]++; break;
+        if(currentCooldown <= 0){
+            switch (direction){
+                case 0: position[0]--; break;
+                case 1: position[0]++; break;
+                case 2: position[1]--; break;
+                case 3: position[1]++; break;
+            }
+            this.resetCooldown();
+        } else {
+            this.decreaseCooldown();
         }
+
+    }
+
+    public void resetCooldown(){
+        this.currentCooldown = this.depCooldown;
+    }
+
+    public void decreaseCooldown(){
+        this.currentCooldown--;
     }
 
     public abstract Unit copy();

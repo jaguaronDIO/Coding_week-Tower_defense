@@ -12,8 +12,8 @@ import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
-import dungeon_manager.back.unit.Corpo;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Hero.Corpo;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -41,7 +41,7 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setWaves(waves);
         game.setFirstShop(shop);
         game.setTimer(timers);
-        game.getCombatManager().setObjective(mappy.getOldTech()); //TODO faire proprement avec fonction approprié
+        game.getCombatManager().setObjective(mappy.getOldTech());
         return game;
     };
 
@@ -75,11 +75,13 @@ public class GameFactoryLevel1 implements GameFactory {
 
         switch(nb_wave){
             case 0:
-                hero_wave = new ArrayList<>();
+                hero_wave = new ArrayList<Hero>();
                 hero_wave.add((Hero) Johny.copy());
                 info = new ArrayList<>();
                 info.add(new int[]{10,0});
-                break;
+                waves.setHeros(hero_wave);
+                waves.setNbSpawnAndCooldown(info);
+                return  waves;
 
             case 1:
                 hero_wave = new ArrayList<>();
@@ -88,28 +90,25 @@ public class GameFactoryLevel1 implements GameFactory {
                 info.add(new int[]{10,0});
                 hero_wave.add((Hero) Johny.copy());
                 info.add(new int[]{15,60});
-                break;
+                return  waves;
 
-            default:
+                default:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
                 hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{10,0});
-                info.add(new int[]{15,30});
-                info.add(new int[]{15,20});
-                break;
+                    hero_wave.add((Hero) Johny.copy());
+                    hero_wave.add((Hero) Johny.copy());
+                    info.add(new int[]{10,0});
+                    info.add(new int[]{15,30});
+                    info.add(new int[]{15,20});
+                    return  waves;
+
         }
-        waves.setHeros(hero_wave);
-        waves.setNbSpawnAndCooldown(info);
-        return waves;
     };
 
     @Override
     public void createWaves(){
-        this.timers = new ArrayList<>();
-        this.timers.add(999999);
+        this.timers.add(9999999);
         this.timers.add(120);
         this.timers.add(80);
         for(int i=0;i<3;i++){

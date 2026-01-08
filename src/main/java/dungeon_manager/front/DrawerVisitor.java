@@ -4,7 +4,8 @@ import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
-import dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Monster.Sbire;
 
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
@@ -13,6 +14,7 @@ public interface DrawerVisitor {
     void drawCosts(int money, int x, int y, boolean accepted);
     void drawCategoryTitle(String title, int x, int y);
     void drawCorpo(Corpo corpo, int i, int j);
+    void drawSbire(Sbire sbire, int i, int j);
     void drawWall(Wall wall, int i, int j);
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
     void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j);

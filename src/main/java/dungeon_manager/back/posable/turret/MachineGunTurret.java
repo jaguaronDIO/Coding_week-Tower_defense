@@ -34,6 +34,7 @@ public class MachineGunTurret extends Turret {
         return value;
     }
 
+    @Override
     public MachineGunTurret copy() {
         return new MachineGunTurret(this.level);
     }
