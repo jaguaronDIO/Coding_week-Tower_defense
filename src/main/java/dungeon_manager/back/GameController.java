@@ -17,7 +17,7 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
 
-    private final Game game;
+    private Game game;
 
     public GameController() {
         GameFactory gameFactory = new GameFactoryLevel1();
@@ -38,11 +38,11 @@ public class GameController {
 
         GridCellDTO[][] grid = new GridCellDTO[rows][cols];
 
-        for (int y = 0; y < rows; y++) {
-            for (int x = 0; x < cols; x++) {
-                Posable pos = game.getMap().getCase(y, x).getPos();
+        for (int x = 0; x < rows; x++) {
+            for (int y = 0; y < cols; y++) {
+                Posable pos = game.getMap().getCase(x, y).getPos();
                 String type = (pos == null) ? "EMPTY" : pos.getClass().getSimpleName().toUpperCase();
-                grid[y][x] = new GridCellDTO(x, y, type);
+                grid[x][y] = new GridCellDTO(x, y, type);
             }
         }
 
@@ -74,7 +74,13 @@ public class GameController {
                         HttpStatus.BAD_REQUEST, "Invalid posable type"
                 ));
 
-        game.Purchase(req.y(), req.x(), prototype);
+        game.Purchase(req.x(), req.y(), prototype);
+    }
+
+    @PostMapping("/reset")
+    public void reset() {
+        GameFactory gameFactory = new GameFactoryLevel1();
+        game = gameFactory.createGame();
     }
 
 }

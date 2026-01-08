@@ -88,6 +88,14 @@
     await fetchGrid();
   }
 
+  async function reset() {
+    await fetch(`${BASE_URL}/reset`, {
+      method: "POST",
+    });
+
+    await fetchGrid();
+  }
+
   onMount(async () => {
     await fetchGlobal();
     await fetchGrid();
@@ -196,5 +204,6 @@
     {/if}
 
     <button on:click={() => goto("/menu")} style="margin-top:1rem;">Go back to Menu</button>
+    <button on:click={() => reset()} style="margin-top:1rem;">Reset Game</button>
   </div>
 </div>
