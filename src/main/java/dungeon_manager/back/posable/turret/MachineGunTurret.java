@@ -1,5 +1,6 @@
 package dungeon_manager.back.posable.turret;
 
+import dungeon_manager.back.Global;
 import dungeon_manager.front.Drawer;
 
 public class MachineGunTurret extends Turret {
@@ -7,7 +8,7 @@ public class MachineGunTurret extends Turret {
     public MachineGunTurret(int max_level){
         super(max_level);
         this.damage = 50;
-        this.attackCooldown = 20;
+        this.attackCooldown = 2;
         this.range = 10;
         super.value = 15;
         super.active = true;
@@ -34,13 +35,14 @@ public class MachineGunTurret extends Turret {
         return value;
     }
 
+    @Override
     public MachineGunTurret copy() {
         return new MachineGunTurret(this.level);
     }
 
     @Override
     public void accept(Drawer drawer) {
-        drawer.drawMachineGunTurret(this, this.getPosition()[0] ,this.getPosition()[1]);
+        drawer.drawMachineGunTurret(this, this.getPosition()[1]*Global.CaseWidth + Global.minLeft ,this.getPosition()[0]*Global.CaseHeight+ Global.minTop);
     }
 
 }

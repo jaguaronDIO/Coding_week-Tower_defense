@@ -41,6 +41,7 @@ public class Objective extends Posable {
         return type;
     }
 
+    @Override
     public Objective copy() {
         return new Objective(getType());
     }

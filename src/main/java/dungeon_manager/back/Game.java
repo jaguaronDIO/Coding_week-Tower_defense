@@ -4,12 +4,14 @@ import dungeon_manager.back.combat.CombatManager;
 import dungeon_manager.back.movement.MovementManager;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Monster.Monster;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -33,6 +35,7 @@ public class Game {
     private Shop shop;
     private ArrayList<Posable> posables;
     private ArrayList<Hero> heroes; //Liste de héros concrètement présent
+    private ArrayList<Monster> monsters;
     private ArrayList<Waves> waves;
     private int numWaves;
     private MovementManager movementManager;
@@ -50,6 +53,7 @@ public class Game {
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
         this.waves = new ArrayList<>();
+        this.monsters = new ArrayList<>();
         this.numWaves = 0;
         this.movementManager = new MovementManager();
         this.combatManager = new CombatManager();
@@ -108,6 +112,14 @@ public class Game {
         this.heroes = heroes;
     }
 
+    public ArrayList<Monster> getMonsters() {
+        return monsters;
+    }
+
+    public void setMonsters(ArrayList<Monster> monsters) {
+        this.monsters = monsters;
+    }
+
     public ArrayList<Waves> getWaves() {
         return this.waves;
     }
@@ -147,6 +159,8 @@ public class Game {
     public void setInBattle(boolean inBattle) {
         this.inBattle = inBattle;
     }
+
+    public ArrayList<Integer> getAllTimer() { return this.timer;}
 
     public int getCurentTimer() {
         return timer.get(0);
@@ -203,12 +217,14 @@ public class Game {
             if(hero != null) {
                 heroes.add(hero);
                 combatManager.add(hero);
+                movementManager.setMovements(hero, this.map);
             }
 
         }
     }
 
     public void clean() {
+        ArrayList<int[]> monster_to_kill = new ArrayList<>();
         ArrayList<Hero> heroes = new ArrayList<>(this.heroes);
         for (Hero hero : heroes) {
             if(hero == null){
@@ -218,7 +234,24 @@ public class Game {
                 this.shop.sell(hero.getvalue());
             }
         }
-        posables.removeIf(pos -> pos == null || pos.isSold());
+        for(Posable pos : posables) {
+            if(pos == null){
+                this.posables.remove(pos);
+            } else if(pos.isSold()){
+                if(pos instanceof Spawner){
+                    monster_to_kill.add(pos.getPosition());
+                }
+                posables.remove(pos);
+            }
+        }
+        for(Monster monster : monsters) {
+            if(monster == null || monster.getHealth() <= 0){
+                this.monsters.remove(monster);
+            } else if(monster_to_kill.contains(monster.getMatricule())){
+                monster.setHealth(0);
+                this.monsters.remove(monster);
+            }
+        }
         combatManager.clean();
     }
 
@@ -235,19 +268,13 @@ public class Game {
 
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
-        if (this.shop.checkMoney(posable.value)) {
-            if (this.map.construct(x, y, posable.copy(), inBattle)) {
-                this.shop.buy(posable.getValue());
-                combatManager.add(posable);
+        if (this.shop.checkMoney(posable.getValue())) {
+            Posable cp = posable.copy();
+            if (this.map.construct(x, y, cp, inBattle)) {
+                this.shop.buy(cp.getValue());
+                combatManager.add(cp);
+                posables.add(cp);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
-                if(posable instanceof Wall){
-                    ArrayList<Posable> buyable = new ArrayList<>(this.shop.getShop());
-                    buyable.removeIf(pos -> !(pos instanceof Turret));
-                    this.shop.setCaseAccess(x,y,buyable,right[x][y]);
-                } else {
-                    this.shop.setCaseAccessNone(x,y);
-                }
-
             }
         }
     }
@@ -258,14 +285,13 @@ public class Game {
         if (value >= 0) {
             this.shop.sell(value);
             this.clean();
-            this.combatManager.clean();
             this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
-            ArrayList<Posable> buyable = new ArrayList<>(this.shop.getShop());
-            if(this.map.getCase(x,y).getPos() instanceof Wall){
-                buyable.removeIf(pos -> !(pos instanceof Turret));
-            }
-            this.shop.setCaseAccess(x,y,buyable,right[x][y]);
         }
+    }
+
+    public ArrayList<Posable> getShoppy(int x, int y) {
+        return this.shop.getCaseShop(x,y,this.map.getCase(x,y).getPos());
+
     }
 
 
@@ -278,10 +304,16 @@ public class Game {
     }
 
     public void update() {
+
+        this.spawn();
         this.updateWaveTimer();
+        this.movementManager.move_monster(this.monsters);
         if (inBattle) {
+            this.combatManager.affect_all();
             this.combatManager.proceed_battle();
             this.beHurt();
+            this.combatManager.liberate();
+            this.combatManager.free();
             this.clean();
             this.movementManager.move(this.heroes);
         }
@@ -361,6 +393,28 @@ public class Game {
             caseShop.removeIf(pos -> !(pos instanceof Trap));
         }
         return caseShop;
+    }
+
+    public void spawn(){
+        for(Posable pos : posables) {
+            if(pos instanceof Spawner) {
+                Spawner spawner = (Spawner) pos;
+                Monster monster;
+                if(!inBattle) {
+                    while(spawner.getCurrentMonster() < spawner.getMaxMonster()){
+                        monster = spawner.spawn(true);
+                        monsters.add(monster);
+                        combatManager.add(monster);
+                    }
+                } else {
+                    monster = spawner.spawn();
+                    if(monster != null) {
+                        monsters.add(monster);
+                        combatManager.add(monster);
+                    }
+                }
+            }
+        }
     }
 
 

@@ -1,5 +1,6 @@
 package dungeon_manager.back.posable.trap;
 
+import dungeon_manager.back.Global;
 import dungeon_manager.front.Drawer;
 
 public class SpikeTrap extends Trap{
@@ -7,7 +8,7 @@ public class SpikeTrap extends Trap{
     public SpikeTrap(int max_level){
         super(max_level);
         super.damage = 40;
-        this.cooldown = 100;
+        this.cooldown = 2;
         super.value = 15;
     }
 
@@ -15,6 +16,12 @@ public class SpikeTrap extends Trap{
     public String getName() {
         return "Piège à piques";
     }
+
+    @Override
+    public boolean walkable() {
+        return true;
+    }
+
 
     @Override
     public int sell() {
@@ -39,6 +46,7 @@ public class SpikeTrap extends Trap{
         return this.value;
     }
 
+    @Override
     public SpikeTrap copy() {
         return new SpikeTrap(this.level);
     }
@@ -46,7 +54,7 @@ public class SpikeTrap extends Trap{
 
     @Override
     public void accept(Drawer drawer) {
-        drawer.drawSpikeTrap(this, this.getPosition()[0] ,this.getPosition()[1]);
+        drawer.drawSpikeTrap(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft , this.getPosition()[0]* Global.CaseHeight + Global.minTop);
     }
 
 

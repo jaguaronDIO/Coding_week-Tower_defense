@@ -2,6 +2,8 @@ package dungeon_manager.back.shop;
 
 import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.turret.Turret;
 
 
 import java.util.ArrayList;
@@ -73,8 +75,6 @@ public class Shop implements ShopInterface{
         if (this.money - money  > 0){
             return true;
         } else {
-            System.out.println("Pas assez d'argent");
-            // à remplacer par un observer
             return false;
         }
     }
@@ -85,6 +85,26 @@ public class Shop implements ShopInterface{
             if(CaseAccess[x][y][i]){
                 caseShop.add(this.shop[i]);
             }
+        }
+        return caseShop;
+    }
+
+    public ArrayList<Posable> getCaseShop(int x, int y,Posable p) {
+        ArrayList<Posable> caseShop = new ArrayList<>();
+        if(p == null){
+            for (int i = 0; i < this.shop.length; i++) {
+                if(CaseAccess[x][y][i]){
+                    caseShop.add(this.shop[i]);
+                }
+            }
+            caseShop.removeIf(pos -> (pos instanceof Turret));
+        } else if (p instanceof Wall) {
+            for (int i = 0; i < this.shop.length; i++) {
+                if(CaseAccess[x][y][i]){
+                    caseShop.add(this.shop[i]);
+                }
+            }
+            caseShop.removeIf(pos -> !(pos instanceof Turret));
         }
         return caseShop;
     }
