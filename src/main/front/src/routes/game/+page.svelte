@@ -23,10 +23,26 @@
   };
 
   type WaveState = {
-  inBattle: boolean;
-  inWaves: boolean;
-  currentWave: number;
-};
+    inBattle: boolean;
+    inWaves: boolean;
+    currentWave: number;
+  };
+
+  const unitSpriteMap: Record<string, string> = {
+    CORPO: "/sprites/Heroes/corpo.png",
+    SBIRE: "/sprites/Monsters/sbire.png"
+  };
+
+  type Unit = {
+    x: number;
+    y: number;
+    type: string;
+  };
+
+  let heroes: Unit[] = [];
+  let monsters: Unit[] = [];
+
+
 
 
   let grid: GridCell[][] = [];
@@ -129,7 +145,7 @@
 
     await fetchWaveState();
   }
-  
+
   onMount(async () => {
     await fetchGlobal();
     await fetchGrid();
@@ -141,11 +157,29 @@
     }, 500);
   });
 
-import { onDestroy } from "svelte";
+  import { onDestroy } from "svelte";
 
-onDestroy(() => {
-  if (waveInterval) clearInterval(waveInterval);
-});
+  onDestroy(() => {
+    if (waveInterval) clearInterval(waveInterval);
+  });
+
+  async function fetchUnits() {
+    const [heroesRes, monstersRes] = await Promise.all([
+      fetch(`${BASE_URL}/heroes`),
+      fetch(`${BASE_URL}/monsters`)
+    ]);
+
+    heroes = await heroesRes.json();
+    monsters = await monstersRes.json();
+  }
+
+  onMount(async () => {
+    await fetchGlobal();
+    await fetchGrid();
+    await fetchUnits();
+  });
+
+  setInterval(fetchUnits, 300);
 
 </script>
 
@@ -223,30 +257,76 @@ onDestroy(() => {
   .shop-item:hover { background: rgba(45,226,230,0.25); }
   .price { align-self: flex-end; color: var(--neon-pink); }
   .cancel { margin-top: 1rem; width: 100%; }
+
+  .grid-wrapper {
+    position: relative;
+  }
+
+  .units-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .unit {
+    position: absolute;
+    width: var(--cell-size);
+    height: var(--cell-size);
+  }
+
 </style>
 
 <div class="container">
   <div class="game-box">
-    <div
-      class="grid"
-      style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;"
-    >
-      {#each grid as row}
-        {#each row as cell}
-          <button
-            class="cell-btn"
-            on:click={() => handleCellClick(cell)}
-            title={`(${cell.x}, ${cell.y})`}
-            type="button"
-          >
-            <img
-              class="cell-img"
-              src={spriteMap[cell.type] || spriteMap.EMPTY}
-              alt={cell.type}
-            />
-          </button>
+    <div class="grid-wrapper">
+      <div
+        class="grid"
+        style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;"
+      >
+        {#each grid as row}
+          {#each row as cell}
+            <button
+              class="cell-btn"
+              on:click={() => handleCellClick(cell)}
+              title={`(${cell.x}, ${cell.y})`}
+              type="button"
+            >
+              <img
+                class="cell-img"
+                src={spriteMap[cell.type] || spriteMap.EMPTY}
+                alt={cell.type}
+              />
+            </button>
+          {/each}
         {/each}
-      {/each}
+      </div>
+
+      <div class="units-layer">
+        {#each heroes as hero}
+          <img
+            class="unit"
+            src={unitSpriteMap[hero.type]}
+            style="
+              left: {hero.y * CELL_SIZE}px;
+              top: {hero.x * CELL_SIZE}px;
+            "
+            alt={hero.type}
+          />
+        {/each}
+
+        {#each monsters as monster}
+          <img
+            class="unit"
+            src={unitSpriteMap[monster.type]}
+            style="
+              left: {monster.y * CELL_SIZE}px;
+              top: {monster.x * CELL_SIZE}px;
+            "
+            alt={monster.type}
+          />
+        {/each}
+      </div>
+
     </div>
 
     <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
