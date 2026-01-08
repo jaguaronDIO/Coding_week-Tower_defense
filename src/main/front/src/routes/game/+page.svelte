@@ -324,8 +324,8 @@
             style="
               width: {UNIT_SIZE}px;
               height: {UNIT_SIZE}px;
-              left: {(hero.y+1) * CELL_SIZE - CELL_SIZE/2 }px;
-              top: {(hero.x+1) * CELL_SIZE - CELL_SIZE/2 }px;
+              left: {hero.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {hero.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
             "
             alt={hero.type}
           />
@@ -338,8 +338,8 @@
             style="
               width: {UNIT_SIZE}px;
               height: {UNIT_SIZE}px;
-              left: {(monster.y+1) * CELL_SIZE - CELL_SIZE/2}px;
-              top: {(monster.x+1) * CELL_SIZE - CELL_SIZE/2}px;
+              left: {monster.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {monster.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
             "
             alt={monster.type}
           />
