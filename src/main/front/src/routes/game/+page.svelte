@@ -78,7 +78,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        x: selectedCell.x, // backend row/col swap
+        x: selectedCell.x,
         y: selectedCell.y,
         type: item.id
       })
@@ -129,11 +129,21 @@
     gap: 1px;
   }
 
+  .cell-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: block;
+    width: var(--cell-size);
+    height: var(--cell-size);
+  }
+
   .cell-img {
     width: var(--cell-size);
     height: var(--cell-size);
     object-fit: cover;
-    cursor: pointer;
+    display: block;
   }
 
   .overlay {
@@ -178,29 +188,40 @@
     >
       {#each grid as row}
         {#each row as cell}
-          <img
-            class="cell-img"
-            src={spriteMap[cell.type] || spriteMap.EMPTY}
-            alt={cell.type}
+          <button
+            class="cell-btn"
             on:click={() => handleCellClick(cell)}
             title={`(${cell.x}, ${cell.y})`}
-          />
+            type="button"
+          >
+            <img
+              class="cell-img"
+              src={spriteMap[cell.type] || spriteMap.EMPTY}
+              alt={cell.type}
+            />
+          </button>
         {/each}
       {/each}
     </div>
 
     {#if shopOpen}
-      <div class="overlay" on:click={() => shopOpen = false}>
-        <div class="shop" on:click|stopPropagation>
+      <div 
+        class="overlay" 
+        on:click={() => shopOpen = false}
+        on:keydown={(e) => e.key === 'Escape' && (shopOpen = false)}
+        role="button"
+        tabindex="0"
+      >
+        <div class="shop" on:click|stopPropagation on:keydown|stopPropagation>
           <h2>Shop</h2>
           {#each shopItems as item}
-            <button class="shop-item" on:click={() => buy(item)}>
+            <button class="shop-item" on:click={() => buy(item)} type="button">
               <strong>{item.name}</strong>
               <span>Lvl {item.level}/{item.maxLevel}</span>
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
-          <button class="cancel" on:click={() => shopOpen = false}>Cancel</button>
+          <button class="cancel" on:click={() => shopOpen = false} type="button">Cancel</button>
         </div>
       </div>
     {/if}
