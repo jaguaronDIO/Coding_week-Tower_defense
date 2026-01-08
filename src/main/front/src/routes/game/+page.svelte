@@ -30,8 +30,8 @@
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
     WALL: "/sprites/Posables/wall.JPG",
-    TURRET: "/sprites/Posables/turretDown.png",
-    TRAP: "/sprites/Posable/mine.png",
+    MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
+    SPIKETRAP: "/sprites/Posables/mine.png",
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
