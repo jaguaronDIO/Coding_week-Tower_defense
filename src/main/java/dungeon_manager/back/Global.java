@@ -34,7 +34,7 @@ public class Global {
     }
     public static int minLeft = 5;
     public static int minTop = 5;
-    public static int shopWidth = 50;
+    public static int shopWidth = 100;
     public static int playingZoneWidth = mapNbCol*CaseWidth;
     public static int playingZoneHeight = mapNblines*CaseHeight;
     public static int terminalWidth = playingZoneWidth + minLeft + shopWidth;

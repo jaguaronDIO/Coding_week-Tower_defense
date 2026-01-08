@@ -73,8 +73,6 @@ public class Shop implements ShopInterface{
         if (this.money - money  > 0){
             return true;
         } else {
-            System.out.println("Pas assez d'argent");
-            // à remplacer par un observer
             return false;
         }
     }

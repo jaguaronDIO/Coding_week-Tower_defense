@@ -71,10 +71,10 @@ public class Termi {
         int y_wall = Global.minTop + Global.CaseHeight * 2 + Global.espaceShop * 2;
         int y_spawner = Global.minTop + Global.CaseHeight * 3 + Global.espaceShop * 3;
         for (Posable posable : caseShop ) {
-            int x_trap = Global.playingZoneWidth + Global.minLeft*2;
-            int x_turret = Global.playingZoneWidth + Global.minLeft*2;
-            int x_wall = Global.playingZoneWidth + Global.minLeft*2;
-            int x_spawner = Global.playingZoneWidth + Global.minLeft*2;
+            int x_trap = Global.playingZoneWidth + Global.minLeft*4;
+            int x_turret = Global.playingZoneWidth + Global.minLeft*4;
+            int x_wall = Global.playingZoneWidth + Global.minLeft*4;
+            int x_spawner = Global.playingZoneWidth + Global.minLeft*4;
             if (posable instanceof Turret) {
                 posable.setPosition(new int[]{x_turret, y_turret});
                 x_turret += Global.CaseWidth + Global.espaceShop;
@@ -131,7 +131,6 @@ public class Termi {
                     if (keyStroke.getCharacter() != null) {
                         System.out.println(keyStroke.getCharacter());
                         if (keyStroke.getCharacter().equals('w')) {
-                            System.out.println(game.isInBattle());
                             game.goToWave();
                         }
                     }
@@ -164,12 +163,12 @@ public class Termi {
                 if (inShop) {
                     for (Posable p : shopTemp) {
                         p.accept(drawer);
-                        int moneyPos_x = p.getPosition()[0] + Global.getCaseCenter(p.getPosition())[0];
-                        int moneyPos_y = p.getPosition()[1] + Global.CaseHeight + Global.espaceShop;
+                        int TitletextPos_x = p.getPosition()[0] - Global.CaseWidth*2;
+                        int TitletextPos_y = p.getPosition()[1] - Global.CaseHeight/2;
+                        int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
                         if (shopTemp != null) {
-                            drawer.drawMoney(p.getValue(), moneyPos_x, moneyPos_y, shopTemp.contains(p));
-                        } else {
-                            drawer.drawMoney(p.getValue(), moneyPos_x, moneyPos_y, false);
+                            drawer.drawMoney(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
+                            drawer.drawCategoryTitle(p.getName(), TitletextPos_x, TitletextPos_y);
                         }
                     }
 
@@ -204,9 +203,9 @@ public class Termi {
                 }
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
-//                if (inShop){
-//                    drawer.drawUser(shopTemp.get(0).getPosition()[0] + playerPosition[0], shopTemp.get(0).getPosition()[1] + playerPosition[1]);
-//                }
+                if (inShop){
+                    drawer.drawUser(shopTemp.get(posShop).getPosition()[0], shopTemp.get(posShop).getPosition()[1]);
+                }
 
 
 

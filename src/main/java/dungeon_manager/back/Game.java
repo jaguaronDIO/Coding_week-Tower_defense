@@ -236,7 +236,7 @@ public class Game {
 
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
-        if (this.shop.checkMoney(posable.value)) {
+        if (this.shop.checkMoney(posable.getValue())) {
             Posable posableCopy = posable.copy();
             if (this.map.construct(x, y, posableCopy, inBattle)) {
                 this.shop.buy(posable.getValue());

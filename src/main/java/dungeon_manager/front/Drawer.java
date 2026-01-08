@@ -12,6 +12,8 @@ import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.unit.Corpo;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Drawer implements DrawerVisitor{
 
@@ -65,10 +67,20 @@ public class Drawer implements DrawerVisitor{
         int pos = 0;
         for (Character c : str.toCharArray()) {
             if (accepted) {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN));
             } else {
-                s.setCharacter(y +pos, x, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
+                s.setCharacter(x +pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED));
             }
+            pos += 1;
+        }
+    }
+
+    @Override
+    public void drawCategoryTitle(String title, int x, int y) {
+        int pos = 0;
+        for (Character c : title.toCharArray()) {
+            s.setCharacter(x + pos, y, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
         }
     }
 
