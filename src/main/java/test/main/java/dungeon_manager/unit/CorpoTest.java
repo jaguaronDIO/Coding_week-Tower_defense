@@ -114,35 +114,59 @@ class CorpoTest {
     @Test
     @DisplayName("Should move up (direction 0) correctly")
     void testMoveUp() {
+        while(corpo.getCurrentCooldown() != 0) {
+            corpo.move(0);
+        }
         corpo.move(0);
         assertArrayEquals(new int[]{4, 10}, corpo.getPosition());
+        assertEquals(corpo.getDepCooldown(), corpo.getCurrentCooldown());
+
     }
 
     @Test
     @DisplayName("Should move down (direction 1) correctly")
     void testMoveDown() {
+        while(corpo.getCurrentCooldown() != 0) {
+            corpo.move(1);
+        }
         corpo.move(1);
         assertArrayEquals(new int[]{6, 10}, corpo.getPosition());
+        assertEquals(corpo.getDepCooldown(), corpo.getCurrentCooldown());
+
     }
 
     @Test
     @DisplayName("Should move left (direction 2) correctly")
     void testMoveLeft() {
+        while(corpo.getCurrentCooldown() != 0) {
+            corpo.move(2);
+        }
         corpo.move(2);
         assertArrayEquals(new int[]{5, 9}, corpo.getPosition());
+        assertEquals(corpo.getDepCooldown(), corpo.getCurrentCooldown());
     }
 
     @Test
     @DisplayName("Should move right (direction 3) correctly")
     void testMoveRight() {
+        while(corpo.getCurrentCooldown() != 0){
+            corpo.move(3);
+        }
         corpo.move(3);
         assertArrayEquals(new int[]{5, 11}, corpo.getPosition());
+        assertEquals(corpo.getDepCooldown(), corpo.getCurrentCooldown());
     }
 
     @Test
     @DisplayName("Should handle multiple moves correctly")
     void testMultipleMoves() {
+        while(corpo.getCurrentCooldown() != 0) {
+            corpo.move(0);
+        }
         corpo.move(0); // up
+        while(corpo.getCurrentCooldown() != 0) {
+            corpo.move(3);
+        }
         corpo.move(3); // right
         assertArrayEquals(new int[]{4, 11}, corpo.getPosition());
     }
@@ -159,28 +183,58 @@ class CorpoTest {
 
         corpo.setMovements(movements);
         assertEquals(movements, corpo.getMovements());
+
+        // Move to (4, 10)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(4, corpo.getPosition()[0]);
+
+        // Move to (3, 10)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(3, corpo.getPosition()[0]);
+
+        // Move to (3, 9)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(9, corpo.getPosition()[1]);
+
+        // Move to (3, 8)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(8, corpo.getPosition()[1]);
+
+        // Move to (3, 7)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(7, corpo.getPosition()[1]);
+
+        // Move to (4, 7)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(4, corpo.getPosition()[0]);
+
+        // Move to (5, 7)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(5, corpo.getPosition()[0]);
+
+        // Move to (5, 8)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(8, corpo.getPosition()[1]);
+
+        // Move to (5, 9)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(9, corpo.getPosition()[1]);
+
+        // Move to (5, 10)
+        while(corpo.getCurrentCooldown() != 0) corpo.move();
         corpo.move();
         assertEquals(10, corpo.getPosition()[1]);
-
     }
+
 
     @Test
     @DisplayName("Should create multiple Corpo instances independently")
