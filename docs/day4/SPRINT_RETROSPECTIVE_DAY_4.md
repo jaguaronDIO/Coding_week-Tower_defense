@@ -1,0 +1,7 @@
+- Version terminée du magasin => reste la possibilité de rajouter une amélioration des tourelles
+- Tout est affiché sauf la prévisualisation des chemins et des vagues (Terminal), manque quelques informations tel la vie et l'argent (Web).
+- Logique de la boucle de gameplay est términée et fonctionnelle.
+- pièges et spawner opérationnels, manque tourelles directionnelles.
+- Boucle de gameplay + controller front minimal web terminé.
+- pas de features supplémentaires.
+- Base de données non reliée au front (pas de pérsistance :( )).
