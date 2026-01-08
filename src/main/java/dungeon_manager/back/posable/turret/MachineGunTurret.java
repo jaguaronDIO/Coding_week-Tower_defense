@@ -10,6 +10,8 @@ public class MachineGunTurret extends Turret {
         this.damage = 50;
         this.attackCooldown = 2;
         this.range = 10;
+        this.direction = -1;
+        this.atkRange = 0;
         super.value = 15;
         super.active = true;
     }

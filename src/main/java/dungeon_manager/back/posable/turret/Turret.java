@@ -11,6 +11,8 @@ public abstract class Turret extends Posable {
     protected int damage;
     protected int attackCooldown;
     protected boolean active;
+    protected int atkRange;
+    protected int direction; //-1 si en a pas; sinon les directions usuelles
     private int currentCooldown;
 
     public Turret(int max_level) {
@@ -25,6 +27,19 @@ public abstract class Turret extends Posable {
     @Override
     public boolean walkable() {
         return false;
+    }
+
+    public int getDirection() {
+        return direction;
+    }
+    public void setDirection(int direction) {}
+
+    public void setAtkRange(int atkRange) {
+        this.atkRange = atkRange;
+    }
+
+    public int getAtkRange() {
+        return atkRange;
     }
 
     public void setAttackCooldown(int cooldown){

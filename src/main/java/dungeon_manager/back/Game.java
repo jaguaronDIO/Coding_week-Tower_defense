@@ -245,6 +245,8 @@ public class Game {
             } else if(pos.isSold()){
                 if(pos instanceof Spawner){
                     monster_to_kill.add(pos.getPosition());
+                } else if(pos instanceof Wall){
+                    combatManager.freeWall(pos.getPosition()[0], pos.getPosition()[1]);
                 }
                 this.posables.remove(pos);
             }
