@@ -56,15 +56,7 @@ public class Game {
         this.level = 1;
         this.win = false;
         this.inWaves = false;
-        MachineGunTurret mgt = new MachineGunTurret(1);
-        Wall E = new Wall();
-        SpikeTrap spikeTrap = new SpikeTrap(1);
-        Posable[] shopItems = new Posable[3];
-        shopItems[0] = E;
-        shopItems[1] = spikeTrap;
-        shopItems[2] = mgt;
-        shop = new Shop(100, shopItems);
-        this.right = shop.getCaseAccess();
+        shop = null;
     }
 
     /* --------------------- getter et setter ------------------------------*/
@@ -161,6 +153,12 @@ public class Game {
     public void addTimer(int timer) {
         this.timer.add(timer);
     }
+
+    public void setTimer(ArrayList<Integer> timer) {
+        this.timer = timer;
+    }
+
+
 
     public int getLevel() {
         return level;
