@@ -1,8 +1,8 @@
 package test;
 
 import dungeon_manager.back.Waves;
-import dungeon_manager.back.unit.Corpo;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Hero;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

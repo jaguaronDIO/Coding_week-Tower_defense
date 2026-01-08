@@ -2,7 +2,8 @@ package dungeon_manager.back.movement;
 
 import dungeon_manager.back.Global;
 import dungeon_manager.back.Mappy;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Monster.Monster;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,4 +72,12 @@ public class MovementManager {
             hero.setDist(hero.getDist()-1);
         }
     }
+
+    public void move_monster (ArrayList<Monster> monsters){
+        for (Monster monster : monsters){
+            monster.getToOriginalPosition();
+        }
+    }
+
+
 }

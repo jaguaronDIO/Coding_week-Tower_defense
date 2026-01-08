@@ -11,10 +11,12 @@ import dungeon_manager.back.Global;
 import dungeon_manager.back.Waves;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Monster.Monster;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
 
@@ -66,28 +68,28 @@ public class Termi {
     }
 
     public static void initialyzePosCaseShop(ArrayList<Posable> caseShop) {
-        int y_trap = Global.minTop;
-        int y_turret = Global.minTop + Global.CaseHeight + Global.espaceShop;
-        int y_wall = Global.minTop + Global.CaseHeight * 2 + Global.espaceShop * 2;
-        int y_spawner = Global.minTop + Global.CaseHeight * 3 + Global.espaceShop * 3;
+        int y_turret= Global.mapNbCol + 2;
+        int y_wall = Global.mapNbCol + 2;
+        int y_trap = Global.mapNbCol + 2;
+        int y_spawner = Global.mapNbCol + 2;
         for (Posable posable : caseShop ) {
-            int x_trap = Global.playingZoneWidth + Global.minLeft*4;
-            int x_turret = Global.playingZoneWidth + Global.minLeft*4;
-            int x_wall = Global.playingZoneWidth + Global.minLeft*4;
-            int x_spawner = Global.playingZoneWidth + Global.minLeft*4;
+            int x_trap = 4;
+            int x_turret = 0;
+            int x_wall = 2;
+            int x_spawner = 6;
             if (posable instanceof Turret) {
                 posable.setPosition(new int[]{x_turret, y_turret});
-                x_turret += Global.CaseWidth + Global.espaceShop;
+                x_turret += 1;
             } else if (posable instanceof Trap) {
                 posable.setPosition(new int[]{x_trap, y_trap});
-                x_trap += Global.CaseWidth + Global.espaceShop;
+                x_trap += 1;
             } else if (posable instanceof Wall) {
                 posable.setPosition(new int[]{x_wall, y_wall});
-                x_wall += Global.CaseWidth + Global.espaceShop;
+                x_wall += 1;
+            } else if (posable instanceof Spawner) {
+                posable.setPosition(new int[]{x_spawner,y_spawner});
+                x_spawner += 1;
             }
-//            else if (posable instanceof Spawner) {
-//                posable.setPosition(new int[]{x_spawner,y_spawner});
-//            }
         }
     }
 
@@ -120,8 +122,6 @@ public class Termi {
 
             GameFactory gameFactory = new GameFactoryLevel1();
             Game game = gameFactory.createGame();
-            System.out.println(game.getAllTimer());
-            System.out.println(game.getWaves());
 
             while (keepRunning) {
 
@@ -146,7 +146,6 @@ public class Termi {
                     if (keyStroke.getCharacter() != null) {
                         if (keyStroke.getCharacter().equals('w')) {
                             game.goToWave();
-                            System.out.println(game.getAllTimer());
                         }
                         if (keyStroke.getCharacter().equals('s')) {
                             inShop = !inShop;
@@ -187,8 +186,8 @@ public class Termi {
                 if (inShop) {
                     for (Posable p : shopTemp) {
                         p.accept(drawer);
-                        int TitletextPos_x = p.getPosition()[0] - Global.CaseWidth*2;
-                        int TitletextPos_y = p.getPosition()[1] - Global.CaseHeight/2;
+                        int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
+                        int TitletextPos_y = p.getPosition()[0]*Global.CaseHeight + Global.CaseHeight/2;
                         int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
                         if (shopTemp != null) {
                             drawer.drawCosts(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
@@ -225,10 +224,13 @@ public class Termi {
                 for (Hero hero : game.getHeroes()) {
                     hero.accept(drawer);
                 }
+                for (Monster monster : game.getMonsters()) {
+                    monster.accept(drawer);
+                }
 
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
                 if (inShop && !shopTemp.isEmpty()){
-                    drawer.drawUser(shopTemp.get(posShop).getPosition()[0], shopTemp.get(posShop).getPosition()[1]);
+                    drawer.drawUser(shopTemp.get(posShop).getPosition()[1]*Global.CaseWidth + Global.minLeft, shopTemp.get(posShop).getPosition()[0]*Global.CaseHeight + Global.minTop);
                 }
                 drawer.drawUserMoney(game.getShop().getMoney());
                 drawer.drawHealth(game.getPV(), Global.MaxHealth);

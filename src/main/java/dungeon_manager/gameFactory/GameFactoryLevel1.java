@@ -7,13 +7,15 @@ import dungeon_manager.back.Waves;
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.SbireSpawner;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
-import dungeon_manager.back.unit.Corpo;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Hero.Corpo;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -41,7 +43,7 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setWaves(waves);
         game.setFirstShop(shop);
         game.setTimer(timers);
-        game.getCombatManager().setObjective(mappy.getOldTech()); //TODO faire proprement avec fonction approprié
+        game.getCombatManager().setObjective(mappy.getOldTech());
         return game;
     };
 
@@ -56,12 +58,15 @@ public class GameFactoryLevel1 implements GameFactory {
     @Override
     public void createShop(){
         Turret turret = new MachineGunTurret(1);
-        //Trap trap = new SpikeTrap(1);
+        Trap trap = new SpikeTrap(1);
         Wall wall = new Wall();
-        Posable[] buy = new  Posable[2];
+        Spawner spawner = new SbireSpawner(1);
+        Posable[] buy = new  Posable[4];
         buy[0] = turret;
         buy[1] = wall;
-        Shop shop = new Shop(100,buy);
+        buy[2] = trap;
+        buy[3] = spawner;
+        Shop shop = new Shop(900,buy);
         this.shop = shop;
 
     };
@@ -75,7 +80,7 @@ public class GameFactoryLevel1 implements GameFactory {
 
         switch(nb_wave){
             case 0:
-                hero_wave = new ArrayList<>();
+                hero_wave = new ArrayList<Hero>();
                 hero_wave.add((Hero) Johny.copy());
                 info = new ArrayList<>();
                 info.add(new int[]{10,0});
@@ -108,8 +113,7 @@ public class GameFactoryLevel1 implements GameFactory {
 
     @Override
     public void createWaves(){
-        this.timers = new ArrayList<>();
-        this.timers.add(999999);
+        this.timers.add(9999999);
         this.timers.add(120);
         this.timers.add(80);
         for(int i=0;i<3;i++){
