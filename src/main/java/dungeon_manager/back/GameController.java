@@ -13,15 +13,15 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
 
-    @GetMapping("/levels")
-    public List<Integer> getLevels() {
-        return List.of(1, 2, 3, 4, 5);
+    @GetMapping("/testGet")
+    public String testGet() {
+        return "Coucou";
     }
 
-    @PostMapping("/login")
-    public User login(@RequestBody LoginRequest req) {
-        if ("admin".equals(req.name()) && "1234".equals(req.password())) {
-            return new User(req.name(), 5);
+    @PostMapping("/testPost")
+    public String testPost(@RequestBody String req) {
+        if (req.equals("Tada !")){
+            return "Wow !";
         }
         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }
