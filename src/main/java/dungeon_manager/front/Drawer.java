@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.front;
+package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
