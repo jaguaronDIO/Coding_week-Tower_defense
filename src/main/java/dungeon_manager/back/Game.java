@@ -5,11 +5,13 @@ import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
+import main.java.dungeon_manager.back.posable.trap.Trap;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.shop.Shop;
 import main.java.dungeon_manager.back.unit.Hero;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -344,6 +346,25 @@ public class Game {
             this.timer.set(0,0);
         }
     }
+
+    public ArrayList<Posable> getCaseShop(int x, int y) {
+        return this.shop.getCaseShop(x,y);
+    }
+
+    public ArrayList<Posable> getCaseShop(int x, int y, Class<Posable> type) {
+        ArrayList<Posable> caseShop = new ArrayList<>(this.shop.getCaseShop(x,y));
+        if(type.isInstance(Turret.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Turret));
+        } else if(type.isInstance(Wall.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Wall));
+        } else if(type.isInstance(Trap.class)) {
+            caseShop.removeIf(pos -> !(pos instanceof Trap));
+        }
+        return caseShop;
+    }
+
+
+
 
 
 }
