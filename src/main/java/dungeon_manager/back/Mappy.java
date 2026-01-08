@@ -1,7 +1,7 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -13,8 +13,6 @@ public class Mappy {
     private List<int[]> heroEntrances;
     int[] oldTechPos;
     //Pour les check
-    private boolean inBattle;
-
     public Mappy(){
         mappy = new Case[Global.mapNblines][Global.mapNbCol]; //Taille temporaire
         for(int i = 0; i < Global.mapNblines; i++){
@@ -24,7 +22,6 @@ public class Mappy {
         }
         oldTechPos = null;
         heroEntrances = new ArrayList<>();
-        inBattle = false;
     }
 
     public Case getCase(int x, int y){
@@ -33,14 +30,6 @@ public class Mappy {
 
     public void setCase(int x, int y, Posable p){
         mappy[x][y].setPos(p);
-    }
-
-    public void setBattle(boolean inBattle){
-        this.inBattle = inBattle;
-    }
-
-    public boolean getBattle(){
-        return inBattle;
     }
 
     public void setConstructible(int x, int y, boolean constructible){
@@ -113,7 +102,7 @@ public class Mappy {
         return this.isValid();
     }
 
-    public boolean construct(int x, int y,Posable pos){
+    public boolean construct(int x, int y,Posable pos, boolean inBattle){
         pos.setPosition(new int[]{y*Global.CaseWidth + Global.minLeft,x*Global.CaseHeight + Global.minTop});
         if(mappy[x][y].construct(pos,inBattle)){
             if(this.isValid()){
@@ -124,6 +113,11 @@ public class Mappy {
         }
         return false;
     }
+
+    public boolean construct(int x, int y,Posable pos) {
+        return this.construct(x,y,pos,false);
+    }
+
 
     public void setEntrance(int x, int y){
         mappy[x][y].setConstructible(false);
@@ -141,6 +135,10 @@ public class Mappy {
             OldTech.setPosition(oldTechPos);
             mappy[x][y].setPos(OldTech);
         }
+    }
+
+    public int sell(int x, int y, boolean inBattle){
+        return mappy[x][y].sell(inBattle);
     }
 
     public int sell(int x, int y){

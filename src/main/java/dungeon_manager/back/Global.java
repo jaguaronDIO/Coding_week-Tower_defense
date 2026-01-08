@@ -1,4 +1,8 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
+
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.Turret;
 
 public class Global {
     public static int mapNblines = 10;
@@ -36,5 +40,5 @@ public class Global {
     public static int terminalWidth = playingZoneWidth + minLeft + shopWidth;
     public static int terminalHeight = playingZoneHeight + minTop*2;
     public static int espaceShop = 3;
-    public static String[] keys = new String[]{"Turrets", "Traps", "Walls"};
+    public static Class<?>[] posClasses = new Class<?>[]{Turret.class, Trap.class, Wall.class};
 }

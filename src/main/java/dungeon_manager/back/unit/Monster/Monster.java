@@ -1,18 +1,31 @@
-package main.java.dungeon_manager.back.unit.Monster;
+package dungeon_manager.back.unit.Monster;
 
-import main.java.dungeon_manager.back.movement.MovementStrategy;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.movement.MovementStrategy;
 
-import main.java.dungeon_manager.back.unit.Unit;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.unit.Unit;
+import dungeon_manager.front.Drawer;
 
 import java.util.ArrayList;
 
 public abstract class Monster extends Unit {
     protected int[] originalPosition;
+    protected int[] matricule;
 
     public Monster(String type, int[] position ) {
         super(type, position);
         this.originalPosition = position;
+        this.matricule = Global.getCaseFromHeroPos(this.originalPosition);
+    }
+
+    public int[] getMatricule() {
+        return this.matricule;
+    }
+
+    public void setOriginalPosition(int[] originalPosition) {
+        this.originalPosition = originalPosition;
+        this.matricule = Global.getCaseFromHeroPos(this.originalPosition);
+
     }
 
     public void hasToDie(){

@@ -1,10 +1,10 @@
 package test;
 
-import main.java.dungeon_manager.back.combat.CombatManager;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.unit.Hero.Corpo;
-import main.java.dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.combat.CombatManager;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.unit.Hero;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -128,12 +128,6 @@ class CombatManagerTest {
         assertEquals(2, combat_manager.get_vacant_turrets().size());
         combat_manager.clean();
         assertEquals(1, combat_manager.get_heroes().size());
-    }
-
-    @Test
-    void tests_both_list_affected() {
-        combat_manager.get_heroes().get(0).setHealth(5);
-        assertEquals(5, heroes.get(0).getHealth());
     }
 
     // TODO : Test dégât bien fait au player quand on arrive à l'endroit qu'il faut

@@ -20,3 +20,14 @@ Tous les tests étaient bien écrits, mais changements des valeurs à l'intérie
 
 A permis de me rendre compte qu'il me manquait certains getters et setters.
 N'a pas couvert l'entièreté des méthodes de chaque classe.
+
+
+## debug
+**Prompt :**
+lui donner les fichiers et l'erreur
+
+**Réponse :**
+Les explications attendues, à savoir que l'utilisation de try avec des paramètres ferment automatiquement les flux...
+
+**Décision :**
+Corriger et tester la modification proposée

@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.posable.trap;
+package dungeon_manager.back.posable.trap;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public class SpikeTrap extends Trap{
 

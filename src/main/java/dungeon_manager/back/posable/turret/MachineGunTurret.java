@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.posable.turret;
+package dungeon_manager.back.posable.turret;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public class MachineGunTurret extends Turret {
 

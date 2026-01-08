@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.unit;
+package dungeon_manager.back.unit;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public abstract class Unit {
 
@@ -11,12 +11,21 @@ public abstract class Unit {
     protected int depCooldown;
     protected int currentCooldown;
     protected int range;
+    protected int triggerRange;
     protected boolean inCombat;
 
     public Unit(String type, int[] position) {
         
         this.type = type;
         this.position = position;
+    }
+
+    public int getTriggerRange() {
+        return triggerRange;
+    }
+
+    public void setTriggerRange(int triggerRange) {
+        this.triggerRange = triggerRange;
     }
 
     public String getType() {

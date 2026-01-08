@@ -1,9 +1,9 @@
-package main.java.dungeon_manager.back.unit.Hero;
+package dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
-import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
-import main.java.dungeon_manager.back.unit.Unit;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.movement.ShortestPathStrategy;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.front.Drawer;
 
 public class Corpo extends Hero {
 
@@ -15,6 +15,7 @@ public class Corpo extends Hero {
         super.depCooldown = 3;
         super.value = 5;
         super.range = 10;
+        super.triggerRange = 15;
         super.movements = new ArrayList<>();
         super.movementStrategy = new ShortestPathStrategy();
     }

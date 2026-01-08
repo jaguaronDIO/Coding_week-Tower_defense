@@ -1,19 +1,19 @@
-package main.java.dungeon_manager.back.unit.Monster;
+package dungeon_manager.back.unit.Monster;
 
 import java.util.ArrayList;
-import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
-import main.java.dungeon_manager.back.unit.Hero.Hero;
-import main.java.dungeon_manager.back.unit.Unit;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.movement.ShortestPathStrategy;
+import dungeon_manager.back.unit.Unit;
+import dungeon_manager.front.Drawer;
 
 public class Sbire extends Monster {
 
     public Sbire(String type, int[] position) {
         super(type, position);
-        super.damage = 20;
-        super.health = 100;
-        super.depCooldown = 3;
-        super.range = 10;
+        super.damage = 10;
+        super.health = 40;
+        super.depCooldown = 5;
+        super.range = 6;
+        super.triggerRange = 10;
     }
 
     @Override

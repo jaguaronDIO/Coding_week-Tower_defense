@@ -1,12 +1,12 @@
-package main.java.dungeon_manager.back.unit.Hero;
+package dungeon_manager.back.unit.Hero;
 
-import main.java.dungeon_manager.back.movement.MovementStrategy;
+import dungeon_manager.back.movement.MovementStrategy;
 
-import main.java.dungeon_manager.back.unit.Monster.Monster;
-import main.java.dungeon_manager.back.unit.Unit;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.unit.Unit;
+import dungeon_manager.front.Drawer;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Hero extends Unit {
 

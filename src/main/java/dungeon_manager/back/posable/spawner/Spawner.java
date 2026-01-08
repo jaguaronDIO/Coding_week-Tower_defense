@@ -1,9 +1,8 @@
-package main.java.dungeon_manager.back.posable.spawner;
+package dungeon_manager.back.posable.spawner;
 
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.unit.Hero.Hero;
-import main.java.dungeon_manager.back.unit.Monster.Monster;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.unit.Monster.Monster;
 
 import java.util.Random;
 
@@ -34,9 +33,10 @@ public abstract class Spawner extends Posable {
 
     public abstract int sell();
 
-    public void getMaxMonster(){
-        this.maxMonster = this.maxMonster;
+    public int getMaxMonster(){
+        return this.maxMonster;
     }
+
     public void setMaxMonster(int max){
         this.maxMonster = max;
     }
@@ -86,6 +86,7 @@ public abstract class Spawner extends Posable {
                 int[] case_pos = Global.getCaseUpLeft(this.position);
                 int[] new_pos = new int[]{case_pos[0] + random.nextInt(Global.CaseHeight-1), case_pos[1]+random.nextInt(Global.CaseWidth-1)};
                 monster.setPosition(new_pos);
+                monster.setOriginalPosition(new_pos);
                 this.resetCurrentSpawnCooldown();
                 this.increaseCurrentMonster();
                 return monster;
@@ -95,6 +96,34 @@ public abstract class Spawner extends Posable {
             }
         }
         return null;
+    }
+
+    public Monster spawn(boolean forced){
+        if(forced){
+            if(this.currentMonster < this.maxMonster){
+                Monster monster = this.monster.copy();
+                int[] case_pos = Global.getCaseUpLeft(this.position);
+                int[] new_pos = new int[]{case_pos[0] + random.nextInt(Global.CaseHeight-1), case_pos[1]+random.nextInt(Global.CaseWidth-1)};
+                monster.setPosition(new_pos);
+                monster.setOriginalPosition(new_pos);
+                this.resetCurrentSpawnCooldown();
+                this.increaseCurrentMonster();
+                return monster;
+            }
+            return null;
+        } else {
+            return(this.spawn());
+        }
+
+    }
+
+    @Override
+    public int upgrade(){
+        this.value = (int) (this.value*1.4);
+        this.maxMonster = (int) (this.maxMonster*1.2);
+        this.spawnCooldown = (int) (this.spawnCooldown*0.9);
+        return this.value;
+
     }
 
     @Override

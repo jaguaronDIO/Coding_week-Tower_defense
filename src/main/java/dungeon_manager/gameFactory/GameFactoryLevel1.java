@@ -1,18 +1,23 @@
-package main.java.dungeon_manager.gameFactory;
+package dungeon_manager.gameFactory;
 
-import main.java.dungeon_manager.back.Game;
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.Waves;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.shop.Shop;
-import main.java.dungeon_manager.back.unit.Hero.Corpo;
-import main.java.dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.Game;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.Mappy;
+import dungeon_manager.back.Waves;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.shop.Shop;
+import dungeon_manager.back.unit.Hero.Hero;
+import dungeon_manager.back.unit.Hero.Corpo;
 
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class GameFactoryLevel1 implements GameFactory {
     private Mappy mappy;
@@ -20,9 +25,17 @@ public class GameFactoryLevel1 implements GameFactory {
     private ArrayList<Waves> waves;
     private ArrayList<Integer> timers;
 
+    public GameFactoryLevel1(){
+        this.waves = new ArrayList<>();
+        this.timers = new ArrayList<>();
+    }
+
     @Override
     public Game createGame(){
         Game game = new Game();
+        this.createMap();
+        this.createWaves();
+        this.createShop();
         game.setLevel(1);
         game.setMap(mappy);
         game.setWaves(waves);
@@ -45,10 +58,9 @@ public class GameFactoryLevel1 implements GameFactory {
         Turret turret = new MachineGunTurret(1);
         //Trap trap = new SpikeTrap(1);
         Wall wall = new Wall();
-        Posable[] buy = new  Posable[3];
+        Posable[] buy = new  Posable[2];
         buy[0] = turret;
         buy[1] = wall;
-        buy[2] = turret;
         Shop shop = new Shop(100,buy);
         this.shop = shop;
 
@@ -63,7 +75,7 @@ public class GameFactoryLevel1 implements GameFactory {
 
         switch(nb_wave){
             case 0:
-                hero_wave = new ArrayList<>();
+                hero_wave = new ArrayList<Hero>();
                 hero_wave.add((Hero) Johny.copy());
                 info = new ArrayList<>();
                 info.add(new int[]{10,0});

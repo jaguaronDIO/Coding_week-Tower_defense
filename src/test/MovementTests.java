@@ -1,12 +1,12 @@
 package test;
 
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.movement.MovementManager;
-import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.unit.Hero.Hero;
-import main.java.dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.Mappy;
+import dungeon_manager.back.movement.MovementManager;
+import dungeon_manager.back.movement.ShortestPathStrategy;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Corpo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
