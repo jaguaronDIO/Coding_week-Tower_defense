@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { goto } from "$app/navigation";
 
-
+  const BASE_URL = "http://localhost:8080/api";
 
   var GRID_LENGTH = 10;
   var GRID_WIDTH = 22;
@@ -23,11 +23,20 @@
   fetchGlobal();
   const CELL_SIZE = 32*18/GRID_LENGTH;
 
+  type ShopItem = {
+  id: string;
+  name: string;
+  price: number;
+  level: number;
+  maxLevel: number;
+};
+
+
   let grid = Array.from({ length: GRID_LENGTH }, (_, y) =>
     Array.from({ length: GRID_WIDTH }, (_, x) => null)
   );
 
-  const BASE_URL = "http://localhost:8080/api";
+
 
   // Fetch grid from backend
   async function fetchGrid() {
@@ -40,21 +49,42 @@
   }
 
 
-  async function handleCellClick(cell: { x: any; y: any; }) {
-    const type = "WALL"; // For testing, always place WALL
-    try {
-      const res = await fetch(`${BASE_URL}/grid/place`, {
-        method: 'POST',
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ x: cell.x, y: cell.y, type })
-      });
-      const data = await res.json();
-      // Update local grid immediately
-      grid[cell.y][cell.x] = data.type;
-    } catch (err) {
-      console.error("Failed to place cell:", err);
-    }
-  }
+  let shopOpen = false;
+let shopItems: ShopItem[] = [];
+let selectedCell: { x: number; y: number } | null = null;
+
+async function handleCellClick(cell: { x: number; y: number }) {
+  selectedCell = cell;
+  shopOpen = true;
+
+  const res = await fetch(
+    `${BASE_URL}/shop/${cell.x}/${cell.y}`
+  );
+  shopItems = await res.json();
+}
+
+
+  async function buy(item: ShopItem) {
+  if (!selectedCell) return;
+
+  await fetch(`${BASE_URL}/shop/buy`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      x: selectedCell.x,
+      y: selectedCell.y,
+      type: item.id
+    })
+  });
+
+  shopOpen = false;
+  selectedCell = null;
+
+  await fetchGrid();
+}
+
+
+
 
   onMount(() => {
     fetchGrid();
@@ -70,6 +100,54 @@
   .cell.WALL { background: #ff2f2f; }
   .cell.TURRET { background: #2f8fff; }
   .cell.TRAP { background: #ffd700; }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .shop {
+    background: linear-gradient(180deg, #140a28, #090313);
+    padding: 1.5rem;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 0 30px rgba(45,226,230,0.4);
+  }
+
+  .shop h2 {
+    margin-bottom: 1rem;
+    color: var(--neon-cyan);
+  }
+
+  .shop-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: rgba(45,226,230,0.1);
+    border: 1px solid rgba(45,226,230,0.3);
+    cursor: pointer;
+  }
+
+  .shop-item:hover {
+    background: rgba(45,226,230,0.25);
+  }
+
+  .price {
+    align-self: flex-end;
+    color: var(--neon-pink);
+  }
+
+  .cancel {
+    margin-top: 1rem;
+    width: 100%;
+  }
+
 </style>
 
 <div class="container">
@@ -86,6 +164,28 @@
         {/each}
       {/each}
     </div>
+
+    {#if shopOpen}
+  <div class="overlay" on:click={() => shopOpen = false}>
+    <div class="shop" on:click|stopPropagation>
+      <h2>Shop</h2>
+
+      {#each shopItems as item}
+        <button class="shop-item" on:click={() => buy(item)}>
+          <strong>{item.name}</strong>
+          <span>Lvl {item.level}/{item.maxLevel}</span>
+          <span class="price">{item.price} 💰</span>
+        </button>
+      {/each}
+
+      <button class="cancel" on:click={() => shopOpen = false}>
+        Cancel
+      </button>
+    </div>
+  </div>
+{/if}
+
+
 
     <button on:click={() => goto("/menu")} style="margin-top:1rem;">Go back to Menu</button>
   </div>
