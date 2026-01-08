@@ -10,6 +10,7 @@ import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.unit.Hero.Hero;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static main.java.dungeon_manager.back.Global.getCaseFromHeroPos;
@@ -152,7 +153,7 @@ public class CombatManager {
         } else if (shoot.turret == null || !shoot.turret.isActive() || shoot.turret.isSold() ) {
             this.liberate(shoot, true);
         } else {
-            int[] turret_pos = shoot.turret.getUnitPosition();
+            int[] turret_pos = Global.getCaseCenter(shoot.turret.getPosition());
             int[] hero_pos = shoot.hero.getPosition();
             if (Math.sqrt((turret_pos[0] - hero_pos[0]) ^ 2 + (turret_pos[1] - hero_pos[1]) ^ 2) >= shoot.turret.getRange()) {
                 this.liberate(shoot, true);
@@ -196,7 +197,7 @@ public class CombatManager {
             } else if(shoot.turret == null || !shoot.turret.isActive() || shoot.turret.isSold()) {
                 this.liberate(shoot,true);
             } else {
-                int[] turret_pos = shoot.turret.getUnitPosition();
+                int[] turret_pos =  Global.getCaseCenter(shoot.turret.getPosition());
                 int[] hero_pos = shoot.hero.getPosition();
                 if (Math.sqrt(Math.pow(turret_pos[0] - hero_pos[0],2) + Math.pow(turret_pos[1] - hero_pos[1],2)) >= shoot.turret.getRange()) {
                     this.liberate(shoot,true);
@@ -227,7 +228,7 @@ public class CombatManager {
         ArrayList<Hero> heros = new ArrayList<>();
         for (Hero hero : heroes) {
             int[] hero_pos = hero.getPosition();
-            if(Math.sqrt((pos[0] - hero_pos[0])^2 + (pos[1] - hero_pos[1])^2) < range){
+            if((Math.sqrt(Math.pow(pos[0] - hero_pos[0],2) + Math.pow(pos[1] - hero_pos[1],2)) < range)){
                 heros.add(hero);
             }
         }
@@ -250,7 +251,8 @@ public Hero to_shoot(Turret turret) {
 }
 
 public void affect_all(){
-        for(Turret turret : vacant_turrets) {
+    ArrayList<Turret> turrets = new ArrayList<>(vacant_turrets);
+        for(Turret turret : turrets) {
             if(turret.isActive() && !turret.isSold()) {
                 Hero hero = this.to_shoot(turret);
                 if(hero != null) {

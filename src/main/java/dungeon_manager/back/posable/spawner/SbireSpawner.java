@@ -10,13 +10,21 @@ public class SbireSpawner extends Spawner {
     }
 
     @Override
-    public SbireSpawner copy() {}
+    public SbireSpawner copy() {
+        return null;
+    }
 
     @Override
-    public int sell(){}
+    public int sell(){
+        return 0;
+
+    }
 
     @Override
-    public int upgrade(){}
+    public int upgrade(){
+        return 0;
+
+    }
 
     @Override
     public void accept(Drawer drawer){}
