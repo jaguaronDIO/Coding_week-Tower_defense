@@ -11,19 +11,21 @@ import java.util.Map;
 @RequestMapping("/api")
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
-
-    // Simple in-memory game state (one user for now)
-    private static final int GRID_LENGTH = 10;
-    private static final int GRID_WIDTH = 22;
-    private final String[][] grid = new String[GRID_LENGTH][GRID_WIDTH]; // null, "WALL", "TURRET", etc.
+    
+    private final String[][] grid = new String[Global.mapNblines][Global.mapNbCol]; // null, "WALL", "TURRET", etc.
 
     public GameController() {
         // Initialize grid with nulls
-        for (int y = 0; y < GRID_LENGTH; y++) {
-            for (int x = 0; x < GRID_WIDTH; x++) {
+        for (int y = 0; y < Global.mapNblines; y++) {
+            for (int x = 0; x < Global.mapNbCol; x++) {
                 grid[y][x] = null;
             }
         }
+    }
+
+    @GetMapping("/Global")
+    public int[] getGlobal(){
+        return new int[]{Global.mapNblines, Global.mapNbCol, Global.CaseHeight,Global.CaseWidth};
     }
 
     @GetMapping("/grid")
@@ -39,7 +41,7 @@ public class GameController {
             int y = (Integer) body.get("y");
             String type = (String) body.get("type"); // "WALL", "TURRET", "TRAP"
 
-            if (x < 0 || x >= GRID_WIDTH || y < 0 || y >= GRID_LENGTH) {
+            if (x < 0 || x >= Global.mapNbCol || y < 0 || y >= Global.mapNblines) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid coordinates");
             }
 

@@ -1,9 +1,26 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from "$app/navigation";
 
-  const GRID_LENGTH = 10;
-  const GRID_WIDTH = 22;
+
+
+  var GRID_LENGTH = 10;
+  var GRID_WIDTH = 22;
+
+  var GLOBAL : number[] = [];
+
+  async function fetchGlobal() {
+    try {
+      const res = await fetch(`${BASE_URL}/Global`);
+      GLOBAL = await res.json();
+      GRID_LENGTH = GLOBAL[0];
+      GRID_WIDTH = GLOBAL[1];
+    } catch (err) {
+      console.error("Failed to fetch global:", err);
+    }
+  }
+
+  fetchGlobal();
   const CELL_SIZE = 32*18/GRID_LENGTH;
 
   let grid = Array.from({ length: GRID_LENGTH }, (_, y) =>
@@ -22,11 +39,8 @@
     }
   }
 
-  // Place wall / turret / trap
-  /**
-   * @param {{ x: any; y: any; }} cell
-   */
-  async function handleCellClick(cell) {
+
+  async function handleCellClick(cell: { x: any; y: any; }) {
     const type = "WALL"; // For testing, always place WALL
     try {
       const res = await fetch(`${BASE_URL}/grid/place`, {
