@@ -32,6 +32,8 @@
     WALL: "/sprites/Posables/wall.JPG",
     MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
     SPIKETRAP: "/sprites/Posables/mine.png",
+    ENTRANCE: "/sprites/Posables/entrance.jpg",
+    OLDTECH: "/sprites/Posables/oldTech.jpg",
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display

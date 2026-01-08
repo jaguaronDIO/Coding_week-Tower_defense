@@ -3,6 +3,7 @@ package dungeon_manager.back;
 import dungeon_manager.back.dto.BuyRequest;
 import dungeon_manager.back.dto.GridCellDTO;
 import dungeon_manager.back.dto.PosableDTO;
+import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
@@ -41,7 +42,12 @@ public class GameController {
         for (int x = 0; x < rows; x++) {
             for (int y = 0; y < cols; y++) {
                 Posable pos = game.getMap().getCase(x, y).getPos();
-                String type = (pos == null) ? "EMPTY" : pos.getClass().getSimpleName().toUpperCase();
+                String type = "";
+                if (pos instanceof Objective) {
+                    type = ((Objective) pos).getType().toUpperCase();
+                }else{
+                    type = (pos == null) ? "EMPTY" : pos.getClass().getSimpleName().toUpperCase();
+                }
                 grid[x][y] = new GridCellDTO(x, y, type);
             }
         }
