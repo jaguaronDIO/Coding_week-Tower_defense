@@ -10,30 +10,29 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
-    private Game game;
+
+    private final Game game;
 
     public GameController() {
-        // Initialize grid with nulls
         GameFactory gameFactory = new GameFactoryLevel1();
         game = gameFactory.createGame();
     }
 
+    // Return global info
     @GetMapping("/Global")
-    public int[] getGlobal(){
-        return new int[]{Global.mapNblines, Global.mapNbCol, Global.CaseHeight,Global.CaseWidth};
+    public int[] getGlobal() {
+        return new int[]{Global.mapNblines, Global.mapNbCol, Global.CaseHeight, Global.CaseWidth};
     }
 
+    // Return current grid from game
     @GetMapping("/grid")
     public GridCellDTO[][] getGrid() {
-
         int rows = Global.mapNblines;
         int cols = Global.mapNbCol;
 
@@ -41,13 +40,8 @@ public class GameController {
 
         for (int y = 0; y < rows; y++) {
             for (int x = 0; x < cols; x++) {
-
                 Posable pos = game.getMap().getCase(y, x).getPos();
-
-                String type = (pos == null)
-                        ? "EMPTY"
-                        : pos.getClass().getSimpleName().toUpperCase();
-
+                String type = (pos == null) ? "EMPTY" : pos.getClass().getSimpleName().toUpperCase();
                 grid[y][x] = new GridCellDTO(x, y, type);
             }
         }
@@ -55,11 +49,12 @@ public class GameController {
         return grid;
     }
 
+    // Return shop for a cell
     @GetMapping("/shop/{x}/{y}")
     public List<PosableDTO> getShop(@PathVariable int x, @PathVariable int y) {
         return game.getCaseShop(x, y).stream()
                 .map(p -> new PosableDTO(
-                        p.getClass().getSimpleName(), // ID
+                        p.getClass().getSimpleName(),
                         p.getName(),
                         p.getValue(),
                         p.getLevel(),
@@ -68,10 +63,9 @@ public class GameController {
                 .toList();
     }
 
+    // Buy item from shop
     @PostMapping("/shop/buy")
     public void buy(@RequestBody BuyRequest req) {
-
-        // find prototype in shop
         Posable prototype = game.getCaseShop(req.x(), req.y())
                 .stream()
                 .filter(p -> p.getClass().getSimpleName().equals(req.type()))
@@ -83,20 +77,4 @@ public class GameController {
         game.Purchase(req.x(), req.y(), prototype);
     }
 
-
-
-
-    // Test endpoint
-    @GetMapping("/testGet")
-    public String testGet() {
-        return "Coucou";
-    }
-
-    @PostMapping("/testPost")
-    public String testPost(@RequestBody String req) {
-        if (req.equals("Tada !")) {
-            return "Wow !";
-        }
-        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-    }
 }
