@@ -416,11 +416,13 @@ public class Game {
                 if(!inBattle) {
                     while(spawner.getCurrentMonster() < spawner.getMaxMonster()){
                         monster = spawner.spawn(true);
+                        monster.setMatricule(spawner.getPosition());
                         monsters.add(monster);
                         combatManager.add(monster);
                     }
                 } else {
                     monster = spawner.spawn();
+                    monster.setMatricule(spawner.getPosition());
                     if(monster != null) {
                         monsters.add(monster);
                         combatManager.add(monster);

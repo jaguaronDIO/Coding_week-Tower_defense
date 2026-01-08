@@ -8,13 +8,11 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import dungeon_manager.back.Game;
 import dungeon_manager.back.Global;
-import dungeon_manager.back.Waves;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
-import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Monster.Monster;
 import dungeon_manager.gameFactory.GameFactory;
@@ -22,11 +20,10 @@ import dungeon_manager.gameFactory.GameFactoryLevel1;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Termi {
 
-    public static int[] userMoveMap(KeyStroke keyStroke, int[] playerPosition){
+    public static void userMoveMap(KeyStroke keyStroke, int[] playerPosition){
         if (keyStroke.getKeyType() == KeyType.ArrowUp) {
             playerPosition[1] = Math.max(Global.minTop, playerPosition[1] - Global.CaseHeight);
         }
@@ -39,29 +36,28 @@ public class Termi {
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
             playerPosition[0] = Math.min(Global.playingZoneWidth, playerPosition[0] + Global.CaseWidth);
         }
-        return playerPosition;
     }
 
     public static int userMoveShop(KeyStroke keyStroke, int posShop, Game game, int[] selected){
         if (keyStroke.getKeyType() == KeyType.ArrowUp) {
             if (game.getMap().getCase(selected[0], selected[1]).getPos() != null){
-                posShop = Math.max(0, posShop - game.getCaseShop(selected[0], selected[1], game.getMap().getCase(selected[0], selected[1]).getPos().getClass()).size()) ;
+                posShop = Math.max(0, posShop - game.getShoppy(selected[0], selected[1]).size()) ;
             } else {
-                posShop = Math.max(0, posShop - game.getCaseShop(selected[0], selected[1]).size() - 1) ;
+                posShop = Math.max(0, posShop - game.getShoppy(selected[0], selected[1]).size() - 1) ;
             }
         }
         if (keyStroke.getKeyType() == KeyType.ArrowDown) {
             if (game.getMap().getCase(selected[0], selected[1]).getPos() != null){
-                posShop = Math.min(game.getCaseShop(selected[0], selected[1]).size() - 1, posShop + game.getCaseShop(selected[0], selected[1], game.getMap().getCase(selected[0], selected[1]).getPos().getClass()).size());
+                posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + game.getShoppy(selected[0], selected[1]).size());
             } else {
-                posShop = Math.min(game.getCaseShop(selected[0], selected[1]).size() - 1, posShop + game.getCaseShop(selected[0], selected[1]).size() - 1);
+                posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + game.getShoppy(selected[0], selected[1]).size() - 1);
             }
         }
         if (keyStroke.getKeyType() == KeyType.ArrowLeft) {
             posShop = Math.max(0, posShop - 1);
         }
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
-            posShop = Math.min(game.getCaseShop(selected[0], selected[1]).size() - 1, posShop + 1);
+            posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + 1);
         }
         System.out.println(posShop);
         return posShop;
@@ -151,7 +147,7 @@ public class Termi {
                             inShop = !inShop;
                             posShop = 0;
                             selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
-                            shopTemp = game.getShop().getCaseShop(selected[0], selected[1]);
+                            shopTemp = game.getShoppy(selected[0], selected[1]);
                             initialyzePosCaseShop(shopTemp);
                         }
                     }
@@ -162,13 +158,15 @@ public class Termi {
                         initialyzePosCaseShop(shopTemp);
                     } else if (keyStroke.getKeyType() == KeyType.Enter) {
                         if (inShop) {
-                            game.Purchase(selected[0], selected[1], shopTemp.get(posShop));
+                            if (!shopTemp.isEmpty()) {
+                                game.Purchase(selected[0], selected[1], shopTemp.get(posShop));
+                            }
                             inShop = false;
                         } else {
                             inShop = true;
                             posShop = 0;
                             selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
-                            shopTemp = game.getShop().getCaseShop(selected[0], selected[1]);
+                            shopTemp = game.getShoppy(selected[0], selected[1]);
                             initialyzePosCaseShop(shopTemp);
                         }
                     } else {
