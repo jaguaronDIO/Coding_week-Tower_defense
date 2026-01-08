@@ -1,9 +1,9 @@
-package test.main.java.dungeon_manager;
+package test.dungeon_manager;
 
-import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.Mappy;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

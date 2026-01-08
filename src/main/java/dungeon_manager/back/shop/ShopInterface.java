@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.back.shop;
+package dungeon_manager.back.shop;
 
 public interface ShopInterface {
 

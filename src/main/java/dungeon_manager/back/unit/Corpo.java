@@ -1,8 +1,8 @@
-package main.java.dungeon_manager.back.unit;
+package dungeon_manager.back.unit;
 
 import java.util.ArrayList;
-import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.back.movement.ShortestPathStrategy;
+import dungeon_manager.front.Drawer;
 
 public class Corpo extends Hero {
 

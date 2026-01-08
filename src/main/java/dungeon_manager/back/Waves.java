@@ -1,7 +1,7 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
-import main.java.dungeon_manager.back.unit.Corpo;
-import main.java.dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
 import java.util.Random;

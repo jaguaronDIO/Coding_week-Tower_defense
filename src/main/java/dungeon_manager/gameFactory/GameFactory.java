@@ -1,7 +1,7 @@
-package main.java.dungeon_manager.gameFactory;
+package dungeon_manager.gameFactory;
 
-import main.java.dungeon_manager.back.Game;
-import main.java.dungeon_manager.back.Waves;
+import dungeon_manager.back.Game;
+import dungeon_manager.back.Waves;
 
 public interface GameFactory {
     Game createGame();
