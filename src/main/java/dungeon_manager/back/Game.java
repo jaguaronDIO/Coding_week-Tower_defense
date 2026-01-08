@@ -52,6 +52,7 @@ public class Game {
         this.map = new Mappy();
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
+        this.monsters = new ArrayList<>();
         this.waves = new ArrayList<>();
         this.numWaves = 0;
         this.movementManager = new MovementManager();
@@ -183,6 +184,10 @@ public class Game {
 
     public boolean hasWon() {
         return this.win && !this.inBattle;
+    }
+
+    public boolean hasLost() {
+        return this.PV <= 0;
     }
 
     public boolean isInWaves() {

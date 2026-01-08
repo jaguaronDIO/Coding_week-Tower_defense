@@ -11,10 +11,11 @@ import dungeon_manager.back.Global;
 import dungeon_manager.back.Waves;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
-import dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
 
@@ -66,9 +67,9 @@ public class Termi {
     }
 
     public static void initialyzePosCaseShop(ArrayList<Posable> caseShop) {
-        int y_trap = Global.minTop;
-        int y_turret = Global.minTop + Global.CaseHeight + Global.espaceShop;
-        int y_wall = Global.minTop + Global.CaseHeight * 2 + Global.espaceShop * 2;
+        int y_turret= Global.minTop;
+        int y_wall = Global.minTop + Global.CaseHeight + Global.espaceShop;
+        int y_trap = Global.minTop + Global.CaseHeight * 2 + Global.espaceShop * 2;
         int y_spawner = Global.minTop + Global.CaseHeight * 3 + Global.espaceShop * 3;
         for (Posable posable : caseShop ) {
             int x_trap = Global.playingZoneWidth + Global.minLeft*4;
@@ -85,9 +86,9 @@ public class Termi {
                 posable.setPosition(new int[]{x_wall, y_wall});
                 x_wall += Global.CaseWidth + Global.espaceShop;
             }
-//            else if (posable instanceof Spawner) {
-//                posable.setPosition(new int[]{x_spawner,y_spawner});
-//            }
+            else if (posable instanceof Spawner) {
+                posable.setPosition(new int[]{x_spawner,y_spawner});
+            }
         }
     }
 
@@ -120,8 +121,6 @@ public class Termi {
 
             GameFactory gameFactory = new GameFactoryLevel1();
             Game game = gameFactory.createGame();
-            System.out.println(game.getAllTimer());
-            System.out.println(game.getWaves());
 
             while (keepRunning) {
 
@@ -146,7 +145,6 @@ public class Termi {
                     if (keyStroke.getCharacter() != null) {
                         if (keyStroke.getCharacter().equals('w')) {
                             game.goToWave();
-                            System.out.println(game.getAllTimer());
                         }
                         if (keyStroke.getCharacter().equals('s')) {
                             inShop = !inShop;
