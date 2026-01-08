@@ -422,8 +422,8 @@ public class Game {
                     }
                 } else {
                     monster = spawner.spawn();
-                    monster.setMatricule(spawner.getPosition());
                     if(monster != null) {
+                        monster.setMatricule(spawner.getPosition());
                         monsters.add(monster);
                         combatManager.add(monster);
                     }
