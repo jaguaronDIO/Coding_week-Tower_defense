@@ -128,7 +128,8 @@ public class Termi {
                 screen.clear(); // On vide l'écran virtuel
 
                 if (game.hasWon()) {
-                    keepRunning = false;
+//                    drawer.HasWon();
+                    break;
                 }
 
                 KeyStroke keyStroke = screen.pollInput(); //Prends l'input
@@ -181,7 +182,7 @@ public class Termi {
                         int TitletextPos_y = p.getPosition()[1] - Global.CaseHeight/2;
                         int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
                         if (shopTemp != null) {
-                            drawer.drawMoney(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
+                            drawer.drawCosts(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
                             drawer.drawCategoryTitle(p.getName(), TitletextPos_x, TitletextPos_y);
                         }
                     }
@@ -220,7 +221,7 @@ public class Termi {
                 if (inShop && !shopTemp.isEmpty()){
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[0], shopTemp.get(posShop).getPosition()[1]);
                 }
-
+                drawer.drawUserMoney(game.getShop().getMoney());
                 drawer.drawControls();
 
                 screen.refresh();

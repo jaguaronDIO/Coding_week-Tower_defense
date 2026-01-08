@@ -9,7 +9,8 @@ import dungeon_manager.back.unit.Corpo;
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
     void drawUser(int i, int j) throws Exception;
-    void drawMoney(int money, int x, int y, boolean accepted);
+    void drawUserMoney(int value);
+    void drawCosts(int money, int x, int y, boolean accepted);
     void drawCategoryTitle(String title, int x, int y);
     void drawCorpo(Corpo corpo, int i, int j);
     void drawWall(Wall wall, int i, int j);

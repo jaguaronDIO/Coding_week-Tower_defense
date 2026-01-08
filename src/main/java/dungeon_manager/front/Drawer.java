@@ -63,7 +63,7 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
-    public void drawMoney(int value, int x, int y, boolean accepted){
+    public void drawCosts(int value, int x, int y, boolean accepted){
         String str = String.valueOf(value);
         int pos = 0;
         for (Character c : str.toCharArray()) {
@@ -88,7 +88,7 @@ public class Drawer implements DrawerVisitor{
     @Override
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
-        s.setCharacter(j + Global.minLeft, i + Global.minTop, new TextCharacter('C'));
+        s.setCharacter(j + Global.minLeft, i + Global.minTop, new TextCharacter('C').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
     }
 
     @Override
@@ -139,7 +139,11 @@ public class Drawer implements DrawerVisitor{
     public void drawObjective(Objective objective, int i, int j) {
         for (int k=0; k<5; k=k+1) {
             for (int l=0; l<5; l=l+1) {
-                s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$'));
+                if (objective.getType().equals("OldTech")) {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+                } else {
+                    s.setCharacter(j * Global.CaseWidth + k + Global.minLeft, i * Global.CaseHeight + l + Global.minTop, new TextCharacter('$').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                }
             }
         }
 
@@ -147,7 +151,20 @@ public class Drawer implements DrawerVisitor{
 
     @Override
     public void drawControls(){
-        TextGraphics controls = s.newTextGraphics().putString(Global.playingZoneHeight - Global.CaseHeight, Global.playingZoneWidth + Global.CaseWidth, Global.Controls);
+        int pos = 0;
+        for (Character c : Global.Controls.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            pos += 1;
+        }    }
 
+    @Override
+    public void drawUserMoney(int value){
+
+        String str = "Money: " + value + " EuroDollars";
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW_BRIGHT));
+            pos += 1;
+        }
     }
 }
