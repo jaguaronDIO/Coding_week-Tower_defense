@@ -1,0 +1,6 @@
+- merge la nouvelle version du magasin
+- Draw : noms et prix des achetables, prévisualisation de la vague + déplacements des ennemis, ennemis.
+- Boucle de Gameplay : ajouter gameUpdate (movements + combats + vague + mise à jour magasin par case)
+- logique final back : pièges, spawner alliés, tourelles directionnelles (ajout dans combat manager) 
+- Front : controller + boucle de gameplay
+- Si il reste du temps : ajouts de nouveaux ennemis/achetables
