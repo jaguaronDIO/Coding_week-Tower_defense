@@ -1,23 +1,196 @@
-<script>
+<script lang="ts">
+  import { onMount } from 'svelte';
   import { goto } from "$app/navigation";
 
-  // Grid size
-  const GRID_LENGTH = 10;
-  const GRID_WIDTH = 22;
-  const CELL_SIZE = 32*18/GRID_LENGTH
+  const BASE_URL = "http://localhost:8080/api";
 
-  // Create a 32x32 grid data structure
-  const grid = Array.from({ length: GRID_LENGTH }, (_, y) =>
-    Array.from({ length: GRID_WIDTH }, (_, x) => ({ x, y }))
-  );
+  let GRID_LENGTH = 10;
+  let GRID_WIDTH = 22;
+  let CELL_SIZE = 32;
+  let CASE_HEIGHT = 5;
+  let CASE_WIDTH = 5;
 
-  /**
-   * @param {{ x: any; y: any; }} cell
-   */
-  function handleCellClick(cell) {
-    console.log(`Clicked cell (${cell.x}, ${cell.y})`);
-    // Later: place wall / turret / trap
+  type ShopItem = {
+    id: string;
+    name: string;
+    price: number;
+    level: number;
+    maxLevel: number;
+  };
+
+  type GridCell = {
+    x: number;
+    y: number;
+    type: string;
+  };
+
+  type WaveState = {
+    inBattle: boolean;
+    inWaves: boolean;
+    currentWave: number;
+  };
+
+  const unitSpriteMap: Record<string, string> = {
+    CORPO: "/sprites/Units/corpoRight1.png",
+    SBIRE: "/sprites/Units/sbire.png"
+  };
+
+
+  type Unit = {
+    x: number;
+    y: number;
+    type: string;
+  };
+
+  let heroes: Unit[] = [];
+  let monsters: Unit[] = [];
+  const UNIT_SCALE = 0.2; // 1/5th of a cell
+  $: UNIT_SIZE = CELL_SIZE * UNIT_SCALE;
+
+
+
+
+
+  let grid: GridCell[][] = [];
+  let shopOpen = false;
+  let shopItems: ShopItem[] = [];
+  let selectedCell: { x: number; y: number } | null = null;
+  let waveState: WaveState | null = null;
+  let waveInterval: number | null = null;
+
+
+  const spriteMap: Record<string, string> = {
+    EMPTY: "/sprites/Map/iron.jpg",
+    WALL: "/sprites/Posables/wall.JPG",
+    MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
+    SPIKETRAP: "/sprites/Posables/mine.png",
+    ENTRANCE: "/sprites/Posables/entrance.jpg",
+    OLDTECH: "/sprites/Posables/oldTech.jpg",
+    SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
+  };
+
+  const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
+  const CLOCK = 100;
+
+  async function fetchGlobal() {
+    try {
+      const res = await fetch(`${BASE_URL}/Global`);
+      const global = await res.json();
+      GRID_LENGTH = global[0];
+      GRID_WIDTH = global[1];
+      CASE_HEIGHT = global[2];
+      CASE_WIDTH = global[3];
+
+      // Calculate CELL_SIZE dynamically
+      const sizeByWidth = Math.floor(MAX_GRID_PIXEL_SIZE / GRID_WIDTH);
+      const sizeByHeight = Math.floor(MAX_GRID_PIXEL_SIZE / GRID_LENGTH);
+      CELL_SIZE = Math.min(sizeByWidth, sizeByHeight);
+    } catch (err) {
+      console.error("Failed to fetch global:", err);
+    }
   }
+
+  async function fetchGrid() {
+    try {
+      const res = await fetch(`${BASE_URL}/grid`);
+      grid = await res.json();
+    } catch (err) {
+      console.error("Failed to fetch grid:", err);
+    }
+  }
+
+  async function handleCellClick(cell: GridCell) {
+    selectedCell = cell;
+    shopOpen = true;
+
+    const res = await fetch(`${BASE_URL}/shop/${cell.x}/${cell.y}`);
+    shopItems = await res.json();
+  }
+
+  async function buy(item: ShopItem) {
+    if (!selectedCell) return;
+
+    await fetch(`${BASE_URL}/shop/buy`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        x: selectedCell.x,
+        y: selectedCell.y,
+        type: item.id
+      })
+    });
+
+    shopOpen = false;
+    selectedCell = null;
+
+    await fetchGrid();
+  }
+
+  async function reset() {
+    await fetch(`${BASE_URL}/reset`, {
+      method: "POST",
+    });
+
+    await fetchGrid();
+  }
+
+  async function fetchWaveState() {
+    try {
+      const res = await fetch(`${BASE_URL}/wave/state`);
+      waveState = await res.json();
+    } catch (err) {
+      console.error("Failed to fetch wave state:", err);
+    }
+  }
+
+  async function startWave() {
+    await fetch(`${BASE_URL}/wave/start`, {
+      method: "POST"
+    });
+
+    await fetchWaveState();
+  }
+
+  import { onDestroy } from "svelte";
+
+  onDestroy(() => {
+    if (waveInterval) clearInterval(waveInterval);
+  });
+
+  async function fetchUnits() {
+    const [heroesRes, monstersRes] = await Promise.all([
+      fetch(`${BASE_URL}/heroes`),
+      fetch(`${BASE_URL}/monsters`)
+    ]);
+
+    heroes = await heroesRes.json();
+    monsters = await monstersRes.json();
+  }
+
+  async function updateGame() {
+    await fetch(`${BASE_URL}/updateGame`, {
+      method: "POST"
+    });
+  }
+  
+
+
+  onMount(async () => {
+    await fetchGlobal();
+    await fetchGrid();
+    await fetchWaveState();
+    await fetchUnits();
+
+    waveInterval = window.setInterval(async () => {
+      await updateGame();
+      await fetchGrid();
+      await fetchWaveState();
+      await fetchUnits();
+    }, CLOCK);
+  });
+
+
+
 </script>
 
 <style>
@@ -31,67 +204,194 @@
 
   .game-box {
     position: relative;
-    padding: 1.5rem;
-    background: linear-gradient(180deg, rgba(20, 10, 40, 0.95), rgba(10, 5, 25, 0.95));
+    background: linear-gradient(180deg, rgba(20,10,40,0.95), rgba(10,5,25,0.95));
     border-radius: 14px;
-    box-shadow:
-      0 0 25px rgba(127, 90, 240, 0.4),
-      inset 0 0 30px rgba(45, 226, 230, 0.1);
-    border: 1px solid rgba(127, 90, 240, 0.4);
+    padding: 1rem;
+    box-shadow: 0 0 25px rgba(127,90,240,0.4), inset 0 0 30px rgba(45,226,230,0.1);
+    border: 1px solid rgba(127,90,240,0.4);
   }
 
-  .game-box::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 16px;
-    background: linear-gradient(120deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
-    opacity: 0.4;
-    z-index: -1;
-    filter: blur(14px);
+  .cell-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: block;
+    width: var(--cell-size);
+    height: var(--cell-size);
   }
 
-  .grid {
+  .cell-img {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .shop {
+    background: linear-gradient(180deg, #140a28, #090313);
+    padding: 1.5rem;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 0 30px rgba(45,226,230,0.4);
+  }
+
+  .shop h2 { margin-bottom: 1rem; color: var(--neon-cyan); }
+  .shop-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: rgba(45,226,230,0.1);
+    border: 1px solid rgba(45,226,230,0.3);
+    cursor: pointer;
+  }
+  .shop-item:hover { background: rgba(45,226,230,0.25); }
+  .price { align-self: flex-end; color: var(--neon-pink); }
+  .cancel { margin-top: 1rem; width: 100%; }
+
+  .grid-wrapper {
+  position: relative;
+}
+
+.grid {
     display: grid;
     grid-template-columns: repeat(var(--grid-width), var(--cell-size));
     grid-template-rows: repeat(var(--grid-length), var(--cell-size));
     gap: 1px;
-    background: rgba(127, 90, 240, 0.3);
-    padding: 1px;
+    z-index: 1;
   }
 
-  .cell {
-    appearance: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    background: rgba(5, 1, 13, 0.9);
-    cursor: pointer;
+  .units-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .unit {
+    position: absolute;
+    width: var(--unit-size);
+    height: var(--unit-size);
+    image-rendering: pixelated;
   }
 
 
-  .cell:hover {
-    background: rgba(45, 226, 230, 0.25);
-    box-shadow: inset 0 0 6px rgba(45, 226, 230, 0.6);
-  }
+
 </style>
 
 <div class="container">
   <div class="game-box">
-    <div class="grid" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
-      {#each grid as row}
-        {#each row as cell}
-          <button
-          type="button"
-          class="cell"
-          on:click={() => handleCellClick(cell)}
-          title={`(${cell.y}, ${cell.x})`}
-        ></button>
-
+    <div class="grid-wrapper" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
+      <div
+        class="grid"
+        
+      >
+        {#each grid as row}
+          {#each row as cell}
+            <button
+              class="cell-btn"
+              on:click={() => handleCellClick(cell)}
+              title={`(${cell.x}, ${cell.y})`}
+              type="button"
+            >
+              <img
+                class="cell-img"
+                src={spriteMap[cell.type] || spriteMap.EMPTY}
+                alt={cell.type}
+              />
+            </button>
+          {/each}
         {/each}
-      {/each}
+      </div>
+
+      <div class="units-layer">
+        {#each heroes as hero}
+          <img
+            class="unit"
+            src={unitSpriteMap[hero.type]}
+            style="
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {hero.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {hero.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
+            "
+            alt={hero.type}
+          />
+        {/each}
+
+        {#each monsters as monster}
+          <img
+            class="unit"
+            src={unitSpriteMap[monster.type]}
+            style="
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {monster.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {monster.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
+            "
+            alt={monster.type}
+          />
+        {/each}
+      </div>
+
     </div>
-  
-  <button on:click={()=>goto("/menu")}>Go back to Menu </button>
+
+    <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
+  {#if waveState}
+    <div>
+        <strong>Wave:</strong> {waveState.currentWave + 1}
+          {#if waveState.inBattle}
+            <span style="color: red; margin-left: 0.5rem;">⚔ In Battle</span>
+          {:else}
+            <span style="color: lime; margin-left: 0.5rem;">🛠 Build Phase</span>
+          {/if}
+        </div>
+
+        <button
+          on:click={startWave}
+          disabled={waveState.inBattle}
+        >
+          Start Wave
+        </button>
+      {/if}
+    </div>
+
+
+    {#if shopOpen}
+      <div 
+        class="overlay" 
+        on:click={() => shopOpen = false}
+        on:keydown={(e) => e.key === 'Escape' && (shopOpen = false)}
+        role="button"
+        tabindex="0"
+      >
+        <div class="shop" on:click|stopPropagation on:keydown|stopPropagation role="dialog" aria-labelledby="shop-title" tabindex="-1">
+          <h2 id="shop-title">Shop</h2>
+          {#each shopItems as item}
+            <button class="shop-item" on:click={() => buy(item)} type="button">
+              <strong>{item.name}</strong>
+              <span>Lvl {item.level}/{item.maxLevel}</span>
+              <span class="price">{item.price} 💰</span>
+            </button>
+          {/each}
+          <button class="cancel" on:click={() => shopOpen = false} type="button">Cancel</button>
+        </div>
+      </div>
+    {/if}
+
+    <button on:click={() => goto("/menu")} style="margin-top:1rem;">Go back to Menu</button>
+    <button on:click={() => reset()} style="margin-top:1rem;">Reset Game</button>
   </div>
 </div>

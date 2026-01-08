@@ -1,25 +1,139 @@
 package dungeon_manager.back;
-import org.apache.catalina.*;
-import org.springframework.http.*;
+
+import dungeon_manager.back.dto.*;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.gameFactory.GameFactory;
+import dungeon_manager.gameFactory.GameFactoryLevel1;
+import org.springframework.http.HttpStatus;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
 
-    @GetMapping("/testGet")
-    public String testGet() {
-        return "Coucou";
+    private Game game;
+
+    public GameController() {
+        GameFactory gameFactory = new GameFactoryLevel1();
+        game = gameFactory.createGame();
     }
 
-    @PostMapping("/testPost")
-    public String testPost(@RequestBody String req) {
-        if (req.equals("Tada !")){
-            return "Wow !";
-        }
-        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+    // Return global info
+    @GetMapping("/Global")
+    public int[] getGlobal() {
+        return new int[]{Global.mapNblines, Global.mapNbCol, Global.CaseHeight, Global.CaseWidth};
     }
+
+    // Return current grid from game
+    @GetMapping("/grid")
+    public GridCellDTO[][] getGrid() {
+        int rows = Global.mapNblines;
+        int cols = Global.mapNbCol;
+
+        GridCellDTO[][] grid = new GridCellDTO[rows][cols];
+
+        for (int x = 0; x < rows; x++) {
+            for (int y = 0; y < cols; y++) {
+                Posable pos = game.getMap().getCase(x, y).getPos();
+                String type = "";
+                if (pos instanceof Objective) {
+                    type = ((Objective) pos).getType().toUpperCase();
+                }else{
+                    type = (pos == null) ? "EMPTY" : pos.getClass().getSimpleName().toUpperCase();
+                }
+                grid[x][y] = new GridCellDTO(x, y, type);
+            }
+        }
+
+        return grid;
+    }
+
+    // Return shop for a cell
+    @GetMapping("/shop/{x}/{y}")
+    public List<PosableDTO> getShop(@PathVariable int x, @PathVariable int y) {
+        return game.getShoppy(x, y).stream()
+                .map(p -> new PosableDTO(
+                        p.getClass().getSimpleName(),
+                        p.getName(),
+                        p.getValue(),
+                        p.getLevel(),
+                        p.getMaxLevel()
+                ))
+                .toList();
+    }
+
+    // Buy item from shop
+    @PostMapping("/shop/buy")
+    public void buy(@RequestBody BuyRequest req) {
+        Posable prototype = game.getShoppy(req.x(), req.y())
+                .stream()
+                .filter(p -> p.getClass().getSimpleName().equals(req.type()))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Invalid posable type"
+                ));
+
+        game.Purchase(req.x(), req.y(), prototype);
+    }
+
+    @PostMapping("/reset")
+    public void reset() {
+        GameFactory gameFactory = new GameFactoryLevel1();
+        game = gameFactory.createGame();
+    }
+
+    @GetMapping("/wave/state")
+    public WaveStateDTO getWaveState() {
+        return new WaveStateDTO(
+                game.isInBattle(),
+                game.isInWaves(),
+                game.getNumWaves()
+        );
+    }
+
+    @PostMapping("/wave/start")
+    public void startWave() {
+        game.goToWave();
+    }
+
+    @GetMapping("/heroes")
+    public List<UnitDTO> getHeroes() {
+        return game.getHeroes().stream()
+                .map(hero -> {
+                    int[] cell = hero.getPosition();
+                    return new UnitDTO(
+                            cell[0],
+                            cell[1],
+                            hero.getClass().getSimpleName().toUpperCase()
+                    );
+                })
+                .toList();
+    }
+
+    @GetMapping("/monsters")
+    public List<UnitDTO> getMonsters() {
+        return game.getMonsters().stream()
+                .map(monster -> {
+                    int[] cell = monster.getPosition();
+                    return new UnitDTO(
+                            cell[0],
+                            cell[1],
+                            monster.getClass().getSimpleName().toUpperCase()
+                    );
+                })
+                .toList();
+    }
+
+    @PostMapping("/updateGame")
+    public void updateGame() {
+        game.update();
+    }
+
+
 }
