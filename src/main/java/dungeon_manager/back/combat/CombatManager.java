@@ -264,9 +264,11 @@ public class CombatManager {
     public ArrayList<Hero> all_hero_in_range(int[] pos, int range) {
         ArrayList<Hero> heros = new ArrayList<>();
         for (Hero hero : heroes) {
-            int[] hero_pos = hero.getPosition();
-            if((Math.sqrt(Math.pow(pos[0] - hero_pos[0],2) + Math.pow(pos[1] - hero_pos[1],2)) < range)){
-                heros.add(hero);
+            if(hero.getHealth()>0){
+                int[] hero_pos = hero.getPosition();
+                if((Math.sqrt(Math.pow(pos[0] - hero_pos[0],2) + Math.pow(pos[1] - hero_pos[1],2)) < range)){
+                    heros.add(hero);
+                }
             }
         }
         return heros;
@@ -275,9 +277,11 @@ public class CombatManager {
     public ArrayList<Monster> all_monster_in_range(int[] pos, int range) {
         ArrayList<Monster> monsters = new ArrayList<>();
         for (Monster monster : monsters) {
-            int[] monster_pos = monster.getPosition();
-            if((Math.sqrt(Math.pow(pos[0] - monster_pos[0],2) + Math.pow(pos[1] - monster_pos[1],2)) < range)){
-                monsters.add(monster);
+            if(monster.getHealth() > 0){
+                int[] monster_pos = monster.getPosition();
+                if((Math.sqrt(Math.pow(pos[0] - monster_pos[0],2) + Math.pow(pos[1] - monster_pos[1],2)) < range)){
+                    monsters.add(monster);
+                }
             }
         }
         return monsters;
@@ -349,7 +353,7 @@ public void affect_all(){
     for(Monster monster : monsters) {
         if(!monster.isInCombat()){
             Hero hero = this.to_fight(monster);
-            if(monster != null) {
+            if(hero != null) {
                 this.affect(monster, hero);
             }
         }
