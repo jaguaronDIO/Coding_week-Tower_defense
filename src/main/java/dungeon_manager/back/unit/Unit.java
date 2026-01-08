@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.unit;
+package dungeon_manager.back.unit;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public abstract class Unit {
 

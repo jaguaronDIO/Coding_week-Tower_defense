@@ -1,10 +1,10 @@
-package test.main.java.dungeon_manager.shop;
+package test.dungeon_manager.shop;
 
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.shop.Shop;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.shop.Shop;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

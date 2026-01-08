@@ -1,9 +1,9 @@
-package main.java.dungeon_manager.back;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.turret.Turret;
+package dungeon_manager.back;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.turret.Turret;
 
-import main.java.dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Posable;
 
 public class Case {
     private Posable pos;

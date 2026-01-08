@@ -1,6 +1,6 @@
-package main.java.dungeon_manager.back.posable;
+package dungeon_manager.back.posable;
 
-import main.java.dungeon_manager.front.Drawer;
+import dungeon_manager.front.Drawer;
 
 public abstract class Posable {
 

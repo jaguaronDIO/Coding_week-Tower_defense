@@ -1,7 +1,7 @@
-package main.java.dungeon_manager.back.shop;
+package dungeon_manager.back.shop;
 
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.posable.Posable;
 
 
 import java.util.ArrayList;
