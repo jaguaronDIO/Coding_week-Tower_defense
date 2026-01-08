@@ -1,17 +1,27 @@
 package dungeon_manager.back.posable.spawner;
 
+import dungeon_manager.back.unit.Monster.Monster;
+import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.front.Drawer;
 
 public class SbireSpawner extends Spawner {
 
     public SbireSpawner(int level) {
         super(level);
+        this.position = new int[]{0,0};
+        this.monster = new Sbire("Sbire",this.position);
         this.maxMonster = 5;
         this.currentMonster = 0;
         this.spawnCooldown = 20;
         this.currentSpawnCooldown = 20;
         super.value = 20;
 
+    }
+
+    @Override
+    public void setPosition(int[] position) {
+        this.position = position;
+        this.monster.setOriginalPosition(position);
     }
 
     @Override
@@ -29,7 +39,9 @@ public class SbireSpawner extends Spawner {
     }
 
     @Override
-    public void accept(Drawer drawer){} //TODO
+    public void accept(Drawer drawer){
+        drawer.drawSpawner(this, this.getPosition()[0] ,this.getPosition()[1]);
+    }
 
     @Override
     public String getName() {

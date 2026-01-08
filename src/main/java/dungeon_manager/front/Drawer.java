@@ -7,6 +7,7 @@ import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.unit.Hero.Corpo;
@@ -97,6 +98,15 @@ public class Drawer implements DrawerVisitor{
             }
         }
     }
+    @Override
+    public void drawSpawner(Spawner spawner, int i, int j){
+        for (int k=0; k<5; k=k+1) {
+            for (int l=0; l<5; l=l+1) {
+                s.setCharacter(i+k, j+l, new TextCharacter('o'));
+            }
+        }
+    }
+
 
     @Override
     public void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j) {
@@ -137,6 +147,7 @@ public class Drawer implements DrawerVisitor{
     public void drawSbire(Sbire sbire, int i, int j){
         s.setCharacter(j, i, new TextCharacter('S'));
     }
+
 
     /*
     @Override
