@@ -1,6 +1,7 @@
 package dungeon_manager.back;
 
 import dungeon_manager.back.dto.BuyRequest;
+import dungeon_manager.back.dto.GridCellDTO;
 import dungeon_manager.back.dto.PosableDTO;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.gameFactory.GameFactory;
@@ -18,18 +19,11 @@ import java.util.Map;
 @CrossOrigin(origins = "http://localhost:5173")
 public class GameController {
     private Game game;
-    private final String[][] grid = new String[Global.mapNblines][Global.mapNbCol]; // null, "WALL", "TURRET", etc.
-
 
     public GameController() {
         // Initialize grid with nulls
         GameFactory gameFactory = new GameFactoryLevel1();
         game = gameFactory.createGame();
-        for (int y = 0; y < Global.mapNblines; y++) {
-            for (int x = 0; x < Global.mapNbCol; x++) {
-                grid[y][x] = null;
-            }
-        }
     }
 
     @GetMapping("/Global")
@@ -38,34 +32,27 @@ public class GameController {
     }
 
     @GetMapping("/grid")
-    public String[][] getGrid() {
-        return grid; // Spring auto-converts 2D array to JSON
-    }
+    public GridCellDTO[][] getGrid() {
 
-    // Place an element on the grid
-    @PostMapping("/grid/place")
-    public Map<String, Object> placeCell(@RequestBody Map<String, Object> body) {
-        try {
-            int x = (Integer) body.get("x");
-            int y = (Integer) body.get("y");
-            String type = (String) body.get("type"); // "WALL", "TURRET", "TRAP"
+        int rows = Global.mapNblines;
+        int cols = Global.mapNbCol;
 
-            if (x < 0 || x >= Global.mapNbCol || y < 0 || y >= Global.mapNblines) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid coordinates");
+        GridCellDTO[][] grid = new GridCellDTO[rows][cols];
+
+        for (int y = 0; y < rows; y++) {
+            for (int x = 0; x < cols; x++) {
+
+                Posable pos = game.getMap().getCase(y, x).getPos();
+
+                String type = (pos == null)
+                        ? "EMPTY"
+                        : pos.getClass().getSimpleName().toUpperCase();
+
+                grid[y][x] = new GridCellDTO(x, y, type);
             }
-
-            grid[y][x] = type;
-
-            Map<String, Object> response = new HashMap<>();
-            response.put("x", x);
-            response.put("y", y);
-            response.put("type", type);
-            response.put("success", true);
-            return response;
-
-        } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid request body");
         }
+
+        return grid;
     }
 
     @GetMapping("/shop/{x}/{y}")

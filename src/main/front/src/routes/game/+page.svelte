@@ -32,9 +32,14 @@
 };
 
 
-  let grid = Array.from({ length: GRID_LENGTH }, (_, y) =>
-    Array.from({ length: GRID_WIDTH }, (_, x) => null)
-  );
+  type GridCell = {
+  x: number;
+  y: number;
+  type: string; // "EMPTY", "WALL", ...
+};
+
+let grid: GridCell[][] = [];
+
 
 
 
@@ -50,18 +55,18 @@
 
 
   let shopOpen = false;
-let shopItems: ShopItem[] = [];
-let selectedCell: { x: number; y: number } | null = null;
+  let shopItems: ShopItem[] = [];
+  let selectedCell: { x: number; y: number } | null = null;
 
-async function handleCellClick(cell: { x: number; y: number }) {
-  selectedCell = cell;
-  shopOpen = true;
+  async function handleCellClick(cell: { x: number; y: number }) {
+    selectedCell = cell;
+    shopOpen = true;
 
-  const res = await fetch(
-    `${BASE_URL}/shop/${cell.x}/${cell.y}`
-  );
-  shopItems = await res.json();
-}
+    const res = await fetch(
+      `${BASE_URL}/shop/${cell.x}/${cell.y}`
+    );
+    shopItems = await res.json();
+  }
 
 
   async function buy(item: ShopItem) {
@@ -96,10 +101,11 @@ async function handleCellClick(cell: { x: number; y: number }) {
   .game-box { position: relative; padding: 1.5rem; background: linear-gradient(180deg, rgba(20,10,40,0.95), rgba(10,5,25,0.95)); border-radius: 14px; box-shadow: 0 0 25px rgba(127,90,240,0.4), inset 0 0 30px rgba(45,226,230,0.1); border: 1px solid rgba(127,90,240,0.4); }
   .grid { display: grid; grid-template-columns: repeat(var(--grid-width), var(--cell-size)); grid-template-rows: repeat(var(--grid-length), var(--cell-size)); gap: 1px; background: rgba(127,90,240,0.3); padding: 1px; }
   .cell { width: var(--cell-size); height: var(--cell-size); border: none; padding: 0; margin: 0; cursor: pointer; }
-  .cell.empty { background: rgba(5,1,13,0.9); }
+  .cell.EMPTY { background: rgba(5,1,13,0.9); }
   .cell.WALL { background: #ff2f2f; }
   .cell.TURRET { background: #2f8fff; }
   .cell.TRAP { background: #ffd700; }
+
   .overlay {
     position: fixed;
     inset: 0;
@@ -153,16 +159,16 @@ async function handleCellClick(cell: { x: number; y: number }) {
 <div class="container">
   <div class="game-box">
     <div class="grid" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
-      {#each grid as row, y}
-        {#each row as cell, x}
-          <button
-            type="button"
-            class="cell {cell || 'empty'}"
-            on:click={() => handleCellClick({ x, y })}
-            title={`(${y}, ${x})`}
-          ></button>
+      {#each grid as row}
+        {#each row as cell}
+          <button>
+            class="cell {cell.type}"
+            on:click={() => handleCellClick(cell)}
+            title={`(${cell.y}, ${cell.x})`}
+          </button>
         {/each}
       {/each}
+
     </div>
 
     {#if shopOpen}
