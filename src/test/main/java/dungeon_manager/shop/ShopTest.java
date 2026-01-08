@@ -20,24 +20,17 @@ class ShopTest {
     Wall E;
     SpikeTrap spikeTrap;
     Shop shop;
-    ArrayList<Posable> Turrets, Walls, Traps;
-    HashMap<String, ArrayList<Posable>> shopItems;
+    Posable[] shopItems;
 
     @BeforeEach
     void setUp() {
         mgt = new MachineGunTurret(1);
         E = new Wall();
         spikeTrap = new SpikeTrap(1);
-        shopItems = new HashMap<>();
-        Turrets = new ArrayList<>();
-        Turrets.add(mgt);
-        shopItems.put("Turrets", Turrets);
-        Traps = new ArrayList<>();
-        Traps.add(spikeTrap);
-        shopItems.put("Traps", Traps);
-        Walls = new ArrayList<>();
-        Walls.add(E);
-        shopItems.put("Walls", Walls);
+        shopItems = new Posable[3];
+        shopItems[0] = E;
+        shopItems[1] = spikeTrap;
+        shopItems[2] = mgt;
         shop = new Shop(100, shopItems);
     }
 
@@ -65,13 +58,12 @@ class ShopTest {
     @Test
     @DisplayName("Should change the available Items")
     void setShop() {
-        HashMap<String, ArrayList<Posable>> shopItems = new HashMap<>();
-        ArrayList<Posable> Walls = new ArrayList<>();
-        Walls.add(E);
-        shopItems.put("Walls", Walls);
+        ArrayList<Posable> shopItems = new ArrayList<Posable>();
+        shopItems.add(E);
         shop.setShop(shopItems);
-        assertEquals(Walls, shop.getShop().get("Walls"), "Shop should contain walls");
-        assertEquals(1, shop.getShop().size(), "Shop should not contain turrets");
+        assertTrue(shop.getShop().contains(E), "Shop should contain Walls");
+        assertEquals(1, shop.getShop().size(), "Shop should only contain Walls");
+        assertEquals(1,shop.getCaseShop(0,0).size(), "The Shop Linked to a Case should contain maximum as much items as the global shop");
     }
 
     @Test
@@ -82,16 +74,4 @@ class ShopTest {
     }
 
 
-    @Test
-    void getCaseShop() {
-        ArrayList<Posable> Expected = new ArrayList<>();
-        assertEquals(Expected, shop.getCaseShop(mgt), "Case shop should be empty");
-        assertEquals(Expected, shop.getCaseShop(spikeTrap), "Case shop should be empty");
-        Expected.addAll(Turrets);
-        assertEquals(Expected, shop.getCaseShop(E), "Case shop should contain machinegun turrets");
-        Expected.clear();
-        Expected.addAll(Walls);
-        Expected.addAll(Traps);
-        assertEquals(Expected, shop.getCaseShop(), "Case shop should contain walls and spike trap");
-    }
 }

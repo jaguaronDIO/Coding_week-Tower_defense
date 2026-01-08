@@ -6,6 +6,7 @@ import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
+import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.shop.Shop;
 import main.java.dungeon_manager.back.unit.Hero;
 
@@ -39,6 +40,7 @@ public class Game {
     private int level;
     private boolean win;
     private boolean inWaves;
+    private boolean[][][] right;
 
     public Game() {
         this.PV = 20; //TODO reflechir si on le garde comme ca
@@ -57,17 +59,12 @@ public class Game {
         MachineGunTurret mgt = new MachineGunTurret(1);
         Wall E = new Wall();
         SpikeTrap spikeTrap = new SpikeTrap(1);
-        HashMap<String, ArrayList<Posable>> shopItems = new HashMap<>();
-        ArrayList<Posable> Turrets = new ArrayList<>();
-        Turrets.add(mgt);
-        shopItems.put("Turrets", Turrets);
-        ArrayList<Posable> Traps = new ArrayList<>();
-        Traps.add(spikeTrap);
-        shopItems.put("Traps", Traps);
-        ArrayList<Posable> Walls = new ArrayList<>();
-        Walls.add(E);
-        shopItems.put("Walls", Walls);
+        Posable[] shopItems = new Posable[3];
+        shopItems[0] = E;
+        shopItems[1] = spikeTrap;
+        shopItems[2] = mgt;
         shop = new Shop(100, shopItems);
+        this.right = shop.getCaseAccess();
     }
 
     /* --------------------- getter et setter ------------------------------*/
@@ -90,6 +87,11 @@ public class Game {
 
     public Shop getShop() {
         return shop;
+    }
+
+    public void setFirstShop(Shop shop) {
+        this.shop = shop;
+        this.right =  shop.getCaseAccess();
     }
 
     public void setShop(Shop shop) {
@@ -180,6 +182,7 @@ public class Game {
         return this.waves.get(this.numWaves).getHeros();
     }
 
+
     /* ----------------------gestion des heros -------------------------- */
 
     //TODO gestion des heros (mort)
@@ -237,6 +240,14 @@ public class Game {
                 this.shop.buy(posable.getValue());
                 combatManager.add(posable);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
+                if(posable instanceof Wall){
+                    ArrayList<Posable> buyable = new ArrayList<>(this.shop.getShop());
+                    buyable.removeIf(pos -> !(pos instanceof Turret));
+                    this.shop.setCaseAccess(x,y,buyable,right[x][y]);
+                } else {
+                    this.shop.setCaseAccessNone(x,y);
+                }
+
             }
         }
     }
@@ -249,6 +260,11 @@ public class Game {
             this.clean();
             this.combatManager.clean();
             this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
+            ArrayList<Posable> buyable = new ArrayList<>(this.shop.getShop());
+            if(this.map.getCase(x,y).getPos() instanceof Wall){
+                buyable.removeIf(pos -> !(pos instanceof Turret));
+            }
+            this.shop.setCaseAccess(x,y,buyable,right[x][y]);
         }
     }
 
