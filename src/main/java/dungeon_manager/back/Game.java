@@ -251,8 +251,14 @@ public class Game {
         }
         ArrayList<Monster> monsters = new ArrayList<>(this.monsters);
         for(Monster monster : monsters) {
-            if(monster == null || monster.getHealth() <= 0){
+            if(monster == null){
+                this.monsters.remove(null);
+            }
+            else if (monster.getHealth() <= 0){
+                int[] matricule = monster.getMatricule();
                 this.monsters.remove(monster);
+                Spawner s = (Spawner) (this.map.getCase(matricule[0],matricule[1]).getPos());
+                s.decreaseCurrentMonster();
             } else if(monster_to_kill.contains(monster.getMatricule())){
                 monster.setHealth(0);
                 this.monsters.remove(monster);
@@ -312,9 +318,6 @@ public class Game {
     }
 
     public void update() {
-        if(!monsters.isEmpty()){
-            System.out.println("Health :" + monsters.get(0).getHealth() + "; Cooldown :" + monsters.get(0).getCurrentAtkCooldown() + "inCmbt :" + monsters.get(0).isInCombat());
-        }
         this.spawn();
         this.updateWaveTimer();
         this.movementManager.move_monster(this.monsters);

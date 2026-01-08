@@ -11,7 +11,7 @@ public class Corpo extends Hero {
 
     public Corpo(String type, int[] position) {
         super(type, position);
-        super.damage = 2;
+        super.damage = 20;
         super.health = 100;
         super.damageToBase = 1;
         super.depCooldown = 3;
