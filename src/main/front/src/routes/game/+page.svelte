@@ -22,10 +22,20 @@
     type: string;
   };
 
+  type WaveState = {
+  inBattle: boolean;
+  inWaves: boolean;
+  currentWave: number;
+};
+
+
   let grid: GridCell[][] = [];
   let shopOpen = false;
   let shopItems: ShopItem[] = [];
   let selectedCell: { x: number; y: number } | null = null;
+  let waveState: WaveState | null = null;
+  let waveInterval: number | null = null;
+
 
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
@@ -102,6 +112,41 @@
     await fetchGlobal();
     await fetchGrid();
   });
+
+  async function fetchWaveState() {
+    try {
+      const res = await fetch(`${BASE_URL}/wave/state`);
+      waveState = await res.json();
+    } catch (err) {
+      console.error("Failed to fetch wave state:", err);
+    }
+  }
+
+  async function startWave() {
+    await fetch(`${BASE_URL}/wave/start`, {
+      method: "POST"
+    });
+
+    await fetchWaveState();
+  }
+  
+  onMount(async () => {
+    await fetchGlobal();
+    await fetchGrid();
+    await fetchWaveState();
+
+    waveInterval = window.setInterval(async () => {
+      await fetchGrid();
+      await fetchWaveState();
+    }, 500);
+  });
+
+import { onDestroy } from "svelte";
+
+onDestroy(() => {
+  if (waveInterval) clearInterval(waveInterval);
+});
+
 </script>
 
 <style>
@@ -203,6 +248,27 @@
         {/each}
       {/each}
     </div>
+
+    <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
+  {#if waveState}
+    <div>
+        <strong>Wave:</strong> {waveState.currentWave + 1}
+          {#if waveState.inBattle}
+            <span style="color: red; margin-left: 0.5rem;">⚔ In Battle</span>
+          {:else}
+            <span style="color: lime; margin-left: 0.5rem;">🛠 Build Phase</span>
+          {/if}
+        </div>
+
+        <button
+          on:click={startWave}
+          disabled={waveState.inBattle}
+        >
+          Start Wave
+        </button>
+      {/if}
+    </div>
+
 
     {#if shopOpen}
       <div 

@@ -3,6 +3,7 @@ package dungeon_manager.back;
 import dungeon_manager.back.dto.BuyRequest;
 import dungeon_manager.back.dto.GridCellDTO;
 import dungeon_manager.back.dto.PosableDTO;
+import dungeon_manager.back.dto.WaveStateDTO;
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.gameFactory.GameFactory;
@@ -88,5 +89,21 @@ public class GameController {
         GameFactory gameFactory = new GameFactoryLevel1();
         game = gameFactory.createGame();
     }
+
+    @GetMapping("/wave/state")
+    public WaveStateDTO getWaveState() {
+        return new WaveStateDTO(
+                game.isInBattle(),
+                game.isInWaves(),
+                game.getNumWaves()
+        );
+    }
+
+    @PostMapping("/wave/start")
+    public void startWave() {
+        game.goToWave();
+    }
+
+
 
 }
