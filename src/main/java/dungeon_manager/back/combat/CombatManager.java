@@ -255,6 +255,12 @@ public class CombatManager {
         }
     }
 
+    public boolean in_range(Unit atk, Unit df) {
+        int[] pos = atk.getPosition();
+        int[] df_pos = df.getPosition();
+        return (Math.sqrt(Math.pow(pos[0] - df_pos[0],2)+Math.pow(pos[0] - df_pos[0],2))<atk.getRange());
+    }
+
     public ArrayList<Hero> all_hero_in_range(int[] pos, int range) {
         ArrayList<Hero> heros = new ArrayList<>();
         for (Hero hero : heroes) {
@@ -332,6 +338,22 @@ public void affect_all(){
                 }
             }
         }
+        for(Hero hero : heroes) {
+            if(!hero.isInCombat()){
+                Monster monster = this.to_fight(hero);
+                if(monster != null) {
+                    this.affect(monster,hero);
+                }
+            }
+        }
+    for(Monster monster : monsters) {
+        if(!monster.isInCombat()){
+            Hero hero = this.to_fight(monster);
+            if(monster != null) {
+                this.affect(monster, hero);
+            }
+        }
+    }
 }
 
 public void trap_all(){
@@ -351,6 +373,16 @@ public void proceed_battle(){
             if(shoot.turret.isActive() && !shoot.turret.isSold()){
                 shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
                 shoot.turret.affect(shoot.hero);
+            }
+        }
+        for(Fight fight : fights) {
+            if(fight.hero.getHealth() > 0 && fight.monster.getHealth() > 0) {
+                if(this.in_range(fight.monster,fight.hero)){
+                    fight.hero.setHealth(fight.hero.getHealth() - fight.monster.attack());
+                }
+                if(this.in_range(fight.hero,fight.monster)) {
+                    fight.monster.setHealth(fight.monster.getHealth() - fight.hero.attack());
+                }
             }
         }
         this.trap_all();

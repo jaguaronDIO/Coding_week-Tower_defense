@@ -307,6 +307,7 @@ public class Game {
             this.combatManager.proceed_battle();
             this.beHurt();
             this.combatManager.liberate();
+            this.combatManager.free();
             this.clean();
             this.movementManager.move(this.heroes);
         }

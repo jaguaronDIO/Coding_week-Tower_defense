@@ -10,6 +10,8 @@ public abstract class Unit {
     protected int damage;
     protected int depCooldown;
     protected int currentCooldown;
+    protected int atkCooldown;
+    protected int currentAtkCooldown;
     protected int range;
     protected int triggerRange;
     protected boolean inCombat;
@@ -18,6 +20,25 @@ public abstract class Unit {
         
         this.type = type;
         this.position = position;
+    }
+
+    public int getAtkCooldown() {
+        return atkCooldown;
+    }
+    public void setAtkCooldown(int atkCooldown) {
+        this.atkCooldown = atkCooldown;
+    }
+
+    public int getCurrentAtkCooldown() {
+        return currentAtkCooldown;
+    }
+
+    public void resetCurrentAtkCooldown() {
+        this.currentAtkCooldown = atkCooldown;
+    }
+
+    public void decreaseCurrentAtkCooldown() {
+        this.currentAtkCooldown--;
     }
 
     public int getTriggerRange() {
@@ -109,4 +130,15 @@ public abstract class Unit {
     public abstract Unit copy();
 
     public abstract void accept(Drawer drawer);
+
+    public int attack(){
+        if(this.currentAtkCooldown == 0){
+            this.resetCurrentAtkCooldown();
+            return this.damage;
+        } else {
+            this.decreaseCurrentAtkCooldown();
+            return 0;
+        }
+    }
+
 }

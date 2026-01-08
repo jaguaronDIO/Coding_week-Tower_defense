@@ -12,8 +12,12 @@ public class Sbire extends Monster {
         super.damage = 10;
         super.health = 40;
         super.depCooldown = 5;
-        super.range = 6;
-        super.triggerRange = 10;
+        super.currentCooldown = 5;
+        super.atkCooldown = 5;
+        super.currentAtkCooldown = 5;
+        super.range = 2;
+        super.triggerRange = 3;
+
     }
 
     @Override
