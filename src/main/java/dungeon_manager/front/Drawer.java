@@ -5,11 +5,11 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.unit.Corpo;
+import main.java.dungeon_manager.back.unit.Hero.Corpo;
+import main.java.dungeon_manager.back.unit.Monster.Sbire;
 
 import java.io.IOException;
 
@@ -130,6 +130,11 @@ public class Drawer implements DrawerVisitor{
             }
         }
 
+    }
+
+    @Override
+    public void drawSbire(Sbire sbire, int i, int j){
+        s.setCharacter(j, i, new TextCharacter('S'));
     }
 
     /*

@@ -2,7 +2,7 @@ package main.java.dungeon_manager.back.movement;
 
 import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.unit.Hero;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 
 import java.util.ArrayList;
 import java.util.List;

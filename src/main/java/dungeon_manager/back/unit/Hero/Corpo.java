@@ -1,7 +1,8 @@
-package main.java.dungeon_manager.back.unit;
+package main.java.dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
 import main.java.dungeon_manager.back.movement.ShortestPathStrategy;
+import main.java.dungeon_manager.back.unit.Unit;
 import main.java.dungeon_manager.front.Drawer;
 
 public class Corpo extends Hero {
@@ -19,7 +20,7 @@ public class Corpo extends Hero {
     }
 
     @Override
-    public Unit copy() {
+    public Corpo copy() {
         Corpo corpo = new Corpo(this.type, this.position);
         corpo.movements = new ArrayList<int[]>(this.movements.size());
         corpo.movements.addAll(this.movements);

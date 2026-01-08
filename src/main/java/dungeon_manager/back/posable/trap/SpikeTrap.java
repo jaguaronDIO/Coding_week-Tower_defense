@@ -17,6 +17,12 @@ public class SpikeTrap extends Trap{
     }
 
     @Override
+    public boolean walkable() {
+        return true;
+    }
+
+
+    @Override
     public int sell() {
         this.sold = true;
         return Math.toIntExact(Math.round(value*0.6));
@@ -39,6 +45,7 @@ public class SpikeTrap extends Trap{
         return this.value;
     }
 
+    @Override
     public SpikeTrap copy() {
         return new SpikeTrap(this.level);
     }

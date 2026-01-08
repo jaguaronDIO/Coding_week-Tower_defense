@@ -1,6 +1,7 @@
 package main.java.dungeon_manager.back.posable.trap;
 
 import main.java.dungeon_manager.back.posable.Posable;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 
 public abstract class Trap extends Posable {
 
@@ -27,6 +28,7 @@ public abstract class Trap extends Posable {
 
     public abstract int sell();
 
+    @Override
     public boolean walkable(){
         return true;
     }
@@ -34,13 +36,23 @@ public abstract class Trap extends Posable {
     public void resetCurrentCooldown(){
         this.currentCooldown = this.cooldown;
     }
-    public int act(){
+
+    public void decreaseCurrentCooldown(){
+        this.currentCooldown--;
+    }
+
+    public int attack(){
         if (currentCooldown == 0) {
             this.resetCurrentCooldown();
             return damage;
         } else {
-            this.currentCooldown -= 1;
+            this.decreaseCurrentCooldown();
             return 0;
         }
     }
+
+    @Override
+    public abstract Trap copy();
+
+    public void affect(Hero hero) {};
 }

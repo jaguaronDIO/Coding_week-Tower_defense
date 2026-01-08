@@ -1,11 +1,13 @@
 package main.java.dungeon_manager.back.combat;
 
+import main.java.dungeon_manager.back.Global;
+import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
 import main.java.dungeon_manager.back.posable.trap.Trap;
 import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.unit.Hero;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +35,14 @@ public class CombatManager {
         }
     }
 
+    public void initialiseCombatManager(Mappy  mappy){
+        for(int i = 0; i<Global.mapNblines;i++){
+            for(int j = 0; j<Global.mapNbCol;j++){
+                this.add(mappy.getCase(i,j).getPos());
+            }
+        }
+    }
+
     public void add(Hero hero) {
         heroes.add(hero);
     }
@@ -51,6 +61,7 @@ public class CombatManager {
     }
 
     public void add(Posable posable) {
+        if(posable == null || posable instanceof Objective) return;
         if (posable instanceof Turret) {
             add((Turret) posable);
         } else if (posable instanceof Trap) {
@@ -200,6 +211,8 @@ public class CombatManager {
         vacant_turrets.removeIf(Posable::isSold);
         heroes.remove(null);
         heroes.removeIf(hero -> hero.getHealth() <= 0);
+        traps.remove(null);
+        traps.removeIf(trap -> trap.isSold());
     }
 
     public void affect(Turret turret,Hero hero) {
@@ -210,12 +223,11 @@ public class CombatManager {
         }
     }
 
-    public ArrayList<Hero> all_in_range(Turret turret) {
+    public ArrayList<Hero> all_in_range(int[] pos, int range) {
         ArrayList<Hero> heros = new ArrayList<>();
-        int[] turret_pos = turret.getUnitPosition();
         for (Hero hero : heroes) {
             int[] hero_pos = hero.getPosition();
-            if(Math.sqrt((turret_pos[0] - hero_pos[0])^2 + (turret_pos[1] - hero_pos[1])^2) < turret.getRange()){
+            if(Math.sqrt((pos[0] - hero_pos[0])^2 + (pos[1] - hero_pos[1])^2) < range){
                 heros.add(hero);
             }
         }
@@ -224,7 +236,7 @@ public class CombatManager {
 
 
 public Hero to_shoot(Turret turret) {
-    ArrayList<Hero> heroes = this.all_in_range(turret);
+    ArrayList<Hero> heroes = this.all_in_range(Global.getCaseCenter(turret.getPosition()), turret.getRange());
     if(heroes.isEmpty()){
         return null;
     }
@@ -248,12 +260,27 @@ public void affect_all(){
         }
 }
 
+public void trap_all(){
+        for(Trap trap : traps) {
+            for(Hero hero : heroes) {
+                if(Global.getCaseFromHeroPos(hero.getPosition())[0] == trap.getPosition()[0] && Global.getCaseFromHeroPos(hero.getPosition())[1] == trap.getPosition()[1] ) {
+                    hero.setHealth(hero.getHealth() - trap.attack());
+                    trap.affect(hero);
+                }
+            }
+        }
+}
+
+
 public void proceed_battle(){
         for(Shoot shoot : battle) {
             if(shoot.turret.isActive() && !shoot.turret.isSold()){
                 shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
+                shoot.turret.affect(shoot.hero);
             }
         }
+        this.trap_all();
+
 }
 
 public int hurt_player(){
@@ -263,7 +290,7 @@ public int hurt_player(){
                 if(objective.getPosition()[0] == getCaseFromHeroPos(hero.getPosition())[0] && objective.getPosition()[1] == getCaseFromHeroPos(hero.getPosition())[1] ){
                     hero.setHealth(0);
                     hero.setValue(0);
-                    dmg++;
+                    dmg+= hero.get_damage_base();
                 }
             }
         }

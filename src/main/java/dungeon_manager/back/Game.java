@@ -4,16 +4,12 @@ import main.java.dungeon_manager.back.combat.CombatManager;
 import main.java.dungeon_manager.back.movement.MovementManager;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
 import main.java.dungeon_manager.back.posable.trap.Trap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.shop.Shop;
-import main.java.dungeon_manager.back.unit.Hero;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class Game {
     // chef d'orchestre

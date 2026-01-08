@@ -3,8 +3,8 @@ package test;
 import main.java.dungeon_manager.back.combat.CombatManager;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.unit.Corpo;
-import main.java.dungeon_manager.back.unit.Hero;
+import main.java.dungeon_manager.back.unit.Hero.Corpo;;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

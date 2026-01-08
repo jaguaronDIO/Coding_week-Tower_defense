@@ -4,20 +4,15 @@ import main.java.dungeon_manager.back.Game;
 import main.java.dungeon_manager.back.Global;
 import main.java.dungeon_manager.back.Mappy;
 import main.java.dungeon_manager.back.Waves;
-import main.java.dungeon_manager.back.posable.Objective;
 import main.java.dungeon_manager.back.posable.Posable;
 import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.trap.Trap;
 import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
 import main.java.dungeon_manager.back.posable.turret.Turret;
 import main.java.dungeon_manager.back.shop.Shop;
-import main.java.dungeon_manager.back.unit.Corpo;
-import main.java.dungeon_manager.back.unit.Hero;
+import main.java.dungeon_manager.back.unit.Hero.Corpo;
+import main.java.dungeon_manager.back.unit.Hero.Hero;
 
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.TreeMap;
 
 public class GameFactoryLevel1 implements GameFactory {
     private Mappy mappy;
@@ -33,7 +28,7 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setWaves(waves);
         game.setFirstShop(shop);
         game.setTimer(timers);
-        game.getCombatManager().setObjective(mappy.getOldTech()); //TODO faire proprement avec fonction approprié
+        game.getCombatManager().setObjective(mappy.getOldTech());
         return game;
     };
 
