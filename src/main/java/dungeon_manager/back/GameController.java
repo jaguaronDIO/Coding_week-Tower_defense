@@ -58,7 +58,7 @@ public class GameController {
     // Return shop for a cell
     @GetMapping("/shop/{x}/{y}")
     public List<PosableDTO> getShop(@PathVariable int x, @PathVariable int y) {
-        return game.getCaseShop(x, y).stream()
+        return game.getShoppy(x, y).stream()
                 .map(p -> new PosableDTO(
                         p.getClass().getSimpleName(),
                         p.getName(),
@@ -72,7 +72,7 @@ public class GameController {
     // Buy item from shop
     @PostMapping("/shop/buy")
     public void buy(@RequestBody BuyRequest req) {
-        Posable prototype = game.getCaseShop(req.x(), req.y())
+        Posable prototype = game.getShoppy(req.x(), req.y())
                 .stream()
                 .filter(p -> p.getClass().getSimpleName().equals(req.type()))
                 .findFirst()
