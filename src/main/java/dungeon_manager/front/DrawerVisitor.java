@@ -11,7 +11,9 @@ import dungeon_manager.back.unit.Monster.Sbire;
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
     void drawUser(int i, int j) throws Exception;
-    void drawMoney(int money, int x, int y, boolean accepted);
+    void drawUserMoney(int value);
+    void drawCosts(int money, int x, int y, boolean accepted);
+    void drawCategoryTitle(String title, int x, int y);
     void drawCorpo(Corpo corpo, int i, int j);
     void drawSbire(Sbire sbire, int i, int j);
     void drawWall(Wall wall, int i, int j);
@@ -20,6 +22,8 @@ public interface DrawerVisitor {
 
     void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j);
     void drawObjective(Objective objective, int i, int j);
+    void drawControls();
+        // void drawGame(Game game);
 
     // void drawGame(Game game);
 }

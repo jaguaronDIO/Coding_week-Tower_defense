@@ -1,6 +1,8 @@
 package dungeon_manager.back.unit.Monster;
 
 import java.util.ArrayList;
+
+import dungeon_manager.back.Global;
 import dungeon_manager.back.movement.ShortestPathStrategy;
 import dungeon_manager.back.unit.Unit;
 import dungeon_manager.front.Drawer;
@@ -27,6 +29,6 @@ public class Sbire extends Monster {
 
 
     public void accept(Drawer drawer) {
-        drawer.drawSbire(this, this.getPosition()[0] ,this.getPosition()[1]);
+        drawer.drawSbire(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft, this.getPosition()[0]*Global.CaseHeight + Global.minTop);
     }
 }

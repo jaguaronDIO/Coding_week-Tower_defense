@@ -53,6 +53,7 @@ public class Game {
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
         this.waves = new ArrayList<>();
+        this.monsters = new ArrayList<>();
         this.numWaves = 0;
         this.movementManager = new MovementManager();
         this.combatManager = new CombatManager();
@@ -159,6 +160,8 @@ public class Game {
         this.inBattle = inBattle;
     }
 
+    public ArrayList<Integer> getAllTimer() { return this.timer;}
+
     public int getCurentTimer() {
         return timer.get(0);
     }
@@ -214,6 +217,7 @@ public class Game {
             if(hero != null) {
                 heroes.add(hero);
                 combatManager.add(hero);
+                movementManager.setMovements(hero, this.map);
             }
 
         }
@@ -264,11 +268,12 @@ public class Game {
 
     // quand achat, fait construire par map le posable. Si renvoie vrai, alors dire a shop de modifier argent
     public void Purchase(int x, int y, Posable posable) {
-        if (this.shop.checkMoney(posable.value)) {
-            if (this.map.construct(x, y, posable.copy(), inBattle)) {
-                this.shop.buy(posable.getValue());
-                combatManager.add(posable);
-                posables.add(posable);
+        if (this.shop.checkMoney(posable.getValue())) {
+            Posable cp = posable.copy();
+            if (this.map.construct(x, y, cp, inBattle)) {
+                this.shop.buy(cp.getValue());
+                combatManager.add(cp);
+                posables.add(cp);
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
             }
         }
@@ -299,6 +304,7 @@ public class Game {
     }
 
     public void update() {
+
         this.spawn();
         this.updateWaveTimer();
         this.movementManager.move_monster(this.monsters);

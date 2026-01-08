@@ -357,10 +357,11 @@ public void affect_all(){
 }
 
 public void trap_all(){
-        for(Trap trap : traps) {
+    for(Trap trap : traps) {
+        int value = trap.attack();
             for(Hero hero : heroes) {
                 if(Global.getCaseFromHeroPos(hero.getPosition())[0] == trap.getPosition()[0] && Global.getCaseFromHeroPos(hero.getPosition())[1] == trap.getPosition()[1] ) {
-                    hero.setHealth(hero.getHealth() - trap.attack());
+                    hero.setHealth(hero.getHealth() - value);
                     trap.affect(hero);
                 }
             }

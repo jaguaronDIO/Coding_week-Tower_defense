@@ -39,7 +39,7 @@ public class Case {
                 }
                 this.pos = pos;
                 return true;
-            } else if ( pos instanceof Turret) {
+            } else if ( pos instanceof Turret && this.constructible && this.pos instanceof Wall) {
                 this.pos = pos;
                 return true;
             }
@@ -88,7 +88,9 @@ public class Case {
             int value = this.pos.sell();
             if (value > -1) {
                 if(this.pos instanceof Turret) {
-                    this.pos = new Wall();
+                    Wall E = new Wall();
+                    E.setPosition(new int[]{this.pos.getPosition()[0], this.pos.getPosition()[1]});
+                    this.pos = E;
                 } else {
                     this.pos = null;
                 }

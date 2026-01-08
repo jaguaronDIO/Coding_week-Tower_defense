@@ -103,7 +103,7 @@ public class Mappy {
     }
 
     public boolean construct(int x, int y,Posable pos, boolean inBattle){
-        pos.setPosition(new int[]{y*Global.CaseWidth + Global.minLeft,x*Global.CaseHeight + Global.minTop});
+        pos.setPosition(new int[]{x,y});
         if(mappy[x][y].construct(pos,inBattle)){
             if(this.isValid()){
                 return true;

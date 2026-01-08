@@ -1,5 +1,6 @@
 package dungeon_manager.back.posable.spawner;
 
+import dungeon_manager.back.Global;
 import dungeon_manager.back.unit.Monster.Monster;
 import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.front.Drawer;
@@ -40,7 +41,7 @@ public class SbireSpawner extends Spawner {
 
     @Override
     public void accept(Drawer drawer){
-        drawer.drawSpawner(this, this.getPosition()[0] ,this.getPosition()[1]);
+        drawer.drawSpawner(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft ,this.getPosition()[0]*Global.CaseHeight + Global.minTop);
     }
 
     @Override

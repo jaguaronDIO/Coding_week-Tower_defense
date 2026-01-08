@@ -34,11 +34,13 @@ public class Global {
     }
     public static int minLeft = 5;
     public static int minTop = 5;
-    public static int shopWidth = 50;
+    public static int shopWidth = 100;
     public static int playingZoneWidth = mapNbCol*CaseWidth;
     public static int playingZoneHeight = mapNblines*CaseHeight;
     public static int terminalWidth = playingZoneWidth + minLeft + shopWidth;
     public static int terminalHeight = playingZoneHeight + minTop*2;
     public static int espaceShop = 3;
     public static Class<?>[] posClasses = new Class<?>[]{Turret.class, Trap.class, Wall.class};
+    public static String Controls = "S: shop // Enter: buy // Backspace: sell // w: startLevel // Arrows: move // Escape: quit";
+
 }

@@ -4,10 +4,10 @@ import dungeon_manager.front.Drawer;
 
 public abstract class Posable {
 
-    public int value;
-    public int max_level;
-    public int level;
-    public int[] position;
+    protected int value;
+    protected int max_level;
+    protected int level;
+    protected int[] position;
     protected boolean sold;
 
 
