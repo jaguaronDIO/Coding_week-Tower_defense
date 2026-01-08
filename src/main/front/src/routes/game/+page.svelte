@@ -64,6 +64,7 @@
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
+  const CLOCK = 100;
 
   async function fetchGlobal() {
     try {
@@ -177,7 +178,7 @@
       await fetchGrid();
       await fetchWaveState();
       await fetchUnits();
-    }, 300);
+    }, CLOCK);
   });
 
   $: console.log("Heroes updated:", heroes);
