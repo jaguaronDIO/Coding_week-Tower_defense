@@ -1,8 +1,8 @@
-package main.java.dungeon_manager.back.movement;
+package dungeon_manager.back.movement;
 
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.Mappy;
+import dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
 import java.util.List;

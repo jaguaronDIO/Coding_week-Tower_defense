@@ -1,16 +1,16 @@
-package main.java.dungeon_manager.back.combat;
+package dungeon_manager.back.combat;
 
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.Trap;
-import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static main.java.dungeon_manager.back.Global.getCaseFromHeroPos;
+import static dungeon_manager.back.Global.getCaseFromHeroPos;
 
 public class CombatManager {
     private List<Turret> vacant_turrets;

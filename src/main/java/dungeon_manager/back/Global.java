@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
 public class Global {
     public static int mapNblines = 10;

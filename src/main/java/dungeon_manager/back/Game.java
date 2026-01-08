@@ -1,17 +1,15 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
-import main.java.dungeon_manager.back.combat.CombatManager;
-import main.java.dungeon_manager.back.movement.MovementManager;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.trap.Trap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.shop.Shop;
-import main.java.dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.combat.CombatManager;
+import dungeon_manager.back.movement.MovementManager;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.shop.Shop;
+import dungeon_manager.back.unit.Hero;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -149,7 +147,7 @@ public class Game {
     }
 
     public int getCurentTimer() {
-        return timer.getFirst();
+        return timer.get(0);
     }
 
     public void addTimer(int timer) {
@@ -193,13 +191,13 @@ public class Game {
         // on cree les heros par waves, en admettant que le timer est bon
         int nbHeroesCreate = this.getWaves().get(numWaves).getSpawn();
         for (int i = 0; i < nbHeroesCreate; i = i + 1) {
-            heroes.add(waves.get(numWaves).spawnHero(map.getEntrances().getFirst()));
+            heroes.add(waves.get(numWaves).spawnHero(map.getEntrances().get(0)));
         }
     }
 
     public void createHero() {
         if (this.waves.get(numWaves).getCooldown() == 0) {
-            Hero hero = waves.get(numWaves).spawnHero(map.getEntrances().getFirst());
+            Hero hero = waves.get(numWaves).spawnHero(map.getEntrances().get(0));
             if(hero != null) {
                 heroes.add(hero);
                 combatManager.add(hero);
@@ -295,9 +293,9 @@ public class Game {
         if (this.timer.isEmpty()) {
             this.win = true;
         } else {
-            this.timer.set(0, this.timer.getFirst() - 1);
-            if (this.timer.getFirst() <= 0) {
-                this.timer.removeFirst();
+            this.timer.set(0, this.timer.get(0) - 1);
+            if (this.timer.get(0) <= 0) {
+                this.timer.remove(0);
                 this.inBattle = true;
                 this.inWaves = true;
             }
@@ -346,25 +344,6 @@ public class Game {
             this.timer.set(0,0);
         }
     }
-
-    public ArrayList<Posable> getCaseShop(int x, int y) {
-        return this.shop.getCaseShop(x,y);
-    }
-
-    public ArrayList<Posable> getCaseShop(int x, int y, Class<Posable> type) {
-        ArrayList<Posable> caseShop = new ArrayList<>(this.shop.getCaseShop(x,y));
-        if(type.isInstance(Turret.class)) {
-            caseShop.removeIf(pos -> !(pos instanceof Turret));
-        } else if(type.isInstance(Wall.class)) {
-            caseShop.removeIf(pos -> !(pos instanceof Wall));
-        } else if(type.isInstance(Trap.class)) {
-            caseShop.removeIf(pos -> !(pos instanceof Trap));
-        }
-        return caseShop;
-    }
-
-
-
 
 
 }

@@ -1,15 +1,15 @@
-package main.java.dungeon_manager.front;
+package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.unit.Corpo;
 
 import java.io.IOException;
 

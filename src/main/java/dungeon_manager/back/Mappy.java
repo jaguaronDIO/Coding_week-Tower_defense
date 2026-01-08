@@ -1,7 +1,7 @@
-package main.java.dungeon_manager.back;
+package dungeon_manager.back;
 
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

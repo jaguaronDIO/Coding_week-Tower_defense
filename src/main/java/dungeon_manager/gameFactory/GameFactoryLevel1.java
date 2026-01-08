@@ -1,19 +1,19 @@
-package main.java.dungeon_manager.gameFactory;
+package dungeon_manager.gameFactory;
 
-import main.java.dungeon_manager.back.Game;
-import main.java.dungeon_manager.back.Global;
-import main.java.dungeon_manager.back.Mappy;
-import main.java.dungeon_manager.back.Waves;
-import main.java.dungeon_manager.back.posable.Objective;
-import main.java.dungeon_manager.back.posable.Posable;
-import main.java.dungeon_manager.back.posable.Wall;
-import main.java.dungeon_manager.back.posable.trap.SpikeTrap;
-import main.java.dungeon_manager.back.posable.trap.Trap;
-import main.java.dungeon_manager.back.posable.turret.MachineGunTurret;
-import main.java.dungeon_manager.back.posable.turret.Turret;
-import main.java.dungeon_manager.back.shop.Shop;
-import main.java.dungeon_manager.back.unit.Corpo;
-import main.java.dungeon_manager.back.unit.Hero;
+import dungeon_manager.back.Game;
+import dungeon_manager.back.Global;
+import dungeon_manager.back.Mappy;
+import dungeon_manager.back.Waves;
+import dungeon_manager.back.posable.Objective;
+import dungeon_manager.back.posable.Posable;
+import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.SpikeTrap;
+import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.Turret;
+import dungeon_manager.back.shop.Shop;
+import dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.unit.Hero;
 
 import java.util.ArrayList;
 import java.util.Map;

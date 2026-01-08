@@ -1,6 +1,6 @@
-package test.main.java.dungeon_manager.unit;
+package test.dungeon_manager.unit;
 
-import main.java.dungeon_manager.back.unit.Corpo;
+import dungeon_manager.back.unit.Corpo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;

@@ -1,8 +1,6 @@
-package main.java.dungeon_manager.bdd;
+package dungeon_manager.bdd;
 
 import java.sql.*;
-
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class Database {
     private Connection connection;
