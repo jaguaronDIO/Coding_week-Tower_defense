@@ -222,7 +222,7 @@ public class CombatManager {
             if(fight.hero.getHealth() <= 0 || fight.monster.getHealth() <= 0){
                 fight.hero.setInCombat(false);
                 fight.monster.setInCombat(false);
-                fights.remove(fight);
+                this.fights.remove(fight);
             }
         }
     }
@@ -380,9 +380,13 @@ public void proceed_battle(){
             if(fight.hero.getHealth() > 0 && fight.monster.getHealth() > 0) {
                 if(this.in_range(fight.monster,fight.hero)){
                     fight.hero.setHealth(fight.hero.getHealth() - fight.monster.attack());
+                } else {
+                    this.moveTo(fight.monster,fight.hero.getPosition());
                 }
                 if(this.in_range(fight.hero,fight.monster)) {
                     fight.monster.setHealth(fight.monster.getHealth() - fight.hero.attack());
+                } else {
+                    this.moveTo(fight.hero,fight.hero.getPosition());
                 }
             }
         }
@@ -406,9 +410,8 @@ public int hurt_player(){
         return dmg;
 }
 
-public void moveto(Unit unit, int[] dest) {
+public void moveTo(Unit unit, int[] dest) {
     int[] position = unit.getPosition();
-    if ((Math.sqrt(Math.pow(position[0] - dest[0], 2) + Math.pow(position[1] - dest[1], 2)) < unit.getRange())) {
         if(unit.getCurrentCooldown() == 0){
             if(position[0] < dest[0]){
                 position[0]++;
@@ -427,7 +430,6 @@ public void moveto(Unit unit, int[] dest) {
         }
 
         }
-    }
 
 }
 
