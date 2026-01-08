@@ -61,6 +61,7 @@
     SPIKETRAP: "/sprites/Posables/mine.png",
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
+    SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
