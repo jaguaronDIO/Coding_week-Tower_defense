@@ -10,6 +10,7 @@ public class Global {
     public static int NbLvl = 5;
     public static int CaseHeight = 5;
     public static int CaseWidth = 5;
+    public static int MaxHealth = 20;
 
     public static int [] getCaseCenter(int[] casePos){
         int[] res = new int[2];
@@ -42,5 +43,6 @@ public class Global {
     public static int espaceShop = 3;
     public static Class<?>[] posClasses = new Class<?>[]{Turret.class, Trap.class, Wall.class};
     public static String Controls = "S: shop // Enter: buy // Backspace: sell // w: startLevel // Arrows: move // Escape: quit";
-
+    public static String messageWin = " You win!";
+    public static String messageLose = "You lose!";
 }

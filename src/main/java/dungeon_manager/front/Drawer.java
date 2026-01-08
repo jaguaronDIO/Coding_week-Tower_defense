@@ -150,6 +150,34 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
+    public void drawHealth(int currentHealth, int maxHealth){
+        String str = "Health: " + currentHealth + " /" + maxHealth;
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+            pos += 1;
+        }
+
+    }
+
+    @Override
+    public void drawMessageEnd(boolean win){
+        int pos = 0;
+        if (win) {
+            for (char c : Global.messageWin.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth/2 + pos, Global.playingZoneHeight/2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.GREEN_BRIGHT));
+                pos += 1;
+            }
+        } else {
+            for (char c : Global.messageLose.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth/2 + pos , Global.playingZoneHeight/2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                pos += 1;
+            }
+        }
+
+    }
+
+    @Override
     public void drawControls(){
         int pos = 0;
         for (Character c : Global.Controls.toCharArray()) {

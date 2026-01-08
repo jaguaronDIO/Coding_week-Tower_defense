@@ -253,14 +253,9 @@ public void proceed_battle(){
     this.affect_all();
     for(Shoot shoot : battle) {
         if(shoot.turret.isActive() && !shoot.turret.isSold()){
-            System.out.println(shoot.hero.getHealth());
             shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
-            System.out.println(shoot.hero.getHealth());
         }
     }
-//        for (Hero h : heroes){
-//            System.out.println(h.getHealth());
-//        }
     this.liberate();
 }
 

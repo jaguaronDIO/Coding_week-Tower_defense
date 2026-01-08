@@ -4,16 +4,12 @@ import dungeon_manager.back.combat.CombatManager;
 import dungeon_manager.back.movement.MovementManager;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
-import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.trap.Trap;
-import dungeon_manager.back.posable.turret.MachineGunTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class Game {
     // chef d'orchestre
@@ -162,7 +158,7 @@ public class Game {
         this.timer = timer;
     }
 
-
+    public boolean hasLost() { return this.PV<=0;}
 
     public int getLevel() {
         return level;

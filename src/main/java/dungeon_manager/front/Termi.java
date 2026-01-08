@@ -128,7 +128,15 @@ public class Termi {
                 screen.clear(); // On vide l'écran virtuel
 
                 if (game.hasWon()) {
-//                    drawer.HasWon();
+                    drawer.drawMessageEnd(true);
+                    screen.refresh();
+                    Thread.sleep(3000);
+                    break;
+                }
+                if (game.hasLost()) {
+                    drawer.drawMessageEnd(false);
+                    screen.refresh();
+                    Thread.sleep(3000);
                     break;
                 }
 
@@ -173,6 +181,7 @@ public class Termi {
                         }
                     }
                 }
+
                 game.update();
 
                 if (inShop) {
@@ -222,6 +231,7 @@ public class Termi {
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[0], shopTemp.get(posShop).getPosition()[1]);
                 }
                 drawer.drawUserMoney(game.getShop().getMoney());
+                drawer.drawHealth(game.getPV(), Global.MaxHealth);
                 drawer.drawControls();
 
                 screen.refresh();

@@ -17,6 +17,7 @@ public interface DrawerVisitor {
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
     void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j);
     void drawObjective(Objective objective, int i, int j);
+    void drawHealth(int currentHealth, int maxHealth);
+    void drawMessageEnd(boolean win);
     void drawControls();
-        // void drawGame(Game game);
 }
