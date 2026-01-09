@@ -36,11 +36,16 @@ public class MovementManager {
             int targetY = mappy.getOldTechPos()[1];
 
             ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
-            ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
 
-            if (res != null && !res.isEmpty() && path != null) {
+            if (res != null && !res.isEmpty()) {
                 hero.setMovements(res);
-                hero.setDist(path.size()*Global.CaseHeight);
+                int tot = 0;
+                int[] prev_pos = new int[]{x, y};
+                for (int[]re : res){
+                    tot += Math.abs(prev_pos[re[0]] - re[1]);
+                    prev_pos[re[0]] += re[1];
+                }
+                hero.setDist(tot);
             } else {
                 // No valid movements
                 hero.setMovements(new ArrayList<>()); // empty list
@@ -57,11 +62,16 @@ public class MovementManager {
         int targetY = mappy.getOldTechPos()[1];
 
         ArrayList<int[]> res = hero.getMovementStrategy().getMovements(x, y, targetX, targetY, mappy);
-        ArrayList<int[]> path = hero.getMovementStrategy().getPath(x, y, targetX, targetY, mappy);
 
-        if (res != null && !res.isEmpty() && path != null) {
+        if (res != null && !res.isEmpty()) {
             hero.setMovements(res);
-            hero.setDist(path.size()*Global.CaseHeight);
+            int tot = 0;
+            int[] prev_pos = new int[]{x, y};
+            for (int[]re : res){
+                tot += Math.abs(prev_pos[re[0]] - re[1]);
+                prev_pos[re[0]] += re[1];
+            }
+            hero.setDist(tot);
         } else {
             // No valid movements
             hero.setMovements(new ArrayList<>()); // empty list
