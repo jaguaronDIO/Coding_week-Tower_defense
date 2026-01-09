@@ -100,6 +100,17 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
+    public void drawUpgrade(int value){
+        String str = "Upgrade :" + value;
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter( Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW));
+            pos += 1;
+        }
+
+    }
+
+    @Override
     public void drawCategoryTitle(String title, int x, int y) {
         int pos = 0;
         for (Character c : title.toCharArray()) {
@@ -384,9 +395,10 @@ public class Drawer implements DrawerVisitor{
     public void drawControls(){
         int pos = 0;
         for (Character c : Global.Controls.toCharArray()) {
-            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            s.setCharacter(Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop + 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
             pos += 1;
-        }    }
+        }
+    }
 
 
 }

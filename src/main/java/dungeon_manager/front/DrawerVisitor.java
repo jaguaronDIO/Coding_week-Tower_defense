@@ -22,6 +22,7 @@ public interface DrawerVisitor {
     void drawCosts(int money, int x, int y, boolean accepted);
     void drawCategoryTitle(String title, int x, int y);
     void drawShop();
+    void drawUpgrade(int value);
 
     void drawCorpo(Corpo corpo, int i, int j);
     void drawMerc(Merc merc, int i, int j);

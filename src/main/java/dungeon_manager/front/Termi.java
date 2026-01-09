@@ -159,6 +159,10 @@ public class Termi {
                         if (keyStroke.getCharacter().equals('-')){
                             gameSpeed = Math.min(16, gameSpeed + 1);
                         }
+                        if (keyStroke.getCharacter().equals(' ') && inShop){
+                            System.out.println("spacebar");
+                            game.upgrade(selected[0], selected[1]);
+                        }
                     }
                     if (keyStroke.getKeyType() == KeyType.Escape || keyStroke.getKeyType() == KeyType.EOF) {
                         keepRunning = false;
@@ -192,6 +196,9 @@ public class Termi {
 
                 if (inShop) {
                     drawer.drawShop();
+                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null) {
+                        drawer.drawUpgrade(game.getMap().getCase(selected[0], selected[1]).getPos().getValue());
+                    }
                     for (Posable p : shopTemp) {
                         p.accept(drawer);
                         int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
