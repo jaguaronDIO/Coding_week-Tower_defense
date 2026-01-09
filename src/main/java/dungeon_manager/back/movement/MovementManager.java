@@ -83,79 +83,7 @@ public class MovementManager {
         }
     }
 
-    public boolean inRange(int[] pos1, int[]pos2, int range, Mappy map, int direction){
-        switch (direction) {
-            case 2 :
-                if((pos1[0] <= pos2[0]) && (pos1[0] - pos2[0] <= range) && Global.getCaseFromHeroPos(pos1)[1] == Global.getCaseFromHeroPos(pos2)[1]){
-                    boolean flag = true;
-                    for(int i = Global.getCaseFromHeroPos(pos1)[0];i<Global.getCaseFromHeroPos(pos2)[0];i++){
-                        if(map.getCase(i,Global.getCaseFromHeroPos(pos2)[1]).getPos() instanceof Wall){
-                            flag = false;
-                        }
-                    }
-                    return flag;
-                }
-                return false;
-            case 3 :
-                if((pos1[0] >= pos2[0]) && (pos2[0] - pos1[0] <= range) && Global.getCaseFromHeroPos(pos1)[1] == Global.getCaseFromHeroPos(pos2)[1]){
-                    boolean flag = true;
-                    for(int i = Global.getCaseFromHeroPos(pos1)[0];i>Global.getCaseFromHeroPos(pos2)[0];i--){
-                        if(map.getCase(i,Global.getCaseFromHeroPos(pos2)[1]).getPos() instanceof Wall){
-                            flag = false;
-                        }
-                    }
-                    return flag;
-                }
-                return false;
-            case 0 :
-                if((pos1[1] <= pos2[1]) && (pos1[1] - pos2[1] <= range) && Global.getCaseFromHeroPos(pos1)[0] == Global.getCaseFromHeroPos(pos2)[0]){
-                boolean flag = true;
-                for(int i = Global.getCaseFromHeroPos(pos1)[1];i<Global.getCaseFromHeroPos(pos2)[1];i++){
-                    if(map.getCase(Global.getCaseFromHeroPos(pos2)[0],i).getPos() instanceof Wall){
-                        flag = false;
-                    }
-                }
-                return flag;
-                }
-                return false;
-            case 1 :
-                if(((pos1[1] >= pos2[1]) && (pos2[1] - pos1[1] <= range) && Global.getCaseFromHeroPos(pos1)[0] == Global.getCaseFromHeroPos(pos2)[0])){
-                boolean flag = true;
-                for(int i = Global.getCaseFromHeroPos(pos1)[1];i>Global.getCaseFromHeroPos(pos2)[1];i--){
-                    if(map.getCase(Global.getCaseFromHeroPos(pos2)[1],i).getPos() instanceof Wall){
-                        flag = false;
-                    }
-                }
-                return flag;
-                }
-                return false;
-
-            default :
-                return this.inRange(pos1, pos2, range);
-        }
-    };
 
 
-    public boolean inRange(int[] pos1, int[]pos2, int range){
-        return (Math.sqrt(Math.pow(pos1[0] - pos2[0],2) + Math.pow(pos1[1] - pos2[1],2)) < range);
-    };
 
-    public int getCaseDangerositiy(int x, int y, Mappy mappy){
-        int dangerositiy = 0;
-        Posable pos = mappy.getCase(x,y).getPos();
-        if(pos != null && !(pos instanceof Turret)){
-            dangerositiy += pos.getDangerosity();
-        }
-        for(int i =0; i < Global.mapNblines; i++){
-            for(int j = 0; j < Global.mapNblines;j++){
-                pos = mappy.getCase(x,y).getPos();
-                if(pos != null && (pos instanceof Turret)){
-                    if(this.inRange(Global.getCaseCenter( new int[]{x,y}),Global.getCaseCenter(pos.getPosition()),((Turret) pos).getRange(),mappy,((Turret) pos).getDirection())) {
-                        dangerositiy += pos.getDangerosity();
-                    }
-                }
-            }
-        }
-        return dangerositiy;
-    }
 }
