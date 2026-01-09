@@ -119,6 +119,8 @@ public class GameFactoryLevel1 implements GameFactory {
                 info.add(new int[]{5,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*2});
                 info.add(new int[]{8,Global.baseCooldown*4});
+                info.add(new int[]{14,Global.baseCooldown*2});
+                info.add(new int[]{12,Global.baseCooldown*2});
                 info.add(new int[]{5,Global.baseCooldown*2});
                 break;
         }
