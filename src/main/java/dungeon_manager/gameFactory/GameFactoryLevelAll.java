@@ -140,6 +140,8 @@ public class GameFactoryLevelAll implements GameFactory {
                 info.add(new int[]{12,Global.baseCooldown*2});
                 info.add(new int[]{9,Global.baseCooldown*4});
                 info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{22,Global.baseCooldown*2});
+                info.add(new int[]{12,Global.baseCooldown*2});
                 break;
         }
         waves.setHeros(hero_wave);

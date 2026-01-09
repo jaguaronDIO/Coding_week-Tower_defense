@@ -253,7 +253,10 @@
 
   async function fetchPaths() {
     const res = await fetch(`${BASE_URL}/getPaths`);
-    paths = await res.json();
+    let tmp = await res.json();
+    if (tmp != null){
+      paths = tmp
+    }
   }
 
   $: pathCells = new Set<string>();
