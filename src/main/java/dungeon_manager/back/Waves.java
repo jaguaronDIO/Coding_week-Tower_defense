@@ -116,6 +116,9 @@ public class Waves {
     public Hero spawnHero(int[] caseSpawn) {
         // faire spawn un hero et decrease le nombre a faire spawn
         // le cooldown sert a savoir si on peut spawn, il n'est pas gerer par wave
+        if(this.getPartialWave() >= this.nbSpawnAndCooldown.size()) {
+            return null:
+        }
         if (this.getCooldownInWaves(this.getPartialWave()) <= 0 && this.getNbSpawInWaves(this.getPartialWave()) > 0) {
             // create heros and send them
             Random random = new Random();
