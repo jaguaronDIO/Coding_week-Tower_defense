@@ -476,12 +476,13 @@ public class Game {
 
     public boolean upgrade(int x,int y){
         Posable to_up = this.map.getCase(x,y).getPos();
-        System.out.println(to_up.getLevel());
-        System.out.println(to_up.getMaxLevel());
-        if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
-            this.shop.buy(to_up.getValue());
-            to_up.upgrade();
-            return true;
+        if(to_up != null){
+            if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
+                this.shop.buy(to_up.getValue());
+                to_up.upgrade();
+                return true;
+            }
+            return false;
         }
         return false;
 

@@ -91,7 +91,7 @@ public class GameFactoryLevelAll implements GameFactory {
         buy[9] = caltrop;
         buy[10] = spikeTrap;
         buy[11] = wall;
-        this.shop = new Shop(Global.baseValue*99,buy);
+        this.shop = new Shop(Global.baseValue*25,buy);
         System.out.println(this.shop.getShop().get(0).getMaxLevel());
 
     };
@@ -133,20 +133,22 @@ public class GameFactoryLevelAll implements GameFactory {
             default:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
-                hero_wave.add((Hero) Edg.copy());
-                hero_wave.add((Hero) jsp.copy());
-                hero_wave.add((Hero) Edg.copy());
-                hero_wave.add((Hero) jsp.copy());
-                hero_wave.add((Hero) Edg.copy());
-                hero_wave.add((Hero) jsp.copy());
-                hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{15,0});
-                info.add(new int[]{22,Global.baseCooldown*2});
-                info.add(new int[]{12,Global.baseCooldown*2});
-                info.add(new int[]{9,Global.baseCooldown*4});
-                info.add(new int[]{5,Global.baseCooldown*2});
-                info.add(new int[]{22,Global.baseCooldown*2});
-                info.add(new int[]{12,Global.baseCooldown*2});
+                for(int i=2;i<=nb_wave;i++){
+                    hero_wave.add((Hero) Edg.copy());
+                    hero_wave.add((Hero) jsp.copy());
+                    hero_wave.add((Hero) Edg.copy());
+                    hero_wave.add((Hero) jsp.copy());
+                    hero_wave.add((Hero) Edg.copy());
+                    hero_wave.add((Hero) jsp.copy());
+                    hero_wave.add((Hero) Johny.copy());
+                    info.add(new int[]{8*i,0});
+                    info.add(new int[]{11*i,Global.baseCooldown*2});
+                    info.add(new int[]{8*i,Global.baseCooldown*2});
+                    info.add(new int[]{20*i,Global.baseCooldown*16});
+                    info.add(new int[]{7*i,Global.baseCooldown*2});
+                    info.add(new int[]{11*i,Global.baseCooldown*2});
+                    info.add(new int[]{8*i,Global.baseCooldown*2});
+                }
                 break;
         }
         waves.setHeros(hero_wave);
@@ -161,6 +163,10 @@ public class GameFactoryLevelAll implements GameFactory {
         this.timers.add(Global.secondCooldown*20);
         for(int i=0;i<3;i++){
             this.waves.add(createWave(i,this.mappy.getEntrances().get(0)));
+        }
+        for(int i=0;i<8;i++){
+            this.timers.add(Global.secondCooldown*20);
+            this.waves.add(createWave(i+2,this.mappy.getEntrances().get(0)));
         }
     };
 }

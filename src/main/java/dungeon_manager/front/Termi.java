@@ -193,7 +193,7 @@ public class Termi {
 
                 if (inShop) {
                     drawer.drawShop();
-                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null) {
+                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null && game.getMap().getCase(selected[0], selected[1]).getPos().getLevel() < game.getMap().getCase(selected[0], selected[1]).getPos().getMaxLevel()  ) {
                         drawer.drawUpgrade(game.getMap().getCase(selected[0], selected[1]).getPos().getValue());
                     }
                     for (Posable p : shopTemp) {
