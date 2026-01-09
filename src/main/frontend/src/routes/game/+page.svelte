@@ -105,6 +105,13 @@
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
     SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
+    CALTROP : "/sprites/Posables/chausseTrap.png",
+    LANDMINE : "/sprites/Posables/mine.png",
+    STAGIAIRESPAWNER : "/sprites/Posables/stagiaireSpawner.png",
+    DOWNBASETURRET : "/sprites/Posables/turretDown.png",
+    UPBASETURRET : "/sprites/Posables/turretUp.png",
+    LEFTBASETURRET : "/sprites/Posables/turretLeft.png",
+    RIGHTBASETURRET : "/sprites/Posables/turretRight.png",
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
