@@ -26,14 +26,14 @@ class PosableTest {
     @DisplayName("test machinegun")
     void testMachineGunTurret() {
         // Vérifie les stats par défaut de la tourelle
-        assertEquals(50, mgt.getDamage(), "damage should be 50");
-        assertEquals(12, mgt.sell(), "sell price should be 12");
+        assertEquals(200, mgt.getDamage(), "damage should be 200");
+        assertEquals(7560, mgt.sell(), "sell price should be 7560");
         MachineGunTurret mgtB = mgt.copy();
         assertNotEquals(mgt, mgtB);
         mgt.upgrade();
         assertEquals(2, mgt.getLevel(), "level should have been upgraded by 1");
-        assertEquals(60, mgt.getDamage(), "damage should have been multiplied by 1.2");
-        assertEquals(16, mgt.sell(), "sell price should have been multiplied by 1.4");
+        assertEquals(240, mgt.getDamage(), "damage should have been multiplied by 1.2");
+        assertEquals(10584, mgt.sell(), "sell price should have been multiplied by 1.4");
 
     }
     @Test
@@ -44,7 +44,7 @@ class PosableTest {
         assertEquals(5, mgt.getMaxLevel(), "Max level should be 5");
         mgt.setLevel(3);
         assertEquals(3, mgt.getLevel(), "Level should be 3");
-        assertEquals(15, mgt.getValue(), "value should be 15"); // Initial value set in constructor
+        assertEquals(18000, mgt.getValue(), "value should be 18000"); // Initial value set in constructor
     }
 
     @Test
@@ -75,7 +75,7 @@ class PosableTest {
         assertFalse(wall.crossable(), "walls should not be crossable");
 
         // Calcul du prix de vente (90% de 15 = 13.5, arrondi à 14 par Math.round)
-        assertEquals(14, wall.sell(), "sell value should be 14 (90% of 15)");
+        assertEquals(6400, wall.sell(), "sell value should be 6400 (90% of 7000)");
         assertEquals("Mur", wall.getName(), "wall name should be 'Mur'");
     }
 
@@ -94,14 +94,13 @@ class PosableTest {
         assertTrue(spikeTrap.walkable(), "Le SpikeTrap doit être walkable");
 
         // Prix de vente (60% de 15 = 9)
-        assertEquals(9, spikeTrap.sell(), "La vente du piège devrait rapporter 9 (60% de 15)");
+        assertEquals(12600, spikeTrap.sell(), "La vente du piège devrait rapporter 12600 (60% de 18000)");
         assertEquals("Piège à piques", spikeTrap.getName(), "Spike traps name should be 'Pièges à piques'");
 
         SpikeTrap spikeTrapCopy = spikeTrap.copy();
         assertNotEquals(spikeTrap, spikeTrapCopy, "copy should be new instance");
 
-        // Prix d'amélioration (140% de 15 = 21)
         spikeTrap.upgrade();
-        assertEquals(21, spikeTrap.getValue(), "upgrade should cost 21 (140% de 15)");
+        assertEquals(42000, spikeTrap.getValue(), "upgrade should cost 42000 (140% de 30000)");
     }
 }

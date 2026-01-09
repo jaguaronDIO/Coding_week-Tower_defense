@@ -1,6 +1,8 @@
 package main.java.dungeon_manager;
 
+import dungeon_manager.back.Game;
 import dungeon_manager.back.Session;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -8,10 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SessionTest {
     private Session session;
+    private Game game;
 
     @BeforeEach
     void setUp() {
         session = new Session();
+        game = session.createGame();
     }
 
     @Test

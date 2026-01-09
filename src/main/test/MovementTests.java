@@ -174,9 +174,9 @@ class MovementTests {
             hero.setMovements(movements);
             heroes.add(hero);
 
-            int initialX = hero.getPosition()[0];
+            int initialCooldown = hero.getCurrentCooldown();
             movementManager.move(heroes);
-            assertEquals(initialX+1, hero.getPosition()[0]);
+            assertEquals(initialCooldown-1, hero.getCurrentCooldown());
             assertEquals(10, hero.getPosition()[1]);
         }
 
@@ -205,11 +205,15 @@ class MovementTests {
             movements.add(new int[]{1,15});
             hero.setMovements(movements);
             heroes.add(hero);
-
+            while (hero.getCurrentCooldown() != 0){
+                movementManager.move(heroes);
+            }
             movementManager.move(heroes);
             assertEquals(6, hero.getPosition()[0]);
             assertEquals(10, hero.getPosition()[1]);
-
+            while (hero.getCurrentCooldown() != 0){
+                movementManager.move(heroes);
+            }
             movementManager.move(heroes);
             assertEquals(6, hero.getPosition()[0]);
             assertEquals(11, hero.getPosition()[1]);
@@ -241,7 +245,9 @@ class MovementTests {
 
             int[] pos1 = hero1.getPosition().clone();
             int[] pos2 = hero2.getPosition().clone();
-
+            while (hero1.getCurrentCooldown() != 0){
+                movementManager.move(heroes);
+            }
             movementManager.move(heroes);
 
             assertTrue(pos1[0] != hero1.getPosition()[0] || pos1[1] != hero1.getPosition()[1]);
@@ -256,7 +262,9 @@ class MovementTests {
             movements.add(new int[]{0,3});
             hero.setMovements(movements);
             heroes.add(hero);
-
+            while (hero.getCurrentCooldown() != 0){
+                movementManager.move(heroes);
+            }
             movementManager.move(heroes);
             assertEquals(7, hero.getPosition()[0]);
         }

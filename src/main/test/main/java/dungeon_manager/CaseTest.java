@@ -64,8 +64,12 @@ class CaseTest {
 
     @Test
     void canSellTurret() {
-        c.construct(new Wall());
-        c.construct(new MachineGunTurret(1));
+        Wall E = new Wall();
+        E.setPosition(new int[]{0, 0});
+        c.construct(E);
+        MachineGunTurret mgt= new MachineGunTurret(1);
+        mgt.setPosition(new int[]{0, 0});
+        c.construct(mgt);
         assertTrue(c.sell() > -1);
         assertInstanceOf(Wall.class, c.getPos());
         assertTrue(c.sell() > -1);

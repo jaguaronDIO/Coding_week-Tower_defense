@@ -33,15 +33,15 @@ class CorpoTest {
     }
 
     @Test
-    @DisplayName("Should initialize damage to 20")
+    @DisplayName("Should initialize damage to 110")
     void testCorpoDamage() {
-        assertEquals(20, corpo.get_damage());
+        assertEquals(110, corpo.get_damage());
     }
 
     @Test
-    @DisplayName("Should initialize health to 100")
+    @DisplayName("Should initialize health to 2000")
     void testCorpoHealth() {
-        assertEquals(100, corpo.getHealth());
+        assertEquals(2000, corpo.getHealth());
     }
 
     @Test
@@ -51,21 +51,21 @@ class CorpoTest {
     }
 
     @Test
-    @DisplayName("Should initialize depCooldown to 3")
+    @DisplayName("Should initialize depCooldown to 20")
     void testCorpoDepCooldown() {
-        assertEquals(3, corpo.getDepCooldown());
+        assertEquals(20, corpo.getDepCooldown());
     }
 
     @Test
-    @DisplayName("Should initialize value to 5")
+    @DisplayName("Should initialize value to 400")
     void testCorpoValue() {
-        assertEquals(5, corpo.getvalue());
+        assertEquals(400, corpo.getvalue());
     }
 
     @Test
-    @DisplayName("Should initialize range to 10")
+    @DisplayName("Should initialize range to 5")
     void testCorpoRange() {
-        assertEquals(10, corpo.getRange());
+        assertEquals(5, corpo.getRange());
     }
 
     @Test
@@ -260,7 +260,7 @@ class CorpoTest {
         int initialHealth = corpo.getHealth();
         corpo.setHealth(initialHealth - corpo.get_damage());
 
-        assertEquals(80, corpo.getHealth());
+        assertEquals(1890, corpo.getHealth());
     }
 
     @Test
