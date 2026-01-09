@@ -98,7 +98,7 @@
     EMPTY: "/sprites/Map/iron.jpg",
     WALL: "/sprites/Posables/wall.JPG",
     MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
-    SPIKETRAP: "/sprites/Posables/mine.png",
+    SPIKETRAP: "/sprites/Posables/spikeTrap.jpg",
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
     SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
