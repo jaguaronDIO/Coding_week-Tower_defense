@@ -38,7 +38,7 @@ public class DownBaseTurret extends Turret {
 
     @Override
     public DownBaseTurret copy() {
-        return new DownBaseTurret(this.level);
+        return new DownBaseTurret(this.max_level);
     }
 
     @Override

@@ -116,7 +116,7 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            GameFactory gameFactory = new GameFactoryLevel1();
+            GameFactory gameFactory = new GameFactoryLevelAll();
             Game game = gameFactory.createGame();
 
             while (keepRunning) {
@@ -158,7 +158,6 @@ public class Termi {
                             gameSpeed = Math.min(16, gameSpeed + 1);
                         }
                         if (keyStroke.getCharacter().equals(' ') && inShop){
-                            System.out.println("spacebar");
                             game.upgrade(selected[0], selected[1]);
                         }
                     }
@@ -194,7 +193,7 @@ public class Termi {
 
                 if (inShop) {
                     drawer.drawShop();
-                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null) {
+                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null && game.getMap().getCase(selected[0], selected[1]).getPos().getLevel() < game.getMap().getCase(selected[0], selected[1]).getPos().getMaxLevel()  ) {
                         drawer.drawUpgrade(game.getMap().getCase(selected[0], selected[1]).getPos().getValue());
                     }
                     for (Posable p : shopTemp) {
@@ -242,20 +241,22 @@ public class Termi {
                     monster.accept(drawer);
                 }
 
-                if (!game.isInBattle() && game.getNumWaves() < game.getWaves().size()){
-                    for (ArrayList<int[]> paths : game.getMovementManager().getPaths(game.getProtoHero(), game.getMap()) ){
-                        for (int i=1; i<paths.size()-1; i++){
-                            drawer.drawCase(paths.get(i)[0]*Global.CaseWidth + Global.minLeft, paths.get(i)[1]*Global.CaseHeight + Global.minTop);
-                        }
-                    }
-                }
-
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
                 if (inShop && !shopTemp.isEmpty()){
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[1]*Global.CaseWidth + Global.minLeft, shopTemp.get(posShop).getPosition()[0]*Global.CaseHeight + Global.minTop);
                 }
+
+                if (!game.isInBattle() && game.getNumWaves() < game.getWaves().size()){
+                    for (ArrayList<int[]> paths : game.getMovementManager().getPaths(game.getProtoHero(), game.getMap()) ){
+                        for (int i=1; i<paths.size()-1; i++){
+                            drawer.drawCase(paths.get(i)[1]*Global.CaseWidth + Global.minLeft, paths.get(i)[0]*Global.CaseHeight + Global.minTop);
+                        }
+                    }
+                }
+
                 drawer.drawUserMoney(game.getShop().getMoney());
                 drawer.drawHealth(game.getPV(), Global.MaxHealth);
+                drawer.drawMode(game.isInBattle());
                 drawer.drawControls();
 
                 screen.refresh();

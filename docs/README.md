@@ -1,4 +1,4 @@
-# Projet PPII - Semestre S6
+# Projet Coding Week
 
 ## Table des matières
 1. [Introduction](#introduction)
@@ -14,7 +14,7 @@
 
 ## Introduction
 
-Bienvenue dans le projet **PPII - Semestre S6**. Ce projet est réalisé dans le cadre de l'unité PPII du semestre 6. Vous trouverez ici toutes les informations nécessaires pour comprendre, installer et exécuter le projet **Dungeon Manager**.
+Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informations nécessaires pour comprendre, installer et exécuter le projet **Dungeon Manager**.
 
 ## Membres du groupe
 
@@ -27,7 +27,7 @@ Bienvenue dans le projet **PPII - Semestre S6**. Ce projet est réalisé dans le
 
 - **Sujet :** Réaliser un jeu de type **Dungeon Manager / Tower Defense**.
 - **Objectifs :** Protection d'objectifs stratégiques contre des vagues de héros par le placement de pièges, de murs et de tourelles. Gestion de l'économie, du pathfinding des unités et des combats en temps réel.
-- **Technologies utilisées :** Java, Maven, SQLite (pour la persistance), JUnit 5.
+- **Technologies utilisées :** Java, Maven, SQLite (pour la persistance), JUnit 5, Svelte, Typescript.
 
 ## Prérequis
 
@@ -90,3 +90,4 @@ Vous retrouverez tous les documents de gestion de projet (Roadmap, règles, usag
 - `RULES.MD` : Règles détaillées du jeu.
 - `IA_USAGE.md` : Rapport sur l'utilisation des outils d'IA.
 - `day1` à `day5` : Journaux de bord quotidiens.
+- `Game.puml`

@@ -1,13 +1,9 @@
 <script>
   import { goto } from "$app/navigation";
-
-
-  // Mock user data; in real app, fetch from server or store
-  let user = {
-    name: 'Player1',
-    level: 5
-  };
-
+  import { onMount } from "svelte";
+  let playerLvl = 0;
+  
+  const BASE_URL = "http://localhost:8080/api";
   function gotoTutorial(){
     goto("/tutorial")
   }
@@ -15,12 +11,15 @@
     goto("/level_selection");
   }
 
-  function manageAccount() {
-    goto("/manage_account");
+  async function fetchPlayerLvl() {
+    const res = await fetch(`${BASE_URL}/getPlayerLvl`);
+    playerLvl = await res.json();
   }
   function disconnect() {
     goto("/");
   }
+  
+  onMount(fetchPlayerLvl);
 </script>
 
 <style>
@@ -51,13 +50,12 @@
 </style>
 
 <div class="menu-container">
-  <h2>Welcome, {user.name}!</h2>
-  <div class="user-info">Level: {user.level}</div>
+  <h2>Welcome !</h2>
+  <h2>Your current level is : {playerLvl+1}</h2>
 
   <div class="menu-buttons">
     <button on:click={gotoTutorial}>Tutorial </button>
     <button on:click={gotoselectLevel}>History Mode </button>
-    <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
   </div>
 </div>

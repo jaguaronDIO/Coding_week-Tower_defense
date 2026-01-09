@@ -10,6 +10,8 @@
   let CASE_HEIGHT = 5;
   let CASE_WIDTH = 5;
 
+  let canUpgrade = false;
+
   type ShopItem = {
     id: string;
     name: string;
@@ -32,7 +34,10 @@
 
   const unitSpriteMap: Record<string, string> = {
     CORPO: "/sprites/Units/corpoRight1.png",
-    SBIRE: "/sprites/Units/sbire.png"
+    SBIRE: "/sprites/Units/sbire.png",
+    STAN : "/sprites/Units/stan.png",
+    MERC : "/sprites/Units/merc.png",
+    STAGIAIRES : "/sprites/Units/stagiaire.png"
   };
 
 
@@ -93,6 +98,8 @@
 
   let sellRefund = 0;
 
+  let upgradeValue = 0;
+
 
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
@@ -102,6 +109,14 @@
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
     SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
+    CALTROP : "/sprites/Posables/chausseTrap.png",
+    LANDMINE : "/sprites/Posables/mine.png",
+    STAGIAIRESPAWNER : "/sprites/Posables/stagiaireSpawner.png",
+    DOWNBASETURRET : "/sprites/Posables/turretDown.png",
+    UPBASETURRET : "/sprites/Posables/turretUp.png",
+    LEFTBASETURRET : "/sprites/Posables/turretLeft.png",
+    RIGHTBASETURRET : "/sprites/Posables/turretRight.png",
+    ROCKETTURRET : "/sprites/Posables/rocketLaucher.jpeg"
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
@@ -152,6 +167,10 @@
     shopItems = await res.json();
     const res2 = await fetch(`${BASE_URL}/getPrice/${cell.x}/${cell.y}`);
     sellRefund = await res2.json();
+    const res3 = await fetch(`${BASE_URL}/GetValue/${cell.x}/${cell.y}`);
+    upgradeValue = await res3.json();
+    const res4 = await fetch(`${BASE_URL}/canUpgrade/${cell.x}/${cell.y}`);
+    canUpgrade = await res4.json();
   }
 
   async function buy(item: ShopItem) {
@@ -250,7 +269,13 @@
   }
 
 
-
+    async function gameFinished() {
+    //TODO : aaa
+    await fetch(`${BASE_URL}/gameFinished`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   async function fetchPaths() {
     const res = await fetch(`${BASE_URL}/getPaths`);
     let tmp = await res.json();
@@ -297,13 +322,6 @@
     await fetchPlayerState();
   }
 
-  function canUpgrade() {
-    if (!selectedCell) return false;
-
-    const item = shopItems.find(i => i.level < i.maxLevel);
-    return !!item;
-  }
-
 
 
   onMount(async () => {
@@ -317,15 +335,10 @@
 
     waveInterval = window.setInterval(async () => {
       if (!gameEnd?.ended) {
-        await updateGame();
-        await fetchGrid();
-        await fetchWaveState();
-        await fetchUnits();
-        await fetchPlayerState();
-        await fetchGameEnd();
-        await fetchPaths();
+            await fetchPaths();
       }
       if (gameEnd?.ended) {
+        gameFinished();
         if (waveInterval != null){
           clearInterval(waveInterval);
           waveInterval = null; 
@@ -388,8 +401,35 @@
     padding: 1.5rem;
     border-radius: 12px;
     width: 320px;
+
+    max-height: 80vh;              /* IMPORTANT */
+    display: flex;
+    flex-direction: column;
+
     box-shadow: 0 0 30px rgba(45,226,230,0.4);
   }
+
+  .shop-items {
+    overflow-y: auto;              /* SCROLL HERE */
+    flex: 1;                       /* Take remaining space */
+    margin-bottom: 0.75rem;
+    padding-right: 4px;            /* Avoid scrollbar overlap */
+  }
+
+  .shop-items::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .shop-items::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .shop-items::-webkit-scrollbar-thumb {
+    background: rgba(45,226,230,0.5);
+    border-radius: 4px;
+  }
+
+
 
   .shop h2 { margin-bottom: 1rem; color: var(--neon-cyan); }
   .shop-item {
@@ -523,6 +563,20 @@
 
       <div class="units-layer">
         {#each heroes as hero}
+        {#if hero.x <= CASE_HEIGHT }
+          <img
+            class="unit"
+            src={unitSpriteMap[hero.type]}
+            style="
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {hero.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {hero.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-2)}px;
+            "
+            alt={hero.type}
+          />
+          {/if}
+        {#if hero.x > CASE_HEIGHT }
           <img
             class="unit"
             src={unitSpriteMap[hero.type]}
@@ -534,6 +588,7 @@
             "
             alt={hero.type}
           />
+        {/if}
         {/each}
 
         {#each monsters as monster}
@@ -543,7 +598,7 @@
             style="
               width: {UNIT_SIZE}px;
               height: {UNIT_SIZE}px;
-              left: {monster.y * CELL_SIZE/CASE_HEIGHT }px;
+              left: {monster.y * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
               top: {monster.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
             "
             alt={monster.type}
@@ -556,7 +611,7 @@
     <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
   {#if waveState}
     <div>
-        <strong>Wave:</strong> {waveState.currentWave + 1}
+        <strong>Wave:</strong> {waveState.currentWave}
           {#if waveState.inBattle}
             <span style="color: red; margin-left: 0.5rem;">⚔ In Battle</span>
           {:else}
@@ -590,23 +645,26 @@
             </div>
           {/if}
 
-          {#each shopItems as item}
-            <button class="shop-item" on:click={() => buy(item)} type="button">
-              <strong>{item.name}</strong>
-              {#if item.maxLevel != 0}
-              <span>Lvl {item.level}/{item.maxLevel}</span>
-              {/if}
-              <span class="price">{item.price} 💰</span>
-            </button>
-          {/each}
+          <div class="shop-items">
+            {#each shopItems as item}
+              <button class="shop-item" on:click={() => buy(item)} type="button">
+                <strong>{item.name}</strong>
+                {#if item.maxLevel != 0}
+                  <span>Lvl {item.level}/{item.maxLevel}</span>
+                {/if}
+                <span class="price">{item.price} 💰</span>
+              </button>
+            {/each}
+          </div>
+
           
           <button
             class="shop-item upgrade"
             on:click={upgrade}
-            disabled={!canUpgrade()}
+            disabled={!canUpgrade}
           >
             <strong>Upgrade</strong>
-            <span class="price">⬆ Improve structure</span>
+            <span class="price">⬆ Improve structure for {upgradeValue}</span>
           </button>
 
 

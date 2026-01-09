@@ -11,10 +11,9 @@ public class SbireSpawner extends Spawner {
         super(level);
         this.position = new int[]{0,0};
         this.monster = new Sbire("Sbire",this.position);
-        this.maxMonster = 1;
+        this.maxMonster = 5;
         this.currentMonster = 0;
-        this.spawnCooldown = Global.secondCooldown * 4;
-        this.currentSpawnCooldown = Global.secondCooldown * 4;
+        this.spawnCooldown = Global.secondCooldown + Global.baseCooldown ;
         super.value = (int) (Global.baseValue * 2.5 );
         super.dangerosity = 5;
 
@@ -28,27 +27,23 @@ public class SbireSpawner extends Spawner {
 
     @Override
     public SbireSpawner copy() {
-        SbireSpawner sb = new SbireSpawner(this.level);
+        SbireSpawner sb = new SbireSpawner(this.max_level);
         sb.monster = this.monster.copy();
         return sb;
     }
 
     @Override
     public void upgrade(){
-        if(this.level == 1){
-            this.maxMonster = 2;
+            this.maxMonster += 2;
             this.value = (int) (this.value*1.4);
-            super.dangerosity = super.dangerosity*2;
-        } else {
-            super.upgrade();
-        }
+            super.dangerosity = (int) (super.dangerosity*1.4);
 
     }
 
     @Override
     public void upgrade_value(){
         if(this.level == 1){
-            this.value = (this.value*2);
+            this.value = (int) (this.value*1.6);
         } else {
             super.upgrade_value();
         }

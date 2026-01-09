@@ -12,15 +12,15 @@ public class Stan extends Hero {
     public Stan(String type, int[] position) {
         super(type, position);
         super.damage = Global.baseDamage/2;
-        super.health = Global.baseHealth;
-        super.damageToBase = 1;
-        super.depCooldown = (int) (Global.baseCooldown/2);
+        super.health = (int) (Global.baseHealth *0.9);
+        super.damageToBase = 2;
+        super.depCooldown = (int) (Global.baseCooldown/3);
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/4;
         super.currentAtkCooldown = this.atkCooldown;
-        super.value = (int) (Global.baseValue * 0.6);
-        super.range = 3;
-        super.triggerRange = 3;
+        super.value = (int) (Global.baseValue * 0.4);
+        super.range = 5;
+        super.triggerRange = 5;
         super.movements = new ArrayList<>();
         super.movementStrategy = new SafestPathStrategy();
     }

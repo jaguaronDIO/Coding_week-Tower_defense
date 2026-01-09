@@ -15,7 +15,7 @@ import dungeon_manager.back.unit.Monster.Stagiaires;
 
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
-    void drawCase(int i, int j);
+    void drawCase(int i, int j) throws Exception;
 
     void drawUser(int i, int j) throws Exception;
     void drawUserMoney(int value);
@@ -50,6 +50,7 @@ public interface DrawerVisitor {
 
     void drawObjective(Objective objective, int i, int j);
     void drawHealth(int currentHealth, int maxHealth);
+    void drawMode(Boolean inBattle);
     void drawMessageEnd(boolean win);
     void drawControls();
 }

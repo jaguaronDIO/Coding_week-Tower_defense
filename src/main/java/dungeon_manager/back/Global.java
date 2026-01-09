@@ -48,16 +48,6 @@ public class Global {
         return res;
     }
 
-    public static int getmaxUpgrade(int level){
-        if(level>=10) {
-            return 4;
-        }else if(level>=6){
-            return 3;
-        } else if(level >= 3){
-            return 2;
-        }
-        return 1;
-    }
 
     public static int minLeft = 5;
     public static int minTop = 5;

@@ -14,9 +14,7 @@ public class Stagiaires extends Monster {
         super.damage = (int) (Global.baseDamage);
         super.health = Global.baseDamage;
         super.depCooldown = Global.baseCooldown;
-        super.currentCooldown = 0;
         super.atkCooldown = (int) (Global.baseCooldown*0.8);
-        super.currentAtkCooldown = 0;
         super.range = 5;
         super.triggerRange = 5;
 

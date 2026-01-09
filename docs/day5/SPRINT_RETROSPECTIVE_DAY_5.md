@@ -1,0 +1,7 @@
+- terminer la logique finale du back (direction des mobs, tours directionelles, gestion des niveaux, nouveaux mobs/game) : fait
+- faire la documentation : fait mais en manque un peu
+- lien bdd-front : fait
+- terminer front : fait
+- rajouter menu de selection de niveau : fait mais pas sur le terminal
+- faire la vidéo '^' : sera faite ce weekend
+- créer un .sh pour lancer le projet (si on a le temps) : fait

@@ -38,7 +38,7 @@ public class RightBaseTurret extends Turret {
 
     @Override
     public RightBaseTurret copy() {
-        return new RightBaseTurret(this.level);
+        return new RightBaseTurret(this.max_level);
     }
 
     @Override

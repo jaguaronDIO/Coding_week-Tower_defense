@@ -316,7 +316,7 @@ public class Game {
                 this.shop.buy(cp.getValue());
                 combatManager.add(cp);
                 posables.add(cp);
-                if (!isInBattle() && getHeroesofWaves().isEmpty()){
+                if (!getHeroesofWaves().isEmpty()){
                     this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
                 }
             }
@@ -329,11 +329,17 @@ public class Game {
         if (value >= 0) {
             this.shop.sell(value);
             this.clean();
-            this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
+            if(!this.getHeroesofWaves().isEmpty()){
+                this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
+
+            }
         }
     }
 
     public ArrayList<Posable> getShoppy(int x, int y) {
+        if(!this.map.getCase(x, y).isConstructible()) {
+            return new ArrayList<>();
+        }
         return this.shop.getCaseShop(x,y,this.map.getCase(x,y).getPos());
 
     }
@@ -474,10 +480,13 @@ public class Game {
 
     public boolean upgrade(int x,int y){
         Posable to_up = this.map.getCase(x,y).getPos();
-        if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
-            this.shop.buy(to_up.getValue());
-            to_up.upgrade();
-            return true;
+        if(to_up != null){
+            if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
+                this.shop.buy(to_up.getValue());
+                to_up.upgrade();
+                return true;
+            }
+            return false;
         }
         return false;
 

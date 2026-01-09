@@ -1,13 +1,10 @@
 package dungeon_manager.back;
 
-import dungeon_manager.gameFactory.GameFactory;
-import dungeon_manager.gameFactory.GameFactoryLevel1;
-import dungeon_manager.gameFactory.GameFactoryLevel2;
-import dungeon_manager.gameFactory.GameFactoryLevel3;
+import dungeon_manager.gameFactory.*;
 
 import java.util.Arrays;
 
-public class Session {
+public class Session implements java.io.Serializable{
     private int level;
     private int currentLevel;
     private int[] stars;
@@ -116,7 +113,7 @@ public class Session {
                 break;
 
             default:
-                gameFactory = new GameFactoryLevel1();
+                gameFactory = new GameFactoryLevelAll();
 
         }
         game = gameFactory.createGame();
