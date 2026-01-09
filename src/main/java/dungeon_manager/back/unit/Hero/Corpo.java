@@ -19,8 +19,8 @@ public class Corpo extends Hero {
         super.atkCooldown = Global.baseDamage;
         super.currentAtkCooldown = Global.baseCooldown;
         super.value = (int) (Global.baseValue * 0.05);
-        super.range = 5;
-        super.triggerRange = 5;
+        super.range = 3;
+        super.triggerRange = 3;
         super.movements = new ArrayList<>();
         super.movementStrategy = new ShortestPathStrategy();
     }
