@@ -18,6 +18,8 @@ import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Merc;
+import dungeon_manager.back.unit.Hero.Stan;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -81,19 +83,27 @@ public class GameFactoryLevel3 implements GameFactory {
 
     @Override
     public void createShop(){
-        MachineGunTurret mtg = new MachineGunTurret(3);
-        LeftBaseTurret lt =  new LeftBaseTurret(3);
-        UpBaseTurret up =  new UpBaseTurret(3);
-        SbireSpawner  sb = new SbireSpawner(3);
+        RocketTurret mtg = new RocketTurret(7);
+        LeftBaseTurret lt =  new LeftBaseTurret(7);
+        UpBaseTurret up =  new UpBaseTurret(7);
+        Landmine lm = new Landmine(7);
+        Caltrop cal = new Caltrop(7);
+        StagiaireSpawner  stag = new StagiaireSpawner(7);
+        SbireSpawner  sb = new SbireSpawner(7);
+
         Wall wall = new Wall();
 
-        Posable[] buy = new  Posable[5];
+        Posable[] buy = new  Posable[7];
         buy[0] = mtg;
-        buy[1] = lt;
-        buy[2] = up;
-        buy[3] = sb;
-        buy[4] = wall;
-        this.shop = new Shop(Global.baseValue*20,buy);
+        buy[1] = up;
+        buy[2] = lt;
+        buy[3] = lm;
+        buy[4] = cal;
+        buy[5] = stag;
+        buy[6] = sb;
+        buy[7] = wall;
+
+        this.shop = new Shop(Global.baseValue*15,buy);
 
     };
 
@@ -101,6 +111,8 @@ public class GameFactoryLevel3 implements GameFactory {
     public Waves createWave(int nb_wave,int[] Entrance){
         Waves waves = new Waves();
         Hero Johny = new Corpo("Corpo",Global.getCaseUpLeft(Entrance));
+        Hero Edg = new Merc("Merc",Global.getCaseUpLeft(Entrance));
+        Hero jsp = new Stan("Stan",Global.getCaseUpLeft(Entrance));
         ArrayList<int[]> info;
         ArrayList<Hero> hero_wave;
 
@@ -111,39 +123,39 @@ public class GameFactoryLevel3 implements GameFactory {
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{5,0});
-                info.add(new int[]{5,Global.baseCooldown*12});
-                info.add(new int[]{10,Global.baseCooldown*12});
+                info.add(new int[]{25,0});
+                info.add(new int[]{12,Global.baseCooldown*12});
+                info.add(new int[]{17,Global.baseCooldown*12});
                 break;
 
             case 1:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{15,0});
-                info.add(new int[]{5,Global.baseCooldown*2});
+                hero_wave.add((Hero) jsp.copy());
+                hero_wave.add((Hero) jsp.copy());
+                hero_wave.add((Hero) jsp.copy());
+                hero_wave.add((Hero) jsp.copy());
+                info.add(new int[]{30,0});
+                info.add(new int[]{17,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*12});
-                info.add(new int[]{8,Global.baseCooldown});
+                info.add(new int[]{12,Global.baseCooldown});
                 break;
 
             default:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
                 hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
+                hero_wave.add((Hero) jsp.copy());
                 hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
+                hero_wave.add((Hero) jsp.copy());
                 hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{15,0});
-                info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{21,0});
+                info.add(new int[]{14,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*2});
-                info.add(new int[]{8,Global.baseCooldown*4});
-                info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{12,Global.baseCooldown*4});
+                info.add(new int[]{10,Global.baseCooldown*2});
                 break;
         }
         waves.setHeros(hero_wave);
