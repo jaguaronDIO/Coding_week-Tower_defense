@@ -228,6 +228,13 @@ public class GameController extends SQLException {
         return session.getLevel();
     }
 
+    @GetMapping("/GetValue/{x}/{y}")
+    public int getValue(@PathVariable int x, @PathVariable int y){
+        if (game.getMap().getCase(x,y).getPos() != null) {
+            return game.getMap().getCase(x,y).getPos().getValue();
+        }
+        return 0;
+    }
     // Part bdd ---------------------------------------------------------------------------------------------------
 
     @PostMapping("/")

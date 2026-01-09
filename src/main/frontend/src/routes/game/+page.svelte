@@ -96,6 +96,8 @@
 
   let sellRefund = 0;
 
+  let upgradeValue = 0;
+
 
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
@@ -162,6 +164,8 @@
     shopItems = await res.json();
     const res2 = await fetch(`${BASE_URL}/getPrice/${cell.x}/${cell.y}`);
     sellRefund = await res2.json();
+    const res3 = await fetch(`${BASE_URL}/GetValue/${cell.x}/${cell.y}`);
+    upgradeValue = await res3.json();
   }
 
   async function buy(item: ShopItem) {
@@ -638,7 +642,7 @@
             disabled={!canUpgrade()}
           >
             <strong>Upgrade</strong>
-            <span class="price">⬆ Improve structure</span>
+            <span class="price">⬆ Improve structure for {upgradeValue}</span>
           </button>
 
 
