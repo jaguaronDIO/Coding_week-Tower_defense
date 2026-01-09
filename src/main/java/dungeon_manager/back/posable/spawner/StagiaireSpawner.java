@@ -12,9 +12,9 @@ public class StagiaireSpawner extends Spawner {
         super(level);
         this.position = new int[]{0,0};
         this.monster = new Stagiaires("Stagiaire",this.position);
-        this.maxMonster = 12;
+        this.maxMonster = 7;
         this.currentMonster = 0;
-        this.spawnCooldown = (int) (Global.baseCooldown*1.2);
+        this.spawnCooldown = (int) (Global.baseCooldown*2);
         super.value = (int) (Global.baseValue * 2.5 );
         super.dangerosity = 5;
 
@@ -27,8 +27,8 @@ public class StagiaireSpawner extends Spawner {
     }
 
     @Override
-    public SbireSpawner copy() {
-        SbireSpawner sb = new SbireSpawner(this.max_level);
+    public StagiaireSpawner copy() {
+        StagiaireSpawner sb = new StagiaireSpawner(this.max_level);
         sb.monster = this.monster.copy();
         return sb;
     }

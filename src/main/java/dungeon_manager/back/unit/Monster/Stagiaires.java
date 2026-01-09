@@ -11,14 +11,12 @@ public class Stagiaires extends Monster {
 
     public Stagiaires(String type, int[] position) {
         super(type, position);
-        super.damage = (int) (Global.baseDamage*0.5);
+        super.damage = (int) (Global.baseDamage);
         super.health = Global.baseDamage;
         super.depCooldown = Global.baseCooldown;
-        super.currentCooldown = this.depCooldown;
         super.atkCooldown = (int) (Global.baseCooldown*0.8);
-        super.currentAtkCooldown = this.atkCooldown;
-        super.range = 4;
-        super.triggerRange = 4;
+        super.range = 5;
+        super.triggerRange = 5;
 
     }
 

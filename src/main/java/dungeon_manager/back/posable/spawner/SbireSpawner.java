@@ -11,10 +11,9 @@ public class SbireSpawner extends Spawner {
         super(level);
         this.position = new int[]{0,0};
         this.monster = new Sbire("Sbire",this.position);
-        this.maxMonster = 8;
+        this.maxMonster = 5;
         this.currentMonster = 0;
-        this.spawnCooldown = Global.secondCooldown ;
-        this.currentSpawnCooldown = Global.secondCooldown ;
+        this.spawnCooldown = Global.secondCooldown + Global.baseCooldown ;
         super.value = (int) (Global.baseValue * 2.5 );
         super.dangerosity = 5;
 

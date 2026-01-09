@@ -13,8 +13,8 @@ public class Stan extends Hero {
         super(type, position);
         super.damage = Global.baseDamage/2;
         super.health = (int) (Global.baseHealth *0.9);
-        super.damageToBase = 1;
-        super.depCooldown = (int) (Global.baseCooldown/2);
+        super.damageToBase = 2;
+        super.depCooldown = (int) (Global.baseCooldown/3);
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/4;
         super.currentAtkCooldown = this.atkCooldown;

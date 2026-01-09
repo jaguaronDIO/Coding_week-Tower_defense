@@ -7,12 +7,12 @@ public class RocketTurret extends Turret {
 
     public RocketTurret(int max_level){
         super(max_level);
-        this.damage = (int) (Global.baseTurretDamage*0.3);
+        this.damage = (int) (Global.baseTurretDamage*0.5);
         this.attackCooldown = (int) Global.baseCooldown*4 ;
         this.range = Global.baseTurretRange + Global.addBaseRange;
         this.direction = -1;
         this.atkRange = 2;
-        super.value = (int) (Global.baseValue * 1.5 * 4);
+        super.value = (int) (Global.baseValue * 1.5 * 3);
         super.active = true;
         super.dangerosity = 12;
     }

@@ -91,7 +91,7 @@ public class GameFactoryLevelAll implements GameFactory {
         buy[9] = caltrop;
         buy[10] = spikeTrap;
         buy[11] = wall;
-        this.shop = new Shop(Global.baseValue*25,buy);
+        this.shop = new Shop(Global.baseValue*50,buy);
         System.out.println(this.shop.getShop().get(0).getMaxLevel());
 
     };

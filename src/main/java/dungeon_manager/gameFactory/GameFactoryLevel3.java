@@ -103,7 +103,7 @@ public class GameFactoryLevel3 implements GameFactory {
         buy[6] = sb;
         buy[7] = wall;
 
-        this.shop = new Shop(Global.baseValue*16,buy);
+        this.shop = new Shop(Global.baseValue*13,buy);
 
     };
 
