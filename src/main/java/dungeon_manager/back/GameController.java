@@ -204,7 +204,7 @@ public class GameController extends SQLException {
         if (game.getProtoHero() != null) {
             return game.getMovementManager().getPaths(game.getProtoHero(), game.getMap());
         } else{
-            return new ArrayList<>();
+            return null;
         }
     }
 
