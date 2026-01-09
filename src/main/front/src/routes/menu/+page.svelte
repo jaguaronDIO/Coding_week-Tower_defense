@@ -15,14 +15,6 @@
     goto("/level_selection");
   }
 
-  function sandboxGame(){
-    goto("/game");
-  }
-
-  function endlessGame(){
-    goto("/game");
-  }
-
   function manageAccount() {
     goto("/manage_account");
   }
@@ -65,8 +57,6 @@
   <div class="menu-buttons">
     <button on:click={gotoTutorial}>Tutorial </button>
     <button on:click={gotoselectLevel}>History Mode </button>
-    <button on:click={sandboxGame}>Sandbox Mode </button>
-    <button on:click={endlessGame}>Endless Mode </button>
     <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
   </div>
