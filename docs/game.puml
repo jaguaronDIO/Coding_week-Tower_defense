@@ -1,0 +1,616 @@
+@startuml Dungeon Manager
+
+' ==================== Core Game Classes ====================
+package "dungeon_manager.back" {
+    class Game {
+        - PV: int
+        - map: Mappy
+        - shop: Shop
+        - posables: ArrayList<Posable>
+        - heroes: ArrayList<Hero>
+        - monsters: ArrayList<Monster>
+        - waves: ArrayList<Waves>
+        - numWaves: int
+        - movementManager: MovementManager
+        - combatManager: CombatManager
+        - inBattle: boolean
+        - timer: ArrayList<Integer>
+        - level: int
+        - win: boolean
+        - inWaves: boolean
+        + getStar(): int
+        + update(): void
+        + goToWave(): void
+        + Purchase(x: int, y: int, posable: Posable): void
+        + Sell(x: int, y: int): void
+        + upgrade(x: int, y: int): boolean
+        + hasWon(): boolean
+        + hasLost(): boolean
+    }
+
+    class Session {
+        - level: int
+        - currentLevel: int
+        - stars: int[]
+        - in_play: boolean
+        + createGame(): Game
+        + finish(game: Game): void
+        + lvl_up(): void
+        + incrementCurrentLevel(): void
+        + decreaseCurrentLevel(): void
+    }
+
+    class Mappy {
+        - mappy: Case[][]
+        - heroEntrances: List<int[]>
+        - oldTechPos: int[]
+        + getCase(x: int, y: int): Case
+        + setCase(x: int, y: int, p: Posable): void
+        + construct(x: int, y: int, pos: Posable, inBattle: boolean): boolean
+        + sell(x: int, y: int): int
+        + isValid(): boolean
+        + has_way(start: int[], end: int[]): boolean
+        + setEntrance(x: int, y: int): void
+        + setOldTech(x: int, y: int): void
+    }
+
+    class Case {
+        - pos: Posable
+        - constructible: boolean
+        + construct(pos: Posable, inBattle: boolean): boolean
+        + sell(inBattle: boolean): int
+        + isEmpty(): boolean
+        + isCrossable(): boolean
+        + isWalkable(): boolean
+    }
+
+    class Waves {
+        - heros: ArrayList<Hero>
+        - nbSpawnAndCooldown: ArrayList<int[]>
+        - partialWave: int
+        + spawnHero(caseSpawn: int[]): Hero
+        + isFinished(): boolean
+        + getSpawn(): int
+        + getCooldown(): int
+    }
+
+    class Global {
+        + {static} mapNblines: int
+        + {static} mapNbCol: int
+        + {static} CaseHeight: int
+        + {static} CaseWidth: int
+        + {static} baseHealth: int
+        + {static} baseDamage: int
+        + {static} getCaseCenter(casePos: int[]): int[]
+        + {static} getCaseFromHeroPos(heroPos: int[]): int[]
+    }
+}
+
+' ==================== Units ====================
+package "dungeon_manager.back.unit" {
+    abstract class Unit {
+        # type: String
+        # position: int[]
+        # health: int
+        # damage: int
+        # depCooldown: int
+        # currentCooldown: int
+        # atkCooldown: int
+        # currentAtkCooldown: int
+        # range: int
+        # triggerRange: int
+        # inCombat: boolean
+        # direction: int
+        + {abstract} get_damage(): int
+        + {abstract} copy(): Unit
+        + {abstract} accept(drawer: Drawer): void
+        + attack(): int
+        + move(direction: int): void
+    }
+
+    package "Hero" {
+        abstract class Hero {
+            # movements: ArrayList<int[]>
+            # damageToBase: int
+            # value: int
+            # currentMovement: int[]
+            # dist: int
+            # movementStrategy: MovementStrategy
+            + move(): void
+            + {abstract} copy(): Hero
+            + setMovements(movements: ArrayList<int[]>): void
+        }
+
+        class Corpo {
+            + copy(): Corpo
+            + accept(drawer: Drawer): void
+        }
+
+        class Merc {
+            + copy(): Merc
+            + accept(drawer: Drawer): void
+        }
+
+        class Stan {
+            + copy(): Stan
+            + accept(drawer: Drawer): void
+        }
+    }
+
+    package "Monster" {
+        abstract class Monster {
+            # originalPosition: int[]
+            # matricule: int[]
+            + getToOriginalPosition(): void
+            + hasToDie(): void
+            + {abstract} copy(): Monster
+        }
+
+        class Sbire {
+            + copy(): Sbire
+            + accept(drawer: Drawer): void
+        }
+
+        class Stagiaires {
+            + copy(): Stagiaires
+            + accept(drawer: Drawer): void
+        }
+    }
+}
+
+' ==================== Posables ====================
+package "dungeon_manager.back.posable" {
+    abstract class Posable {
+        # value: int
+        # max_level: int
+        # level: int
+        # position: int[]
+        # dangerosity: int
+        # sold: boolean
+        # isAttacking: boolean
+        + {abstract} getName(): String
+        + {abstract} upgrade(): void
+        + {abstract} crossable(): boolean
+        + {abstract} walkable(): boolean
+        + {abstract} accept(drawer: Drawer): void
+        + {abstract} copy(): Posable
+        + sell(): int
+        + sellValue(): int
+    }
+
+    class Wall {
+        + getName(): String
+        + upgrade(): void
+        + crossable(): boolean
+        + walkable(): boolean
+        + copy(): Wall
+    }
+
+    class Objective {
+        - type: String
+        + getName(): String
+        + crossable(): boolean
+        + walkable(): boolean
+        + copy(): Objective
+    }
+
+    package "turret" {
+        abstract class Turret {
+            # range: int
+            # damage: int
+            # attackCooldown: int
+            # active: boolean
+            # atkRange: int
+            # direction: int
+            + attack(): int
+            + {abstract} copy(): Turret
+        }
+
+        class MachineGunTurret {
+            + upgrade(): void
+            + copy(): MachineGunTurret
+        }
+
+        class RocketTurret {
+            + upgrade(): void
+            + copy(): RocketTurret
+        }
+
+        class UpBaseTurret {
+            + upgrade(): void
+            + copy(): UpBaseTurret
+        }
+
+        class DownBaseTurret {
+            + upgrade(): void
+            + copy(): DownBaseTurret
+        }
+
+        class LeftBaseTurret {
+            + upgrade(): void
+            + copy(): LeftBaseTurret
+        }
+
+        class RightBaseTurret {
+            + upgrade(): void
+            + copy(): RightBaseTurret
+        }
+    }
+
+    package "trap" {
+        abstract class Trap {
+            # damage: int
+            # cooldown: int
+            # currentCooldown: int
+            + attack(): int
+            + act(flag: boolean): void
+            + {abstract} copy(): Trap
+        }
+
+        class SpikeTrap {
+            + upgrade(): void
+            + copy(): SpikeTrap
+        }
+
+        class Landmine {
+            + upgrade(): void
+            + copy(): Landmine
+            + attack(): int
+        }
+
+        class Caltrop {
+            + upgrade(): void
+            + copy(): Caltrop
+        }
+    }
+
+    package "spawner" {
+        abstract class Spawner {
+            # monster: Monster
+            # maxMonster: int
+            # currentMonster: int
+            # spawnCooldown: int
+            # currentSpawnCooldown: int
+            + spawn(): Monster
+            + spawn(forced: boolean): Monster
+            + {abstract} copy(): Spawner
+        }
+
+        class SbireSpawner {
+            + copy(): SbireSpawner
+        }
+
+        class StagiaireSpawner {
+            + copy(): StagiaireSpawner
+        }
+    }
+}
+
+' ==================== Shop ====================
+package "dungeon_manager.back.shop" {
+    interface ShopInterface {
+        + buy(money: int): void
+        + sell(money: int): void
+        + setMoney(money: int): void
+        + getMoney(): int
+    }
+
+    class Shop {
+        - money: int
+        - CaseAccess: boolean[][][]
+        - shop: Posable[]
+        + buy(money: int): void
+        + sell(money: int): void
+        + checkMoney(money: int): boolean
+        + getCaseShop(x: int, y: int): ArrayList<Posable>
+    }
+}
+
+' ==================== Movement ====================
+package "dungeon_manager.back.movement" {
+    interface MovementStrategy {
+        + getMovements(x: int, y: int, targetX: int, targetY: int, mappy: Mappy): ArrayList<int[]>
+        + getPath(x: int, y: int, targetX: int, targetY: int, mappy: Mappy): ArrayList<int[]>
+    }
+
+    class ShortestPathStrategy {
+        - bfs(startX: int, startY: int, targetX: int, targetY: int, mappy: Mappy): ArrayList<int[]>
+        - convertMovements(path: ArrayList<int[]>): ArrayList<int[]>
+        + getMovements(...): ArrayList<int[]>
+        + getPath(...): ArrayList<int[]>
+    }
+
+    class SafestPathStrategy {
+        - dijkstra(startX: int, startY: int, targetX: int, targetY: int, mappy: Mappy): ArrayList<int[]>
+        - getCaseDangerositiy(x: int, y: int, mappy: Mappy): int
+        - inRange(...): boolean
+        + getMovements(...): ArrayList<int[]>
+        + getPath(...): ArrayList<int[]>
+    }
+
+    class MovementManager {
+        + setAllMovements(heroes: ArrayList<Hero>, mappy: Mappy): void
+        + setMovements(hero: Hero, mappy: Mappy): void
+        + move(heroes: ArrayList<Hero>): void
+        + move_monster(monsters: ArrayList<Monster>): void
+        + getPaths(heroes: ArrayList<Hero>, mappy: Mappy): List<ArrayList<int[]>>
+    }
+}
+
+' ==================== Combat ====================
+package "dungeon_manager.back.combat" {
+    class CombatManager {
+        - vacant_turrets: List<Turret>
+        - heroes: List<Hero>
+        - monsters: List<Monster>
+        - battle: List<Shoot>
+        - fights: List<Fight>
+        - traps: List<Trap>
+        - objective: Objective
+        - walls: boolean[][]
+        + add(hero: Hero): void
+        + add(monster: Monster): void
+        + add(turret: Turret): void
+        + affect(turret: Turret, hero: Hero): void
+        + affect(monster: Monster, hero: Hero): void
+        + proceed_battle(): void
+        + liberate(): void
+        + hurt_player(): int
+    }
+
+    class Shoot {
+        + {final} turret: Turret
+        + {final} hero: Hero
+    }
+
+    class Fight {
+        + {final} hero: Hero
+        + {final} monster: Monster
+    }
+}
+
+' ==================== Game Factory ====================
+package "dungeon_manager.gameFactory" {
+    interface GameFactory {
+        + createGame(): Game
+        + createMap(): void
+        + createShop(): void
+        + createWave(nb_wave: int, Entrance: int[]): Waves
+        + createWaves(): void
+    }
+
+    class GameFactoryLevel1 {
+        - mappy: Mappy
+        - shop: Shop
+        - waves: ArrayList<Waves>
+        - timers: ArrayList<Integer>
+        + createGame(): Game
+    }
+
+    class GameFactoryLevel2 {
+        - mappy: Mappy
+        - shop: Shop
+        - waves: ArrayList<Waves>
+        - timers: ArrayList<Integer>
+        - posables: ArrayList<Posable>
+        + createGame(): Game
+    }
+
+    class GameFactoryLevel3 {
+        - mappy: Mappy
+        - shop: Shop
+        - waves: ArrayList<Waves>
+        - timers: ArrayList<Integer>
+        - posables: ArrayList<Posable>
+        + createGame(): Game
+    }
+
+    class GameFactoryLevelAll {
+        - mappy: Mappy
+        - shop: Shop
+        - waves: ArrayList<Waves>
+        - timers: ArrayList<Integer>
+        - posables: ArrayList<Posable>
+        + createGame(): Game
+    }
+}
+
+' ==================== Database ====================
+package "dungeon_manager.back.bdd" {
+    class Database {
+        - connection: Connection
+        + newConnection(name: String): void
+        + createTablePlayers(): void
+        + createTableGames(): void
+        + addPlayer(player_id: int, username: String, password: String): boolean
+        + addGame(game_id: int, serialized_session: String, player_id: int): void
+        + checkConnexionPlayer(username: String, password: String): boolean
+        + getLastSession(player_id: int): String
+    }
+
+    class LoginRequest {
+        - username: String
+        - password: String
+    }
+}
+
+' ==================== Frontend ====================
+package "dungeon_manager.front" {
+    interface DrawerVisitor {
+        + drawCorpo(corpo: Corpo, i: int, j: int): void
+        + drawMerc(merc: Merc, i: int, j: int): void
+        + drawStan(stan: Stan, i: int, j: int): void
+        + drawWall(wall: Wall, i: int, j: int): void
+        + drawMachineGunTurret(...): void
+        + drawSpikeTrap(...): void
+        + drawShop(): void
+    }
+
+    class Drawer {
+        + s: Screen
+        + drawUser(i: int, j: int): void
+        + drawEmpty(i: int, j: int): void
+        + drawShop(): void
+        + drawHealth(currentHealth: int, maxHealth: int): void
+    }
+
+    class Termi {
+        + {static} main(args: String[]): void
+        + {static} userMoveMap(keyStroke: KeyStroke, playerPosition: int[]): void
+        + {static} userMoveShop(...): int
+    }
+}
+
+' ==================== DTOs ====================
+package "dungeon_manager.back.dto" {
+    class GameEndDTO <<record>> {
+        + ended: boolean
+        + win: boolean
+        + stars: int
+    }
+
+    class PlayerStateDTO <<record>> {
+        + money: int
+        + health: int
+    }
+
+    class WaveStateDTO <<record>> {
+        + inBattle: boolean
+        + inWaves: boolean
+        + currentWave: int
+    }
+
+    class GridCellDTO <<record>> {
+        + x: int
+        + y: int
+        + type: String
+    }
+
+    class PosableDTO <<record>> {
+        + id: String
+        + name: String
+        + price: int
+        + level: int
+        + maxLevel: int
+    }
+
+    class SessionDTO <<record>> {
+        + level: int
+        + currentLevel: int
+        + stars: int[]
+    }
+}
+
+' ==================== Controller ====================
+package "dungeon_manager.back" {
+    class GameController {
+        - game: Game
+        - session: Session
+        - db: Database
+        - player_id: int
+        + getGrid(): GridCellDTO[][]
+        + getShop(x: int, y: int): List<PosableDTO>
+        + buy(req: BuyRequest): void
+        + startWave(): void
+        + updateGame(): void
+        + login(request: LoginRequest): ResponseEntity<?>
+    }
+
+    class LaunchGame {
+        + {static} main(args: String[]): void
+    }
+}
+
+' ==================== Relationships ====================
+
+' Game relationships
+Game *-- Mappy
+Game *-- Shop
+Game *-- "many" Waves
+Game *-- MovementManager
+Game *-- CombatManager
+Game o-- "many" Hero
+Game o-- "many" Monster
+Game o-- "many" Posable
+
+' Session creates Game
+Session ..> Game : creates
+
+' Mappy contains Cases
+Mappy *-- "many" Case
+Case o-- Posable
+
+' Unit hierarchy
+Unit <|-- Hero
+Unit <|-- Monster
+Hero <|-- Corpo
+Hero <|-- Merc
+Hero <|-- Stan
+Monster <|-- Sbire
+Monster <|-- Stagiaires
+
+' Posable hierarchy
+Posable <|-- Wall
+Posable <|-- Objective
+Posable <|-- Turret
+Posable <|-- Trap
+Posable <|-- Spawner
+
+' Turret implementations
+Turret <|-- MachineGunTurret
+Turret <|-- RocketTurret
+Turret <|-- UpBaseTurret
+Turret <|-- DownBaseTurret
+Turret <|-- LeftBaseTurret
+Turret <|-- RightBaseTurret
+
+' Trap implementations
+Trap <|-- SpikeTrap
+Trap <|-- Landmine
+Trap <|-- Caltrop
+
+' Spawner implementations
+Spawner <|-- SbireSpawner
+Spawner <|-- StagiaireSpawner
+Spawner o-- Monster
+
+' Shop
+ShopInterface <|.. Shop
+Shop o-- "many" Posable
+
+' Movement
+MovementStrategy <|.. ShortestPathStrategy
+MovementStrategy <|.. SafestPathStrategy
+Hero --> MovementStrategy
+MovementManager ..> MovementStrategy
+
+' Combat
+CombatManager o-- "many" Turret
+CombatManager o-- "many" Hero
+CombatManager o-- "many" Monster
+CombatManager o-- "many" Trap
+CombatManager *-- "many" Shoot
+CombatManager *-- "many" Fight
+Shoot --> Turret
+Shoot --> Hero
+Fight --> Hero
+Fight --> Monster
+
+' Game Factory
+GameFactory <|.. GameFactoryLevel1
+GameFactory <|.. GameFactoryLevel2
+GameFactory <|.. GameFactoryLevel3
+GameFactory <|.. GameFactoryLevelAll
+GameFactory ..> Game : creates
+
+' Visitor pattern
+DrawerVisitor <|.. Drawer
+Posable ..> Drawer
+Unit ..> Drawer
+
+' Controller
+GameController --> Game
+GameController --> Session
+GameController --> Database
+
+@enduml
