@@ -8,6 +8,8 @@ import dungeon_manager.back.posable.trap.Landmine;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Merc;
+import dungeon_manager.back.unit.Hero.Stan;
 import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.back.unit.Monster.Stagiaires;
 
@@ -18,6 +20,8 @@ public interface DrawerVisitor {
     void drawCosts(int money, int x, int y, boolean accepted);
     void drawCategoryTitle(String title, int x, int y);
     void drawCorpo(Corpo corpo, int i, int j);
+    void drawMerc(Merc merc, int i, int j);
+    void drawStan(Stan stan, int i, int j);
     void drawSbire(Sbire sbire, int i, int j);
     void drawStagiaires(Stagiaires stagiaire, int i, int j);
     void drawWall(Wall wall, int i, int j);

@@ -16,7 +16,7 @@ public class Corpo extends Hero {
         super.damageToBase = 1;
         super.depCooldown = Global.baseCooldown;
         super.currentCooldown = Global.baseCooldown;
-        super.atkCooldown = Global.baseDamage;
+        super.atkCooldown = Global.baseCooldown;
         super.currentAtkCooldown = Global.baseCooldown;
         super.value = (int) (Global.baseValue * 0.05);
         super.range = 3;

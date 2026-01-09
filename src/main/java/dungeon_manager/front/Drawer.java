@@ -12,6 +12,8 @@ import dungeon_manager.back.posable.trap.Landmine;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Merc;
+import dungeon_manager.back.unit.Hero.Stan;
 import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.unit.Monster.Stagiaires;
@@ -91,6 +93,17 @@ public class Drawer implements DrawerVisitor{
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
         s.setCharacter(i, j, new TextCharacter('C').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
+    }
+
+    @Override
+    public void drawMerc(Merc merc, int i, int j) {
+        // corpo is C
+        s.setCharacter(i, j, new TextCharacter('M').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
+    }
+
+    public void drawStan(Stan stan, int i, int j) {
+        // corpo is C
+        s.setCharacter(i, j, new TextCharacter('B').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
     }
 
     @Override
