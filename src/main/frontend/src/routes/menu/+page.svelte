@@ -1,12 +1,6 @@
 <script>
   import { goto } from "$app/navigation";
-
-
-  // Mock user data; in real app, fetch from server or store
-  let user = {
-    name: 'Player1',
-    level: 5
-  };
+  
 
   function gotoTutorial(){
     goto("/tutorial")
@@ -51,13 +45,11 @@
 </style>
 
 <div class="menu-container">
-  <h2>Welcome, {user.name}!</h2>
-  <div class="user-info">Level: {user.level}</div>
+  <h2>Welcome !</h2>
 
   <div class="menu-buttons">
     <button on:click={gotoTutorial}>Tutorial </button>
     <button on:click={gotoselectLevel}>History Mode </button>
-    <button on:click={manageAccount}>Manage Account</button>
     <button on:click={disconnect}>Disconnect</button>
   </div>
 </div>
