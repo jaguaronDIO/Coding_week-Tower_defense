@@ -18,7 +18,7 @@ public class Objective extends Posable {
     }
 
     @Override
-    public int sell() {
+    public int sellValue() {
         return value;
     }
 

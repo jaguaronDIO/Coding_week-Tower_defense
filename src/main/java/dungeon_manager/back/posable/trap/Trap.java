@@ -27,8 +27,6 @@ public abstract class Trap extends Posable {
         return damage;
     }
 
-    public abstract int sell();
-
     @Override
     public boolean walkable(){
         return true;

@@ -25,6 +25,10 @@ public abstract class Posable {
         this.sold = false;
     }
 
+    public int sellValue(){
+        return Math.toIntExact(Math.round(value*0.42));
+    }
+
     public boolean isAttacking() {
         return isAttacking;
     }
@@ -55,7 +59,10 @@ public abstract class Posable {
         return sold;
     }
 
-    public abstract int sell();
+    public int sell(){
+        this.sold = true;
+        return this.sellValue();
+    };
 
     public abstract void upgrade();
     public abstract void upgrade_value();

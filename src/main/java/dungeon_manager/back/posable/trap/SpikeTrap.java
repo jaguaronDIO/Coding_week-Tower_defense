@@ -23,12 +23,6 @@ public class SpikeTrap extends Trap{
     }
 
 
-    @Override
-    public int sell() {
-        this.sold = true;
-        return Math.toIntExact(Math.round(value*0.6));
-    }
-
     public void setCooldown(int cooldown) {
         this.cooldown = cooldown;
     }

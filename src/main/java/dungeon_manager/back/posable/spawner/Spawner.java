@@ -31,8 +31,6 @@ public abstract class Spawner extends Posable {
         return true;
     }
 
-    public abstract int sell();
-
     public int getMaxMonster(){
         return this.maxMonster;
     }
