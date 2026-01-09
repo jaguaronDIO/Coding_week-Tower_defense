@@ -409,8 +409,35 @@
     padding: 1.5rem;
     border-radius: 12px;
     width: 320px;
+
+    max-height: 80vh;              /* IMPORTANT */
+    display: flex;
+    flex-direction: column;
+
     box-shadow: 0 0 30px rgba(45,226,230,0.4);
   }
+
+  .shop-items {
+    overflow-y: auto;              /* SCROLL HERE */
+    flex: 1;                       /* Take remaining space */
+    margin-bottom: 0.75rem;
+    padding-right: 4px;            /* Avoid scrollbar overlap */
+  }
+
+  .shop-items::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .shop-items::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .shop-items::-webkit-scrollbar-thumb {
+    background: rgba(45,226,230,0.5);
+    border-radius: 4px;
+  }
+
+
 
   .shop h2 { margin-bottom: 1rem; color: var(--neon-cyan); }
   .shop-item {
@@ -626,15 +653,18 @@
             </div>
           {/if}
 
-          {#each shopItems as item}
-            <button class="shop-item" on:click={() => buy(item)} type="button">
-              <strong>{item.name}</strong>
-              {#if item.maxLevel != 0}
-              <span>Lvl {item.level}/{item.maxLevel}</span>
-              {/if}
-              <span class="price">{item.price} 💰</span>
-            </button>
-          {/each}
+          <div class="shop-items">
+            {#each shopItems as item}
+              <button class="shop-item" on:click={() => buy(item)} type="button">
+                <strong>{item.name}</strong>
+                {#if item.maxLevel != 0}
+                  <span>Lvl {item.level}/{item.maxLevel}</span>
+                {/if}
+                <span class="price">{item.price} 💰</span>
+              </button>
+            {/each}
+          </div>
+
           
           <button
             class="shop-item upgrade"
