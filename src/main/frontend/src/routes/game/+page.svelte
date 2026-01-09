@@ -97,7 +97,7 @@
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
     WALL: "/sprites/Posables/wall.JPG",
-    MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
+    MACHINEGUNTURRET: "/sprites/Posables/turret.jpeg",
     SPIKETRAP: "/sprites/Posables/spikeTrap.jpg",
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
