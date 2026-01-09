@@ -1,22 +1,28 @@
 import { json } from '@sveltejs/kit';
 import { PUBLIC_API_URL } from '$env/static/public';
 
-export const POST = async ({ request }) => {
+export const POST = async ({ request, fetch }) => {
   const { username, password } = await request.json();
 
-  const response = await fetch(`${PUBLIC_API_URL}/api/login`, {
+  const response = await fetch(`http://localhost:8080/api/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password })
   });
 
+  console.log('Status:', response.status); // ← Ajouter ceci
+
+  const data = await response.json();
+
+  console.log('Data:', data);
   if (!response.ok) {
     return new Response(
       JSON.stringify({ message: 'Identifiants incorrects' }),
-      { status: 401 }
+      { status: 430 }
     );
   }
 
-  const data = await response.json();
+//   const data = await response.json();
   return json(data);
 };
+

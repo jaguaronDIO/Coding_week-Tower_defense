@@ -1,4 +1,4 @@
-package dungeon_manager.bdd;
+package dungeon_manager.back.bdd;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
