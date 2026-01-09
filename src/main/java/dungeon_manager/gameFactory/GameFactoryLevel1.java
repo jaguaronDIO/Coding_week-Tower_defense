@@ -45,6 +45,12 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setFirstShop(shop);
         game.setTimer(timers);
         game.getCombatManager().setObjective(mappy.getOldTech());
+        game.setString("""
+    Bienvenue, sous-directeur.
+    Ici, vous allez apprendre à mater du "héros" 
+    à l'aide de cette magnifique tourelle à disposition !
+    
+    """);
         return game;
     };
 
@@ -52,7 +58,7 @@ public class GameFactoryLevel1 implements GameFactory {
     public void createMap(){
         Mappy map = new Mappy();
         map.setEntrance(0,0);
-        map.setOldTech(Global.mapNblines-1,Global.mapNbCol-1);
+        map.setOldTech(Global.mapNblines-1,4);
         this.mappy = map;
     };
 

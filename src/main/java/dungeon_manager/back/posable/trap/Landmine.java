@@ -7,7 +7,7 @@ public class Landmine extends Trap{
 
     public Landmine(int max_level){
         super(max_level);
-        super.damage = (int) (Global.baseHealth*1.6);
+        super.damage = (int) (Global.baseHealth*3);
         this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*5;
         this.currentCooldown = Global.baseCooldown*3;
         super.value = (int) (Global.baseValue * 2);

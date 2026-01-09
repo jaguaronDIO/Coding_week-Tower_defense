@@ -56,6 +56,6 @@ public class StagiaireSpawner extends Spawner {
 
     @Override
     public String getName() {
-        return "Sbire Spawner";
+        return "Stagiaire Spawner";
     }
 }
