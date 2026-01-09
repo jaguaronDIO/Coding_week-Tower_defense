@@ -40,7 +40,8 @@ public class GameController extends SQLException {
         this.db = new Database();
         db.newConnection("dungeon.db");
         db.createTablePlayers();
-        this.player_id = -1;
+        db.createTableGames();
+//        this.player_id = -1;
     }
 
     // Return global info
@@ -222,7 +223,9 @@ public class GameController extends SQLException {
 
         if (isValid) {
             this.player_id = db.getIdPLayerFromUsername(request.getUsername());
+            System.out.printf("Dans game controller %d\n", this.player_id);
             String serialized_session_filename = db.getLastSession(player_id);
+            System.out.println(serialized_session_filename);
             try {
             FileInputStream file = new FileInputStream(serialized_session_filename);
             ObjectInputStream in = new ObjectInputStream(file);
@@ -282,6 +285,7 @@ public class GameController extends SQLException {
             var ancient = db.getLastSessionId(this.player_id);
             db.deleteGame(ancient);
             // ajout a bdd
+            System.out.println(this.player_id);
             db.addGame(newSave, filename,this.player_id);
 
         } catch (IOException ex) {

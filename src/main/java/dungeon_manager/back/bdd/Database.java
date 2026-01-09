@@ -95,7 +95,8 @@ public class Database {
     }
 
     public void createTableGames() throws SQLException {
-        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, serialized_game TEXT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
+        System.out.println("Creating table Games");
+        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, serialized_session TEXT, player_id INT, FOREIGN KEY (player_id) REFERENCES Players(player_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, games);
         this.closeStatement(stmt);
@@ -113,18 +114,18 @@ public class Database {
         return true;
     }
 
-    public void addGame(int game_id, String serialized_game, int player) throws SQLException {
-        String adder = "INSERT INTO Games(game_id, serialized_game, player) VALUES (?, ?, ?)";
+    public void addGame(int game_id, String serialized_session, int player_id) throws SQLException {
+        String adder = "INSERT INTO Games(game_id, serialized_session, player_id) VALUES (?, ?, ?)";
         var stmt = this.getConnection().prepareStatement(adder);
         stmt.setInt(1, game_id);
-        stmt.setString(2, serialized_game);
-        stmt.setInt(3, player);
+        stmt.setString(2, serialized_session);
+        stmt.setInt(3, player_id);
         this.executeQueryUpdate(this.getConnection(), stmt, adder);
         this.closeStatement(stmt);
     }
 
     public void deleteGame(int game_id) throws SQLException{
-        String delete_game = "DELETE FROM players WHERE game_id = ?;";
+        String delete_game = "DELETE FROM Games WHERE game_id = ?;";
         var prep_del_game = this.getConnection().prepareStatement(delete_game);
         prep_del_game.setInt(1, game_id);
         this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
@@ -132,15 +133,15 @@ public class Database {
         this.closeStatement(prep_del_game);
     }
 
-    public void deletePlayer(int player) throws SQLException {
-        String delete_game = "DELETE FROM Games WHERE player = ?;";
+    public void deletePlayer(int player_id) throws SQLException {
+        String delete_game = "DELETE FROM Games WHERE player_id = ?;";
         var prep_del_game = this.getConnection().prepareStatement(delete_game);
-        prep_del_game.setInt(1, player);
+        prep_del_game.setInt(1, player_id);
         this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
 
         String delete_player = "DELETE FROM players WHERE player_id = ?;";
         var prep_del_player = this.getConnection().prepareStatement(delete_player);
-        prep_del_player.setInt(1, player);
+        prep_del_player.setInt(1, player_id);
         this.executeQueryUpdate(this.getConnection(), prep_del_player, delete_player);
 
         this.closeStatement(prep_del_player);
@@ -164,6 +165,8 @@ public class Database {
         stmt2.setString(1, username);
         ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
         var res = resultSet.getInt("player_id");
+
+        System.out.printf("resultat de res %d\n", res);
         this.closeStatement(stmt2);
         return res;
     }
@@ -197,7 +200,7 @@ public class Database {
     }
 
     public String getLastSession(int player_id) throws SQLException {
-        String searcher = "SELECT serialized_sesssion FROM Games WHERE player_id=? ORDER BY DESC LIMIT 1;"; //normalement il en existe une seule
+        String searcher = "SELECT serialized_session FROM Games WHERE player_id=? ORDER BY serialized_session DESC LIMIT 1;"; //normalement il en existe une seule
         var stmt2 = this.getConnection().prepareStatement(searcher);
         stmt2.setInt(1, player_id);
         ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
