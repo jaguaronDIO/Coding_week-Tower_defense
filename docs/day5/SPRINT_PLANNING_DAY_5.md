@@ -3,4 +3,5 @@
 - lien bdd-front
 - terminer front
 - rajouter menu de selection de niveau
+- faire la vidéo '^'
 - créer un .sh pour lancer le projet (si on a le temps)
