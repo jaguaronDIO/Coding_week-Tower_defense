@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api")
@@ -85,8 +86,7 @@ public class GameController {
 
     @PostMapping("/reset")
     public void reset() {
-        GameFactory gameFactory = new GameFactoryLevel1();
-        game = gameFactory.createGame();
+        game = session.createGame();
     }
 
     @GetMapping("/wave/state")
@@ -172,6 +172,19 @@ public class GameController {
         game = session.createGame();
     }
 
+    @GetMapping("/game/end")
+    public GameEndDTO getGameEnd() {
+        if (game.hasWon()) {
+            session.finish(game);
+            return new GameEndDTO(true, true, game.getStar());
+        }
+
+        if (game.hasLost()) {
+            return new GameEndDTO(true, false, 0);
+        }
+
+        return new GameEndDTO(false, false, 0);
+    }
 
 
 }
