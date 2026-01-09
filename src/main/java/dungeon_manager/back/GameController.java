@@ -18,10 +18,11 @@ import java.util.List;
 public class GameController {
 
     private Game game;
+    private Session session;
 
     public GameController() {
-        GameFactory gameFactory = new GameFactoryLevel1();
-        game = gameFactory.createGame();
+        this.session = new Session();
+        game = session.createGame();
     }
 
     // Return global info
@@ -156,6 +157,20 @@ public class GameController {
         return 0;
     }
 
+    @GetMapping("/session")
+    public SessionDTO getSession() {
+        return new SessionDTO(
+                session.getLevel(),
+                session.getCurrentLevel(),
+                session.getStars()
+        );
+    }
+
+    @PostMapping("/session/select/{level}")
+    public void selectLevel(@PathVariable int level) {
+        session.setCurrentLevel(level);
+        game = session.createGame();
+    }
 
 
 
