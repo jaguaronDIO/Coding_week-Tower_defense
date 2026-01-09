@@ -104,7 +104,7 @@ public class GameController {
     }
 
     @GetMapping("/heroes")
-    public List<UnitDTO> getHeroes() {
+    public synchronized List<UnitDTO> getHeroes() {
         return game.getHeroes().stream()
                 .map(hero -> {
                     int[] cell = hero.getPosition();
@@ -118,7 +118,7 @@ public class GameController {
     }
 
     @GetMapping("/monsters")
-    public List<UnitDTO> getMonsters() {
+    public synchronized List<UnitDTO> getMonsters() {
         return game.getMonsters().stream()
                 .map(monster -> {
                     int[] cell = monster.getPosition();
@@ -132,7 +132,7 @@ public class GameController {
     }
 
     @PostMapping("/updateGame")
-    public void updateGame() {
+    public synchronized void updateGame() {
         if (!(game.hasLost() || game.hasWon())){
             game.update();
         }
