@@ -314,7 +314,7 @@ public class Game {
                 this.shop.buy(cp.getValue());
                 combatManager.add(cp);
                 posables.add(cp);
-                if (!inBattle && !getHeroesofWaves().isEmpty()){
+                if (!getHeroesofWaves().isEmpty()){
                     this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
                 }
             }
@@ -327,7 +327,7 @@ public class Game {
         if (value >= 0) {
             this.shop.sell(value);
             this.clean();
-            if(!inBattle && !this.getHeroesofWaves().isEmpty()){
+            if(!this.getHeroesofWaves().isEmpty()){
                 this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
 
             }
