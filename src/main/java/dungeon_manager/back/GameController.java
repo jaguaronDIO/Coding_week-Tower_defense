@@ -178,7 +178,6 @@ public class GameController {
     public GameEndDTO getGameEnd() {
         session.finish(game);
         if (game.hasWon()) {
-            session.finish(game);
             return new GameEndDTO(true, true, game.getStar());
         }
 
