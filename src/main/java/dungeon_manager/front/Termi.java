@@ -19,6 +19,7 @@ import dungeon_manager.gameFactory.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Termi {
 
@@ -106,6 +107,7 @@ public class Termi {
             int[] selected = null;
             ArrayList<Posable> shopTemp = new ArrayList<>();
             int posShop = 0;
+            int gameSpeed = 16;
 
             //Et là on initialise un drawer, qui s'occupera de dessiner ce qu'il faut
             Drawer drawer = new Drawer();
@@ -137,6 +139,7 @@ public class Termi {
                 KeyStroke keyStroke = screen.pollInput(); //Prends l'input
 
                 if (keyStroke != null) { //S'il y en a : réalise l'action associée
+
                     if (keyStroke.getCharacter() != null) {
                         if (keyStroke.getCharacter().equals('w')) {
                             game.goToWave();
@@ -147,6 +150,16 @@ public class Termi {
                             selected = new int[]{playerPosition[1] / Global.CaseWidth - 1, playerPosition[0] / Global.CaseHeight - 1};
                             shopTemp = game.getShoppy(selected[0], selected[1]);
                             initialyzePosCaseShop(shopTemp);
+                        }
+                        if (keyStroke.getCharacter().equals('+')) {
+                            gameSpeed = Math.max(1, gameSpeed - 1);
+                        }
+                        if (keyStroke.getCharacter().equals('-')){
+                            gameSpeed = Math.min(16, gameSpeed + 1);
+                        }
+                        if (keyStroke.getCharacter().equals(' ') && inShop){
+                            System.out.println("spacebar");
+                            game.upgrade(selected[0], selected[1]);
                         }
                     }
                     if (keyStroke.getKeyType() == KeyType.Escape || keyStroke.getKeyType() == KeyType.EOF) {
@@ -180,6 +193,10 @@ public class Termi {
                 game.update();
 
                 if (inShop) {
+                    drawer.drawShop();
+                    if (game.getMap().getCase(selected[0], selected[1]).getPos() != null) {
+                        drawer.drawUpgrade(game.getMap().getCase(selected[0], selected[1]).getPos().getValue());
+                    }
                     for (Posable p : shopTemp) {
                         p.accept(drawer);
                         int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
@@ -225,6 +242,14 @@ public class Termi {
                     monster.accept(drawer);
                 }
 
+                if (!game.isInBattle() && game.getNumWaves() < game.getWaves().size()){
+                    for (ArrayList<int[]> paths : game.getMovementManager().getPaths(game.getProtoHero(), game.getMap()) ){
+                        for (int i=1; i<paths.size()-1; i++){
+                            drawer.drawCase(paths.get(i)[0]*Global.CaseWidth + Global.minLeft, paths.get(i)[1]*Global.CaseHeight + Global.minTop);
+                        }
+                    }
+                }
+
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
                 if (inShop && !shopTemp.isEmpty()){
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[1]*Global.CaseWidth + Global.minLeft, shopTemp.get(posShop).getPosition()[0]*Global.CaseHeight + Global.minTop);
@@ -235,7 +260,11 @@ public class Termi {
 
                 screen.refresh();
 
-                Thread.sleep(16);
+                if (game.isInBattle()) {
+                    Thread.sleep(gameSpeed);
+                } else {
+                    Thread.sleep(16);
+                }
             }
 
             screen.stopScreen(); // Fermeture propre

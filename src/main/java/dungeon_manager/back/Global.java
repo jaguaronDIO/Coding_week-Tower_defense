@@ -68,7 +68,7 @@ public class Global {
     public static int terminalHeight = playingZoneHeight + minTop*2;
     public static int espaceShop = 3;
     public static Class<?>[] posClasses = new Class<?>[]{Turret.class, Trap.class, Wall.class};
-    public static String Controls = "S: shop // Enter: buy // Backspace: sell // w: startLevel // Arrows: move // Escape: quit";
+    public static String Controls = "S: shop // Enter: buy // Backspace: sell // Space : upgrade // w: startLevel // Arrows: move // Escape: quit";
     public static String messageWin = " You win!";
     public static String messageLose = "You lose!";
 }
