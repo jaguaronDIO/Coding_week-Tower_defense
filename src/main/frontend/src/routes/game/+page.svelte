@@ -76,6 +76,10 @@
   const UNIT_SCALE = 0.2; // 1/5th of a cell
   $: UNIT_SIZE = CELL_SIZE * UNIT_SCALE;
 
+  let paths: number[][][] = []; 
+  // paths[pathIndex][stepIndex] = [x, y]
+
+
 
 
 
@@ -247,7 +251,35 @@
 
 
 
-  
+  async function fetchPaths() {
+    const res = await fetch(`${BASE_URL}/getPaths`);
+    paths = await res.json();
+  }
+
+  $: pathCells = new Set<string>();
+
+  $: {
+    pathCells.clear();
+    for (const path of paths) {
+      for (const [x, y] of path) {
+        pathCells.add(`${x},${y}`);
+      }
+    }
+  }
+
+  const PATH_SPRITE = "/sprites/Map/bitume.jpg";
+
+  function getCellSprite(cell: GridCell) {
+    const key = `${cell.x},${cell.y}`;
+
+    // Only override EMPTY cells
+    if (cell.type === "EMPTY" && pathCells.has(key)) {
+        return PATH_SPRITE;
+    }
+
+    return spriteMap[cell.type] || spriteMap.EMPTY;
+  }
+
 
 
   onMount(async () => {
@@ -257,6 +289,7 @@
     await fetchUnits();
     await fetchPlayerState();
     await fetchSession();
+    await fetchPaths();
 
     waveInterval = window.setInterval(async () => {
       await updateGame();
@@ -265,6 +298,9 @@
       await fetchUnits();
       await fetchPlayerState();
       await fetchGameEnd();
+      if (!gameEnd?.ended) {
+        await fetchPaths();
+      }
       if (gameEnd?.ended) {
         if (waveInterval != null){
           clearInterval(waveInterval);
@@ -447,7 +483,7 @@
             >
               <img
                 class="cell-img"
-                src={spriteMap[cell.type] || spriteMap.EMPTY}
+                src={getCellSprite(cell)}
                 alt={cell.type}
               />
             </button>

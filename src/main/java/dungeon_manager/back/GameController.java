@@ -200,7 +200,7 @@ public class GameController extends SQLException {
 
     @GetMapping("/getPaths")
     public List<ArrayList<int[]>> getPaths(){
-        return game.getMovementManager().getPaths(game.getHeroes(), game.getMap());
+        return game.getMovementManager().getPaths(game.getProtoHero(), game.getMap());
     }
 
 
