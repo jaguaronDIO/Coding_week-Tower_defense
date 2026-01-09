@@ -66,7 +66,7 @@ public class GameFactoryLevel1 implements GameFactory {
         buy[1] = wall;
         buy[2] = trap;
         buy[3] = spawner;
-        Shop shop = new Shop(900,buy);
+        Shop shop = new Shop(Global.baseValue*100,buy);
         this.shop = shop;
 
     };
@@ -113,9 +113,9 @@ public class GameFactoryLevel1 implements GameFactory {
 
     @Override
     public void createWaves(){
-        this.timers.add(9999999);
-        this.timers.add(120);
-        this.timers.add(80);
+        this.timers.add(Global.secondCooldown*999);
+        this.timers.add(Global.secondCooldown*40);
+        this.timers.add(Global.secondCooldown*5);
         for(int i=0;i<3;i++){
             this.waves.add(createWave(i,this.mappy.getEntrances().get(0)));
         }

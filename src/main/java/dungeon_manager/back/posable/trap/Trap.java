@@ -8,7 +8,7 @@ public abstract class Trap extends Posable {
 
     protected int damage;
     public int cooldown;
-    private int currentCooldown;
+    protected int currentCooldown;
 
     public Trap(int max_level) {
         super(max_level);
@@ -52,7 +52,7 @@ public abstract class Trap extends Posable {
         }
     }
 
-    public void act(){};
+    public void act(boolean flag){};
 
     @Override
     public abstract Trap copy();

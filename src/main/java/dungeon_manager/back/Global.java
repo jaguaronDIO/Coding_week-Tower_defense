@@ -16,6 +16,15 @@ public class Global {
     public static int Gauche = 0;
     public static int Droite = 1;
 
+    public static int timePerFrame = 16; //En ms
+    public static int secondCooldown = 62;
+    public static int baseCooldown = 20; //1 action = 1/3 de secondes
+    public static int baseHealth = 2000;
+    public static int baseDamage = 220; //3 = 9 actions secondes pour qu'un monstre en tue un autre de bases
+    public static int baseTurretDamage = 800; // Une tourelle tue 3 hero qui lui passes devant ( en 8 action soit le nombre d'avancée des mobs )
+    public static int baseTurretRange =  9; //De tel sorte que ce qui soit dit dessus reste vrai
+    public static int baseValue = 8000;
+
     public static int [] getCaseCenter(int[] casePos){
         int[] res = new int[2];
         res[0] = casePos[0]*CaseWidth + CaseWidth/2;
@@ -37,6 +46,16 @@ public class Global {
         res[1] = heroPos[1]/CaseHeight;
         return res;
     }
+
+    public static int getmaxUpgrade(int level){
+        if(level>=10){
+            return 3;
+        } else if(level >= 3){
+            return 2;
+        }
+        return 1;
+    }
+
     public static int minLeft = 5;
     public static int minTop = 5;
     public static int shopWidth = 100;
