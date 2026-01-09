@@ -18,6 +18,7 @@ import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Merc;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -76,7 +77,7 @@ public class GameFactoryLevel2 implements GameFactory {
             }
         }
         map.setConstructible(1,1,false);
-        MachineGunTurret mtg = new MachineGunTurret(2);
+        MachineGunTurret mtg = new MachineGunTurret(4);
         map.setCase(1,1,mtg);
         posables.add(mtg);
         this.mappy = map;
@@ -84,13 +85,19 @@ public class GameFactoryLevel2 implements GameFactory {
 
     @Override
     public void createShop(){
-        SpikeTrap spikeTrap = new SpikeTrap(2);
-        Caltrop  caltrop = new Caltrop(2);
+        DownBaseTurret dtm = new DownBaseTurret(4);
+        RightBaseTurret rtm = new RightBaseTurret(4);
+        SpikeTrap spikeTrap = new SpikeTrap(4);
+        Caltrop  caltrop = new Caltrop(4);
+        SbireSpawner  sb = new SbireSpawner(4);
         Wall wall = new Wall();
-        Posable[] buy = new  Posable[3];
-        buy[0] = spikeTrap;
-        buy[1] = caltrop;
-        buy[2] = wall;
+        Posable[] buy = new  Posable[6];
+        buy[0] = dtm;
+        buy[1] = rtm;
+        buy[2] = spikeTrap;
+        buy[3] = caltrop;
+        buy[4] = sb;
+        buy[5] = wall;
         this.shop = new Shop(0,buy);
 
     };
@@ -99,6 +106,7 @@ public class GameFactoryLevel2 implements GameFactory {
     public Waves createWave(int nb_wave,int[] Entrance){
         Waves waves = new Waves();
         Hero Johny = new Corpo("Corpo",Global.getCaseUpLeft(Entrance));
+        Hero Edg = new Merc("Merc",Global.getCaseUpLeft(Entrance));
         ArrayList<int[]> info;
         ArrayList<Hero> hero_wave;
 
@@ -117,10 +125,10 @@ public class GameFactoryLevel2 implements GameFactory {
             case 1:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
+                hero_wave.add((Hero) Edg.copy());
+                hero_wave.add((Hero) Edg.copy());
+                hero_wave.add((Hero) Edg.copy());
                 info.add(new int[]{15,0});
                 info.add(new int[]{5,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*12});
@@ -130,13 +138,13 @@ public class GameFactoryLevel2 implements GameFactory {
             default:
                 hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
+                hero_wave.add((Hero) Edg.copy());
                 hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
                 hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
                 hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
-                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
                 info.add(new int[]{15,0});
                 info.add(new int[]{5,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*2});
