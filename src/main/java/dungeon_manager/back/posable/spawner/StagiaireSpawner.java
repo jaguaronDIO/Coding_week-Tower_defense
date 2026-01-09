@@ -28,7 +28,7 @@ public class StagiaireSpawner extends Spawner {
 
     @Override
     public SbireSpawner copy() {
-        SbireSpawner sb = new SbireSpawner(this.level);
+        SbireSpawner sb = new SbireSpawner(this.max_level);
         sb.monster = this.monster.copy();
         return sb;
     }

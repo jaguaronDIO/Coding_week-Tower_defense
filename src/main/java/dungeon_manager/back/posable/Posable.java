@@ -26,7 +26,7 @@ public abstract class Posable {
     }
 
     public Posable(int max_level){
-        this.max_level = Global.getmaxUpgrade(max_level);
+        this.max_level = max_level;
         this.level = 1;
         this.sold = false;
     }

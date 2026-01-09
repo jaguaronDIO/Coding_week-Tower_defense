@@ -36,7 +36,7 @@ public class RocketTurret extends Turret {
 
     @Override
     public RocketTurret copy() {
-        return new RocketTurret(this.level);
+        return new RocketTurret(this.max_level);
     }
 
     @Override

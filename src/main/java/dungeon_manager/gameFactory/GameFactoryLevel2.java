@@ -86,11 +86,11 @@ public class GameFactoryLevel2 implements GameFactory {
 
     @Override
     public void createShop(){
-        DownBaseTurret dtm = new DownBaseTurret(4);
-        RightBaseTurret rtm = new RightBaseTurret(4);
-        SpikeTrap spikeTrap = new SpikeTrap(4);
-        Caltrop  caltrop = new Caltrop(4);
-        SbireSpawner  sb = new SbireSpawner(4);
+        DownBaseTurret dtm = new DownBaseTurret(2);
+        RightBaseTurret rtm = new RightBaseTurret(2);
+        SpikeTrap spikeTrap = new SpikeTrap(2);
+        Caltrop  caltrop = new Caltrop(2);
+        SbireSpawner  sb = new SbireSpawner(2);
         Wall wall = new Wall();
         Posable[] buy = new  Posable[6];
         buy[0] = dtm;

@@ -314,6 +314,7 @@ public class Game {
                 this.shop.buy(cp.getValue());
                 combatManager.add(cp);
                 posables.add(cp);
+                System.out.println(posable.getLevel());
                 if (!isInBattle() && getHeroesofWaves().isEmpty()){
                     this.movementManager.setAllMovements(this.getHeroesofWaves(), map);
                 }
@@ -475,6 +476,8 @@ public class Game {
 
     public boolean upgrade(int x,int y){
         Posable to_up = this.map.getCase(x,y).getPos();
+        System.out.println(to_up.getLevel());
+        System.out.println(to_up.getMaxLevel());
         if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
             this.shop.buy(to_up.getValue());
             to_up.upgrade();

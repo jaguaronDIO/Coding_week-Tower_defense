@@ -158,7 +158,6 @@ public class Termi {
                             gameSpeed = Math.min(16, gameSpeed + 1);
                         }
                         if (keyStroke.getCharacter().equals(' ') && inShop){
-                            System.out.println("spacebar");
                             game.upgrade(selected[0], selected[1]);
                         }
                     }

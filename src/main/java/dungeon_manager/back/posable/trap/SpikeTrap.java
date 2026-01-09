@@ -46,7 +46,7 @@ public class SpikeTrap extends Trap{
 
     @Override
     public SpikeTrap copy() {
-        return new SpikeTrap(this.level);
+        return new SpikeTrap(this.max_level);
     }
 
 

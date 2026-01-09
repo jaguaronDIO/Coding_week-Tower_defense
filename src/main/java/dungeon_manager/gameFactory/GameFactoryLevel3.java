@@ -83,13 +83,13 @@ public class GameFactoryLevel3 implements GameFactory {
 
     @Override
     public void createShop(){
-        RocketTurret mtg = new RocketTurret(7);
-        LeftBaseTurret lt =  new LeftBaseTurret(7);
-        UpBaseTurret up =  new UpBaseTurret(7);
-        Landmine lm = new Landmine(7);
-        Caltrop cal = new Caltrop(7);
-        StagiaireSpawner  stag = new StagiaireSpawner(7);
-        SbireSpawner  sb = new SbireSpawner(7);
+        RocketTurret mtg = new RocketTurret(3);
+        LeftBaseTurret lt =  new LeftBaseTurret(3);
+        UpBaseTurret up =  new UpBaseTurret(3);
+        Landmine lm = new Landmine(3);
+        Caltrop cal = new Caltrop(3);
+        StagiaireSpawner  stag = new StagiaireSpawner(3);
+        SbireSpawner  sb = new SbireSpawner(3);
         Wall wall = new Wall();
 
         Posable[] buy = new  Posable[8];

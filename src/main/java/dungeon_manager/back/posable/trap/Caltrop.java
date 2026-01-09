@@ -45,7 +45,7 @@ public class Caltrop extends Trap{
 
     @Override
     public Caltrop copy() {
-        return new Caltrop(this.level);
+        return new Caltrop(this.max_level);
     }
 
 

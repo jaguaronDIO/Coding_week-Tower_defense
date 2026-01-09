@@ -51,7 +51,7 @@ public class Landmine extends Trap{
 
     @Override
     public Landmine copy() {
-        return new Landmine(this.level);
+        return new Landmine(this.max_level);
     }
 
 

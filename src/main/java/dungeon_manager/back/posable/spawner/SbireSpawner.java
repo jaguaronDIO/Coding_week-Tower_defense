@@ -28,27 +28,23 @@ public class SbireSpawner extends Spawner {
 
     @Override
     public SbireSpawner copy() {
-        SbireSpawner sb = new SbireSpawner(this.level);
+        SbireSpawner sb = new SbireSpawner(this.max_level);
         sb.monster = this.monster.copy();
         return sb;
     }
 
     @Override
     public void upgrade(){
-        if(this.level == 1){
-            this.maxMonster = 2;
+            this.maxMonster++;
             this.value = (int) (this.value*1.4);
-            super.dangerosity = super.dangerosity*2;
-        } else {
-            super.upgrade();
-        }
+            super.dangerosity = (int) (super.dangerosity*1.4);
 
     }
 
     @Override
     public void upgrade_value(){
         if(this.level == 1){
-            this.value = (this.value*2);
+            this.value = (int) (this.value*1.6);
         } else {
             super.upgrade_value();
         }
