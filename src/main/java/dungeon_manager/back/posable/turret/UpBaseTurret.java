@@ -19,7 +19,7 @@ public class UpBaseTurret extends Turret {
 
     @Override
     public String getName() {
-        return "Tourelle Haute";
+        return "HCanon";
     }
 
 

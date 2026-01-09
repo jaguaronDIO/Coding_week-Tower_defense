@@ -86,6 +86,13 @@ public class Game {
         return string;
     }
 
+    public ArrayList<Hero> getProtoHero() {
+        if(numWaves < waves.size()){
+            return waves.get(numWaves).getHeros();
+        }
+        return null;
+    }
+
     public void setString(String string) {
         this.string = string;
     }
@@ -264,6 +271,9 @@ public class Game {
                 } else if(pos instanceof Wall){
                     combatManager.freeWall(pos.getPosition()[0], pos.getPosition()[1]);
                 }
+                if(this.map.getCase(pos.getPosition()[0], pos.getPosition()[1]).getPos() == pos){
+                    this.Sell(pos.getPosition()[0], pos.getPosition()[1]);
+                }
                 this.posables.remove(pos);
             }
         }
@@ -374,7 +384,7 @@ public class Game {
             } else {
                 if (this.waves.get(numWaves).getCooldown() == 0) {
                     this.createHero();
-                    if (this.waves.get(numWaves).getSpawn() == 0) {
+                    if (this.waves.get(numWaves).isFinished()) {
                         this.numWaves++;
                         this.inWaves = false;
                         if (this.numWaves == this.waves.size()) {
@@ -462,7 +472,7 @@ public class Game {
 
     public boolean upgrade(int x,int y){
         Posable to_up = this.map.getCase(x,y).getPos();
-        if (this.shop.checkMoney(to_up.getValue())){
+        if (this.shop.checkMoney(to_up.getValue()) && to_up.getLevel() < to_up.getMaxLevel()) {
             this.shop.buy(to_up.getValue());
             to_up.upgrade();
             return true;

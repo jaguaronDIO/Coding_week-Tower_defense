@@ -15,8 +15,7 @@ import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Monster.Monster;
-import dungeon_manager.gameFactory.GameFactory;
-import dungeon_manager.gameFactory.GameFactoryLevel1;
+import dungeon_manager.gameFactory.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -59,7 +58,6 @@ public class Termi {
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
             posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + 1);
         }
-        System.out.println(posShop);
         return posShop;
     }
 
@@ -75,16 +73,16 @@ public class Termi {
             int x_spawner = 6;
             if (posable instanceof Turret) {
                 posable.setPosition(new int[]{x_turret, y_turret});
-                y_turret += 2;
+                y_turret += 3;
             } else if (posable instanceof Trap) {
                 posable.setPosition(new int[]{x_trap, y_trap});
-                y_trap += 2;
+                y_trap += 3;
             } else if (posable instanceof Wall) {
                 posable.setPosition(new int[]{x_wall, y_wall});
-                y_wall += 2;
+                y_wall += 3;
             } else if (posable instanceof Spawner) {
                 posable.setPosition(new int[]{x_spawner,y_spawner});
-                y_spawner += 2;
+                y_spawner += 3;
             }
         }
     }
@@ -116,7 +114,7 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            GameFactory gameFactory = new GameFactoryLevel1();
+            GameFactory gameFactory = new GameFactoryLevelAll();
             Game game = gameFactory.createGame();
 
             while (keepRunning) {
@@ -186,9 +184,10 @@ public class Termi {
                         p.accept(drawer);
                         int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
                         int TitletextPos_y = p.getPosition()[0]*Global.CaseHeight + Global.CaseHeight/2;
-                        int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
+                        int moneyPos_x = TitletextPos_x + p.getName().length()/2;
+                        int moneyPos_y = TitletextPos_y + 1;
                         if (shopTemp != null) {
-                            drawer.drawCosts(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
+                            drawer.drawCosts(p.getValue(), moneyPos_x, moneyPos_y, game.getShop().checkMoney(p.getValue()));
                             drawer.drawCategoryTitle(p.getName(), TitletextPos_x, TitletextPos_y);
                         }
                     }

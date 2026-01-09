@@ -20,7 +20,7 @@ public class LeftBaseTurret extends Turret {
 
     @Override
     public String getName() {
-        return "Tourelle Gauche";
+        return "LCanon";
     }
 
 
