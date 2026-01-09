@@ -21,8 +21,13 @@ public class Wall extends Posable {
     }
 
     @Override
-    public int upgrade() {
-        return 0;
+    public void upgrade() {
+        return;
+    }
+
+    @Override
+    public void upgrade_value() {
+        return;
     }
 
     @Override

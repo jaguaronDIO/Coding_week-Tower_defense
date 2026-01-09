@@ -4,17 +4,23 @@ import java.util.Arrays;
 
 public class Session {
     private int level;
+    private int currentLevel;
     private int[] stars;
     private boolean in_play;
 
 
     public Session() {
+        this.currentLevel = 0;
         this.level = 0;
         this.stars = new int[Global.NbLvl];
         Arrays.fill(this.stars, -1);
         //Note : un level débloqué a au moins 0 étoiles ; -1 signifie que le level[x] n'a pas été débloqué
         //Le nb maximum d'étoiles est de 3 pour l'instant seuls 5 levels sont considérées
         this.stars[0] = 0;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
     }
 
 
@@ -44,7 +50,8 @@ public class Session {
         this.in_play = true;
     }
 
-    public void finish(int nb_star, int level){
+    public void finish(Game game, int level){
+        int nb_star = game.getStar();
         if(this.in_play){
             this.in_play = false;
             if(this.level >= 0 && level < this.stars.length-1){
@@ -57,6 +64,7 @@ public class Session {
 
         }
     }
+
 
 
 

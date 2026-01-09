@@ -42,13 +42,17 @@ public abstract class Monster extends Unit {
             if(this.currentCooldown == 0){
                 if(this.position[0] < this.originalPosition[0]){
                     this.position[0]++;
+                    this.setDirection(Global.Bas);
                 } else if(this.position[0] > this.originalPosition[0]){
                     this.position[0]--;
+                    this.setDirection(Global.Haut);
                 }
                 if(this.position[1] < this.originalPosition[1]){
                     this.position[1]++;
+                    this.setDirection(Global.Droite);
                 } else if(this.position[1] > this.originalPosition[1]){
                     this.position[1]--;
+                    this.setDirection(Global.Gauche);
                 }
                 this.resetCooldown();
             } else {

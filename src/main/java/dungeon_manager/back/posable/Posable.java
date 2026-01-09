@@ -9,6 +9,7 @@ public abstract class Posable {
     protected int level;
     protected int[] position;
     protected boolean sold;
+    protected boolean isAttacking;
 
 
     public int[]  getPosition() {
@@ -22,6 +23,10 @@ public abstract class Posable {
         this.max_level = max_level;
         this.level = 1;
         this.sold = false;
+    }
+
+    public boolean isAttacking() {
+        return isAttacking;
     }
 
     public abstract String getName();
@@ -52,7 +57,9 @@ public abstract class Posable {
 
     public abstract int sell();
 
-    public abstract int upgrade();
+    public abstract void upgrade();
+    public abstract void upgrade_value();
+
 
     public abstract boolean crossable();
 

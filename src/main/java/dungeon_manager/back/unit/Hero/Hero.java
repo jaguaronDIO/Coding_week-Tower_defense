@@ -1,5 +1,6 @@
 package dungeon_manager.back.unit.Hero;
 
+import dungeon_manager.back.Global;
 import dungeon_manager.back.movement.MovementStrategy;
 
 import dungeon_manager.back.unit.Unit;
@@ -72,8 +73,18 @@ public abstract class Hero extends Unit {
             if (this.currentCooldown == 0) {
                 if (position[currentMovement[0]] < currentMovement[1]) {
                     position[currentMovement[0]]++;
+                    if(currentMovement[0] == 0){
+                        this.direction = Global.Bas;
+                    } else {
+                        this.direction = Global.Droite;
+                    }
                 } else if (position[currentMovement[0]] > currentMovement[1]) {
                     position[currentMovement[0]]--;
+                    if(currentMovement[0] == 0){
+                        this.direction = Global.Haut;
+                    } else {
+                        this.direction = Global.Gauche;
+                    }
                 }
 
 

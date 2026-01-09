@@ -38,13 +38,13 @@ public class SpikeTrap extends Trap{
     }
 
     @Override
-    public int upgrade() {
+    public void upgrade() {
         super.level += 1;
         super.setDamage((int) (super.getDamage()*1.5));
         this.cooldown = (int) (this.cooldown*0.9);
         this.value = (int) (this.value*1.4);
-        return this.value;
     }
+
 
     @Override
     public SpikeTrap copy() {

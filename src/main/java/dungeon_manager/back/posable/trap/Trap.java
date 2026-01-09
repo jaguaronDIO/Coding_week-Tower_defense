@@ -45,15 +45,24 @@ public abstract class Trap extends Posable {
     public int attack(){
         if (currentCooldown == 0) {
             this.resetCurrentCooldown();
+            this.isAttacking = true;
             return damage;
         } else {
+            this.isAttacking = false;
             this.decreaseCurrentCooldown();
             return 0;
         }
     }
 
+    public void act(){};
+
     @Override
     public abstract Trap copy();
 
     public void affect(Hero hero) {};
+
+    @Override
+    public void upgrade_value() {
+        this.value = (int) (this.value*1.4);
+    }
 }

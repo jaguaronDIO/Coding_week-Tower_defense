@@ -73,9 +73,11 @@ public abstract class Turret extends Posable {
     public int attack(){
         if (currentCooldown == 0) {
             this.resetCurrentCooldown();
+            this.isAttacking = true;
             return damage;
         } else {
             this.currentCooldown -= 1;
+            this.isAttacking = false;
             return 0;
         }
     }
@@ -94,5 +96,11 @@ public abstract class Turret extends Posable {
 
     @Override
     public abstract Turret copy();
+
+    @Override
+    public void upgrade_value() {
+        this.value = (int) (value*1.4);
+    }
+
 }
 
