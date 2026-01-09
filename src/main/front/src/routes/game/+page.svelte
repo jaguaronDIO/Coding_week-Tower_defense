@@ -561,7 +561,7 @@
           <button on:click={async () => {
              const end = gameEnd!;
             await fetch(`${BASE_URL}/session/select/${end.stars > 0 ? session!.currentLevel + 1 : session!.currentLevel}`, { method: "POST" });
-            goto("/game");
+            window.location.href = '/game';
           }}>
             Next Level
           </button>
