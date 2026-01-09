@@ -30,7 +30,6 @@
       // Redirection après connexion
       // Placeholder logic
       console.log("Logging in with:", { username, password });
-      alert("Login successful (demo)");
       goto('/menu')
       } catch (err) {
         error = (err as Error).message;
