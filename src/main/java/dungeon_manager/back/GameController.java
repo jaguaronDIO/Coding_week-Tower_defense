@@ -143,6 +143,20 @@ public class GameController {
         );
     }
 
+    @PostMapping("/sell")
+    public void sell(@RequestBody BuyRequest req) {
+        game.Sell(req.x(), req.y());
+    }
+
+    @GetMapping("/getPrice/{x}/{y}")
+    public int getPrice(@PathVariable int x, @PathVariable int y){
+        if (game.getMap().getCase(x,y).getPos() != null){
+            return (int) (game.getMap().getCase(x,y).getPos().getValue()*0.6);
+        }
+        return 0;
+    }
+
+
 
 
 }

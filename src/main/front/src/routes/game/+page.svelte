@@ -65,6 +65,8 @@
   let waveState: WaveState | null = null;
   let waveInterval: number | null = null;
 
+  let sellRefund = 0;
+
 
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
@@ -122,6 +124,8 @@
 
     const res = await fetch(`${BASE_URL}/shop/${cell.x}/${cell.y}`);
     shopItems = await res.json();
+    const res2 = await fetch(`${BASE_URL}/getPrice/${cell.x}/${cell.y}`);
+    sellRefund = await res2.json();
   }
 
   async function buy(item: ShopItem) {
@@ -189,6 +193,26 @@
       method: "POST"
     });
   }
+
+  async function sell() {
+    if (!selectedCell) return;
+
+    await fetch(`${BASE_URL}/sell`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        x: selectedCell.x,
+        y: selectedCell.y
+      })
+    });
+
+    shopOpen = false;
+    selectedCell = null;
+
+    await fetchGrid();
+    await fetchPlayerState();
+  }
+
   
 
 
@@ -334,6 +358,15 @@
     text-align: center;
   }
 
+  .shop-item.sell {
+    background: rgba(255, 80, 80, 0.15);
+    border: 1px solid rgba(255, 80, 80, 0.5);
+  }
+
+  .shop-item.sell:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 
 
 
@@ -448,6 +481,14 @@
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
+          <button
+            class="shop-item sell"
+            on:click={sell}
+            type="button"
+          >
+            <strong>Sell</strong>
+            <span class="price">{sellRefund} 💰 Refund</span>
+          </button>
           <button class="cancel" on:click={() => shopOpen = false} type="button">Cancel</button>
         </div>
       </div>
