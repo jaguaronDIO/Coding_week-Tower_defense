@@ -226,7 +226,7 @@ public class GameController extends SQLException {
     @PostMapping("/create_account")
     public ResponseEntity<?> create_account(@RequestBody LoginRequest request) throws Exception {
 
-        boolean isValid = db.addPlayer(db.getMaxIdPlayer() + 1, request.getUsername(), request.getPassword(), "bele");
+        boolean isValid = db.addPlayer(db.getMaxIdPlayer() + 1, request.getUsername(), request.getPassword());
         System.out.println(isValid);
 
         if (isValid) {
