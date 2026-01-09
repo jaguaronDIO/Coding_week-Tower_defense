@@ -268,7 +268,7 @@ public class GameController extends SQLException {
     }
 
     @PostMapping("/gameFinished")
-    public void gameFinished(Session session) throws Exception {
+    public void gameFinished() throws Exception {
         //recup la session et la mettre en bdd serialisee
         int newSave = db.getMaxIdSession() + 1;
         String filename = String.valueOf(newSave) + ".ser";
