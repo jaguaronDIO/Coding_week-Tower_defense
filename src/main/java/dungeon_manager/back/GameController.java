@@ -133,7 +133,9 @@ public class GameController {
 
     @PostMapping("/updateGame")
     public void updateGame() {
-        game.update();
+        if (!(game.hasLost() || game.hasWon())){
+            game.update();
+        }
     }
 
     @GetMapping("/player/state")
@@ -174,6 +176,7 @@ public class GameController {
 
     @GetMapping("/game/end")
     public GameEndDTO getGameEnd() {
+        session.finish(game);
         if (game.hasWon()) {
             session.finish(game);
             return new GameEndDTO(true, true, game.getStar());

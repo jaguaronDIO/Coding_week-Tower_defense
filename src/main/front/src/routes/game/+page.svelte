@@ -242,8 +242,9 @@
 
   async function replay() {
     await reset();
-    goto("/game")
+    window.location.href = '/game';
   }
+
 
 
   
@@ -553,7 +554,7 @@
             {Array(gameEnd.stars).fill("⭐").join("")}
           </div>
 
-          <button on:click={replay}>
+          <button on:click={replay} data-sveltekit-reload>
             Replay
           </button>
 
