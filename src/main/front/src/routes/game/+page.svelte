@@ -527,7 +527,9 @@
           {#each shopItems as item}
             <button class="shop-item" on:click={() => buy(item)} type="button">
               <strong>{item.name}</strong>
+              {#if item.maxLevel != 0}
               <span>Lvl {item.level}/{item.maxLevel}</span>
+              {/if}
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
