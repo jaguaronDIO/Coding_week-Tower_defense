@@ -7,9 +7,10 @@ public class SpikeTrap extends Trap{
 
     public SpikeTrap(int max_level){
         super(max_level);
-        super.damage = 40;
-        this.cooldown = 2;
-        super.value = 15;
+        super.damage = Global.baseHealth;
+        this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*5;
+        this.currentCooldown = Global.baseCooldown*3;
+        super.value = (int) (Global.baseValue * 1.5 * 1.5 );
     }
 
     @Override
@@ -50,6 +51,32 @@ public class SpikeTrap extends Trap{
     public void accept(Drawer drawer) {
         drawer.drawSpikeTrap(this, this.getPosition()[1]* Global.CaseWidth + Global.minLeft , this.getPosition()[0]* Global.CaseHeight + Global.minTop);
     }
+
+    @Override
+    public int attack(){
+        if (super.currentCooldown == 0) {
+            this.isAttacking = true;
+            return damage;
+        } else {
+            this.isAttacking = false;
+            return 0;
+        }
+    }
+
+    @Override
+    public void act(boolean TouchingHero){
+        System.out.println(currentCooldown);
+        if (super.currentCooldown > Global.baseCooldown*3) {
+            this.decreaseCurrentCooldown();
+        }
+        if(TouchingHero){
+            if(this.currentCooldown == 0){
+                this.resetCurrentCooldown();
+            } else if(super.currentCooldown <= Global.baseCooldown*3){
+                this.decreaseCurrentCooldown();
+            }
+        }
+    };
 
 
 }

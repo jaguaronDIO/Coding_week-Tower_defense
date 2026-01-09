@@ -7,7 +7,7 @@ public class Wall extends Posable {
 
     public Wall() {
         super(0);
-        super.value = 15;
+        super.value = Global.baseValue;
     }
 
     @Override
@@ -17,7 +17,7 @@ public class Wall extends Posable {
 
     @Override
     public int sellValue() {
-        return Math.toIntExact(Math.round(super.value * 0.3));
+        return Math.toIntExact(Math.round(super.value * 0.8));
     }
 
     @Override

@@ -11,15 +11,15 @@ public class Corpo extends Hero {
 
     public Corpo(String type, int[] position) {
         super(type, position);
-        super.damage = 20;
-        super.health = 100;
+        super.damage = Global.baseDamage;
+        super.health = Global.baseHealth;
         super.damageToBase = 1;
-        super.depCooldown = 3;
-        super.currentCooldown = 3;
-        super.atkCooldown = 3;
-        super.currentAtkCooldown = 3;
-        super.value = 5;
-        super.range = 10;
+        super.depCooldown = Global.baseCooldown;
+        super.currentCooldown = Global.baseCooldown;
+        super.atkCooldown = Global.baseDamage;
+        super.currentAtkCooldown = Global.baseCooldown;
+        super.value = (int) (Global.baseValue * 0.1);
+        super.range = 5;
         super.triggerRange = 5;
         super.movements = new ArrayList<>();
         super.movementStrategy = new ShortestPathStrategy();

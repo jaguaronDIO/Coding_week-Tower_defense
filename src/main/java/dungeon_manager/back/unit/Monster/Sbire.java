@@ -11,13 +11,13 @@ public class Sbire extends Monster {
 
     public Sbire(String type, int[] position) {
         super(type, position);
-        super.damage = 10;
-        super.health = 60;
-        super.depCooldown = 5;
-        super.currentCooldown = 5;
-        super.atkCooldown = 5;
-        super.currentAtkCooldown = 5;
-        super.range = 2;
+        super.damage = (int) (Global.baseDamage*0.1);
+        super.health = Global.baseHealth;
+        super.depCooldown = Global.baseCooldown;
+        super.currentCooldown = Global.baseCooldown;
+        super.atkCooldown = Global.baseDamage;
+        super.currentAtkCooldown = Global.baseCooldown;
+        super.range = 3;
         super.triggerRange = 3;
 
     }

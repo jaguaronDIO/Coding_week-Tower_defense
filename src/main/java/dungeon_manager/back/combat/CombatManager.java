@@ -453,21 +453,23 @@ public void affect_all(){
 
 public void trap_all(){
     for(Trap trap : traps) {
-        trap.act();
+        boolean flag = false;
         int value = trap.attack();
             for(Hero hero : heroes) {
                 if(Global.getCaseFromHeroPos(hero.getPosition())[0] == trap.getPosition()[0] && Global.getCaseFromHeroPos(hero.getPosition())[1] == trap.getPosition()[1] ) {
+                    flag = true;
                     hero.setHealth(hero.getHealth() - value);
                     trap.affect(hero);
                 }
             }
+            trap.act(flag);
         }
 }
 
 public void act(boolean inBatlle){
         if(!inBatlle){
             for(Trap trap : traps) {
-                trap.act();
+                trap.act(false);
             }
         }
 }
