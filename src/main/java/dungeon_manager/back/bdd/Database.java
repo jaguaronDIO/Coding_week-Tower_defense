@@ -108,7 +108,7 @@ public class Database {
         this.closeStatement(stmt);
     }
 
-    public void addPlayer(int player_id, String username, String password, String serialised_session) throws SQLException {
+    public boolean addPlayer(int player_id, String username, String password, String serialised_session) throws SQLException {
         String adder = "INSERT INTO players(player_id, username, password, serialised_session) VALUES (?, ?, ?, ?)";
         var stmt2 = this.getConnection().prepareStatement(adder);
         stmt2.setDouble(1, player_id);
@@ -117,6 +117,7 @@ public class Database {
         stmt2.setString(4, serialised_session);
         this.executeQueryUpdate(this.getConnection(), stmt2, adder);
         this.closeStatement(stmt2);
+        return true;
     }
 
     public void addGame(String game_id, int score, int money, int level, int player) throws SQLException {
@@ -179,5 +180,14 @@ public class Database {
         return res != null;
     }
 
+
+    public int getMaxIdPlayer() throws SQLException {
+        String searcher = "SELECT player_id FROM players ORDER BY player_id DESC LIMIT 1;";
+        var stmt2 = this.getConnection().prepareStatement(searcher);
+        ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
+        var res = resultSet.getInt("player_id");
+        this.closeStatement(stmt2);
+        return res;
+    }
     //TODO recup l'objet serialise game
 }

@@ -47,7 +47,7 @@ public class DatabaseController {
     @PostMapping("/create_account")
     public ResponseEntity<?> create_account(@RequestBody LoginRequest request) throws Exception {
 
-        boolean isValid = db.addPlayer(db.getMaxIdPlayer(), request.getUsername(), request.getPassword());
+        boolean isValid = db.addPlayer(db.getMaxIdPlayer(), request.getUsername(), request.getPassword(), "bele");
         System.out.println(isValid);
 
         if (isValid) {

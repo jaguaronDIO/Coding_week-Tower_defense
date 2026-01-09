@@ -1,0 +1,31 @@
+CREATE TABLE Players
+(
+    player_id INT,
+    username TEXT,
+    password TEXT,
+    serialised_session TEXT,
+    token TEXT,
+    token_expiration FLOAT,
+    PRIMARY KEY (player_id)
+);
+
+CREATE TABLE Games
+(
+    game_id TEXT,
+    score INT,
+    money INT,
+    level INT,
+    player INT,
+    FOREIGN KEY (player) REFERENCES Players(player_id)
+);
+
+CREATE TABLE Maps
+(
+    game_id TEXT,
+    num_placement INT,
+    x INT,
+    y INT,
+    PRIMARY KEY (game_id, num_placement),
+    serialised_object TEXT,
+    FOREIGN KEY (game_id) REFERENCES Games(game_id)
+);
