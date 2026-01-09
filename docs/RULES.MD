@@ -27,6 +27,8 @@ Dans un deuxièmes temps, les assaillants vont lancer une vaque d’attaque, pen
             
         - équipement de technologies (à voir plus tard)
 
+        - améliorations des tourelles
+
 
 **Raid (vague d’ennemis découpée en plusieurs) :**
 

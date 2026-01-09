@@ -7,11 +7,16 @@ import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
+import dungeon_manager.back.posable.trap.Caltrop;
+import dungeon_manager.back.posable.trap.Landmine;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
+import dungeon_manager.back.unit.Hero.Merc;
+import dungeon_manager.back.unit.Hero.Stan;
 import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.back.posable.spawner.Spawner;
+import dungeon_manager.back.unit.Monster.Stagiaires;
 
 import java.io.IOException;
 
@@ -62,6 +67,25 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
+    public void drawCase(int i, int j) {
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(j + k, i + l, new TextCharacter('.').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+            }
+        }
+    }
+
+    @Override
+    public void drawShop() {
+        String str = "Shop";
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + pos + Global.minLeft, Global.espaceShop, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW_BRIGHT));
+            pos += 1;
+        }
+    }
+
+    @Override
     public void drawCosts(int value, int x, int y, boolean accepted){
         String str = String.valueOf(value);
         int pos = 0;
@@ -73,6 +97,17 @@ public class Drawer implements DrawerVisitor{
             }
             pos += 1;
         }
+    }
+
+    @Override
+    public void drawUpgrade(int value){
+        String str = "Upgrade :" + value;
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter( Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW));
+            pos += 1;
+        }
+
     }
 
     @Override
@@ -88,6 +123,17 @@ public class Drawer implements DrawerVisitor{
     public void drawCorpo(Corpo corpo, int i, int j) {
         // corpo is C
         s.setCharacter(i, j, new TextCharacter('C').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
+    }
+
+    @Override
+    public void drawMerc(Merc merc, int i, int j) {
+        // corpo is C
+        s.setCharacter(i, j, new TextCharacter('M').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
+    }
+
+    public void drawStan(Stan stan, int i, int j) {
+        // corpo is C
+        s.setCharacter(i, j, new TextCharacter('B').withForegroundColor(TextColor.ANSI.BLACK).withBackgroundColor(TextColor.ANSI.BLUE_BRIGHT));
     }
 
     @Override
@@ -108,6 +154,26 @@ public class Drawer implements DrawerVisitor{
             }
         }
     }
+    @Override
+    public void drawLandmine(Landmine landmine, int i, int j) {
+        // spike is *
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('0'));
+            }
+        }
+    }
+
+    @Override
+    public void drawCaltrop(Caltrop caltrop, int i, int j) {
+        // caltrop is ¤
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('¤'));
+            }
+        }
+    }
+
 
     @Override
     public void drawSpawner(Spawner spawner, int i, int j) {
@@ -140,7 +206,35 @@ public class Drawer implements DrawerVisitor{
                 s.setCharacter(i + k + 1, j + l + 1, new TextCharacter('@'));
             }
         }
-        s.setCharacter(i + 2, j + 2, new TextCharacter('@'));
+
+    }
+
+    @Override
+    public void drawRocketTurret(RocketTurret rocketTurret, int i, int j) {
+        // machine gun turret is
+        /*
+        #####
+        #@$@#
+        #$$$#
+        #@$@#
+        #####
+         */
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k = 0; k < 3; k = k + 1) {
+            for (int l = 0; l < 3; l = l + 1) {
+                s.setCharacter(i + k + 1, j + l + 1, new TextCharacter('$'));
+            }
+        }
+        s.setCharacter(i + 1, j + 1, new TextCharacter('@'));
+        s.setCharacter(i + 3, j + 3, new TextCharacter('@'));
+        s.setCharacter(i + 1, j + 3, new TextCharacter('@'));
+        s.setCharacter(i + 3, j + 1, new TextCharacter('@'));
+
 
     }
 
@@ -149,9 +243,9 @@ public class Drawer implements DrawerVisitor{
         // machine gun turret is
         /*
         #####
-        @####
-        @####
-        @####
+        <####
+        <####
+        <####
         #####
          */
         for (int k = 0; k < 5; k = k + 1) {
@@ -161,7 +255,7 @@ public class Drawer implements DrawerVisitor{
         }
 
         for (int k = 0; k < 3; k = k + 1) {
-                s.setCharacter(i , j + k + 1, new TextCharacter('@'));
+                s.setCharacter(i , j + k + 1, new TextCharacter('<'));
         }
 
     }
@@ -170,7 +264,7 @@ public class Drawer implements DrawerVisitor{
     public void drawUpBaseTurret(UpBaseTurret turret, int i, int j) {
         // machine gun turret is
         /*
-        #@@@#
+        #^^^#
         #####
         #####
         #####
@@ -183,7 +277,7 @@ public class Drawer implements DrawerVisitor{
         }
 
         for (int k = 0; k < 3; k = k + 1) {
-            s.setCharacter(i + k + 1 , j , new TextCharacter('@'));
+            s.setCharacter(i + k + 1 , j , new TextCharacter('^'));
         }
 
     }
@@ -195,7 +289,7 @@ public class Drawer implements DrawerVisitor{
         #####
         #####
         #####
-        #@@@#
+        #vvv#
          */
         for (int k = 0; k < 5; k = k + 1) {
             for (int l = 0; l < 5; l = l + 1) {
@@ -204,7 +298,7 @@ public class Drawer implements DrawerVisitor{
         }
 
         for (int k = 0; k < 3; k = k + 1) {
-            s.setCharacter(i + k + 1 , j + 4 , new TextCharacter('@'));
+            s.setCharacter(i + k + 1 , j + 4 , new TextCharacter('v'));
         }
 
     }
@@ -215,9 +309,9 @@ public class Drawer implements DrawerVisitor{
         // machine gun turret is
         /*
         #####
-        ####@
-        ####@
-        ####@
+        ####>
+        ####>
+        ####>
         #####
          */
         for (int k = 0; k < 5; k = k + 1) {
@@ -227,7 +321,7 @@ public class Drawer implements DrawerVisitor{
         }
 
         for (int k = 0; k < 3; k = k + 1) {
-            s.setCharacter(i + 4 , j + k + 1, new TextCharacter('@'));
+            s.setCharacter(i + 4 , j + k + 1, new TextCharacter('>'));
         }
 
     }
@@ -249,6 +343,11 @@ public class Drawer implements DrawerVisitor{
     @Override
     public void drawSbire(Sbire sbire, int i, int j) {
         s.setCharacter(i, j, new TextCharacter('S').withForegroundColor(TextColor.ANSI.WHITE_BRIGHT).withBackgroundColor(TextColor.ANSI.RED_BRIGHT));
+    }
+
+    @Override
+    public void drawStagiaires(Stagiaires stagiaire, int i, int j) {
+        s.setCharacter(i, j, new TextCharacter('W').withForegroundColor(TextColor.ANSI.WHITE_BRIGHT).withBackgroundColor(TextColor.ANSI.RED_BRIGHT));
     }
 
 
@@ -296,9 +395,10 @@ public class Drawer implements DrawerVisitor{
     public void drawControls(){
         int pos = 0;
         for (Character c : Global.Controls.toCharArray()) {
-            s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop - 1, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
+            s.setCharacter(Global.minLeft*2 + pos , Global.playingZoneHeight + Global.minTop + 2, new TextCharacter(c).withForegroundColor(TextColor.ANSI.WHITE_BRIGHT));
             pos += 1;
-        }    }
+        }
+    }
 
 
 }

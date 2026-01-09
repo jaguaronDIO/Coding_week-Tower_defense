@@ -86,6 +86,13 @@ public class Game {
         return string;
     }
 
+    public ArrayList<Hero> getProtoHero() {
+        if(numWaves < waves.size()){
+            return waves.get(numWaves).getHeros();
+        }
+        return null;
+    }
+
     public void setString(String string) {
         this.string = string;
     }
@@ -263,6 +270,9 @@ public class Game {
                     monster_to_kill.add(pos.getPosition());
                 } else if(pos instanceof Wall){
                     combatManager.freeWall(pos.getPosition()[0], pos.getPosition()[1]);
+                }
+                if(this.map.getCase(pos.getPosition()[0], pos.getPosition()[1]).getPos() == pos){
+                    this.Sell(pos.getPosition()[0], pos.getPosition()[1]);
                 }
                 this.posables.remove(pos);
             }

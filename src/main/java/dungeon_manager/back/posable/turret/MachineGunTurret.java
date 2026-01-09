@@ -9,7 +9,7 @@ public class MachineGunTurret extends Turret {
         super(max_level);
         this.damage = (int) Global.baseTurretDamage/4;
         this.attackCooldown = (int) Global.baseCooldown/6 ;
-        this.range = Global.baseTurretRange*2;
+        this.range = Global.baseTurretRange + (int) (Global.addBaseRange*1.5);
         this.direction = -1;
         this.atkRange = 0;
         super.value = (int) (Global.baseValue * 1.5 * 1.5);

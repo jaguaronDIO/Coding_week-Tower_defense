@@ -35,6 +35,23 @@ Bienvenue dans le projet **PPII - Semestre S6**. Ce projet est réalisé dans le
 - **Outil de gestion :** Maven (fourni via le wrapper `mvnw`)
 - **Système :** Compatible Windows, macOS et Linux.
 
+### Terminal : 
+
+   package googlecode.lanterna
+   
+### Web :
+
+   Springframe.boot : installer depuis maven : springframework.boot.experimental.spring.thin.gradle.plugin
+
+### Bdd :
+
+- **Langage :** SQL
+   ```bash
+   npm install sqlite3
+   ```
+   Sqlite3 jdbc : https://github.com/xerial/sqlite-jdbc/releases
+
+
 ## Installation
 
 1. Clonez ce dépôt :
@@ -45,28 +62,31 @@ Bienvenue dans le projet **PPII - Semestre S6**. Ce projet est réalisé dans le
 
 2. Compilez le projet à l'aide du wrapper Maven :
    ```bash
-   ./mvnw clean install
+   ./mvn clean install
    ```
 
 ## Exécution
 
-1. Pour lancer l'application (Dungeon Manager) :
-   ```bash
-   ./mvnw exec:java -Dexec.mainClass="dungeon_manager.back.LaunchGame"
+1. Pour lancer l'application (Dungeon Manager) terminal :
    ```
-   *(Note : Assurez-vous d'utiliser la classe principale correcte définie dans votre package back).*
+   Executer Termi.java
+   ```
+   
+Pour lancer l'application (Dungeon Manager) web :
+   ```
+   Executer src/main/java/dungeon_manager/back/LaunchGame.java
+   Executer bash src/main/start-dev.sh
+   ```
 
 2. Profitez du jeu !
-   N'hésitez pas à consulter les journaux de bord dans le dossier `docs`.
 
 ## Tests
 
 Pour exécuter la suite de tests unitaires (JUnit 5) et vérifier le bon fonctionnement de la logique du jeu (combat, mouvement, boutique) :
-
+   Executer le dossier tests avec intelliji
 
 ## Documents disponibles
 Vous retrouverez tous les documents de gestion de projet (Roadmap, règles, usage de l'IA) et le suivi quotidien dans le dossier `docs` :
-- `ROADMAP.md` : Plan de développement.
 - `RULES.MD` : Règles détaillées du jeu.
 - `IA_USAGE.md` : Rapport sur l'utilisation des outils d'IA.
 - `day1` à `day5` : Journaux de bord quotidiens.

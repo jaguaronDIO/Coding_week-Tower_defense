@@ -86,6 +86,7 @@ public class Shop implements ShopInterface{
                 caseShop.add(this.shop[i]);
             }
         }
+        caseShop.remove(null);
         return caseShop;
     }
 
@@ -106,6 +107,7 @@ public class Shop implements ShopInterface{
             }
             caseShop.removeIf(pos -> !(pos instanceof Turret));
         }
+        caseShop.remove(null);
         return caseShop;
     }
 
