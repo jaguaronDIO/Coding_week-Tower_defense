@@ -75,16 +75,16 @@ public class Termi {
             int x_spawner = 6;
             if (posable instanceof Turret) {
                 posable.setPosition(new int[]{x_turret, y_turret});
-                y_turret += 2;
+                y_turret += 3;
             } else if (posable instanceof Trap) {
                 posable.setPosition(new int[]{x_trap, y_trap});
-                y_trap += 2;
+                y_trap += 3;
             } else if (posable instanceof Wall) {
                 posable.setPosition(new int[]{x_wall, y_wall});
-                y_wall += 2;
+                y_wall += 3;
             } else if (posable instanceof Spawner) {
                 posable.setPosition(new int[]{x_spawner,y_spawner});
-                y_spawner += 2;
+                y_spawner += 3;
             }
         }
     }
@@ -186,9 +186,10 @@ public class Termi {
                         p.accept(drawer);
                         int TitletextPos_x = p.getPosition()[1]*Global.CaseWidth + Global.CaseWidth/2;
                         int TitletextPos_y = p.getPosition()[0]*Global.CaseHeight + Global.CaseHeight/2;
-                        int moneyPos_x = TitletextPos_x + p.getName().length() + 2;
+                        int moneyPos_x = TitletextPos_x + p.getName().length()/2;
+                        int moneyPos_y = TitletextPos_y + 1;
                         if (shopTemp != null) {
-                            drawer.drawCosts(p.getValue(), moneyPos_x, TitletextPos_y, game.getShop().checkMoney(p.getValue()));
+                            drawer.drawCosts(p.getValue(), moneyPos_x, moneyPos_y, game.getShop().checkMoney(p.getValue()));
                             drawer.drawCategoryTitle(p.getName(), TitletextPos_x, TitletextPos_y);
                         }
                     }

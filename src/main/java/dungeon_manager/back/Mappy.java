@@ -29,6 +29,7 @@ public class Mappy {
     }
 
     public void setCase(int x, int y, Posable p){
+        p.setPosition(new int[]{x,y});
         mappy[x][y].setPos(p);
     }
 

@@ -20,9 +20,10 @@ public class Global {
     public static int secondCooldown = 62;
     public static int baseCooldown = 20; //1 action = 1/3 de secondes
     public static int baseHealth = 2000;
-    public static int baseDamage = 110; //3 = 9 actions secondes pour qu'un monstre en tue un autre de bases
+    public static int baseDamage = 110; //3 secondes = 9 actions pour qu'un monstre en tue un autre de bases
     public static int baseTurretDamage = 800; // Une tourelle tue 3 hero qui lui passes devant ( en 8 action soit le nombre d'avancée des mobs )
-    public static int baseTurretRange =  9; //De tel sorte que ce qui soit dit dessus reste vrai
+    public static int baseTurretRange =  2;
+    public static int addBaseRange = 5; //De tel sorte que ce qui soit dit dessus reste vrai
     public static int baseValue = 8000;
 
     public static int [] getCaseCenter(int[] casePos){

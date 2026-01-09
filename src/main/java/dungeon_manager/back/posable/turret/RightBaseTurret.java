@@ -19,7 +19,7 @@ public class RightBaseTurret extends Turret {
 
     @Override
     public String getName() {
-        return "Tourelle Droite";
+        return "DCanon";
     }
 
 
