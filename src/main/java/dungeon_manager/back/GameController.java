@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -197,6 +198,20 @@ public class GameController extends SQLException {
         return new GameEndDTO(false, false, 0);
     }
 
+    @GetMapping("/getPaths")
+    public List<ArrayList<int[]>> getPaths(){
+
+        if (game.getProtoHero() != null) {
+            return game.getMovementManager().getPaths(game.getProtoHero(), game.getMap());
+        } else{
+            return null;
+        }
+    }
+
+    @PostMapping("/upgrade/{x}/{y}")
+    public void upgrade(@PathVariable int x, @PathVariable int y){
+        game.upgrade(x,y);
+    }
 
     // Part bdd
 

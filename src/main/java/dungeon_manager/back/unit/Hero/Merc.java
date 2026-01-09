@@ -17,7 +17,7 @@ public class Merc extends Hero {
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/2;
         super.currentAtkCooldown = this.atkCooldown;
-        super.value = (int) (Global.baseValue * 0.2);
+        super.value = (int) (Global.baseValue * 0.4);
         super.range = 6;
         super.triggerRange = 6;
         super.movements = new ArrayList<>();

@@ -7,7 +7,7 @@ import dungeon_manager.back.posable.turret.Turret;
 public class Global {
     public static int mapNblines = 10;
     public static int mapNbCol = 14;
-    public static int NbLvl = 5;
+    public static int NbLvl = 4;
     public static int CaseHeight = 5;
     public static int CaseWidth = 5;
     public static int MaxHealth = 20;
@@ -49,7 +49,9 @@ public class Global {
     }
 
     public static int getmaxUpgrade(int level){
-        if(level>=10){
+        if(level>=10) {
+            return 4;
+        }else if(level>=6){
             return 3;
         } else if(level >= 3){
             return 2;
