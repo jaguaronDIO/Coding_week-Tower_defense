@@ -1,5 +1,6 @@
 package dungeon_manager.back.bdd;
 
+import java.io.Serializable;
 import java.sql.*;
 
 public class Database {
@@ -122,6 +123,15 @@ public class Database {
         this.closeStatement(stmt);
     }
 
+    public void deleteGame(int game_id) throws SQLException{
+        String delete_game = "DELETE FROM players WHERE game_id = ?;";
+        var prep_del_game = this.getConnection().prepareStatement(delete_game);
+        prep_del_game.setInt(1, game_id);
+        this.executeQueryUpdate(this.getConnection(), prep_del_game, delete_game);
+
+        this.closeStatement(prep_del_game);
+    }
+
     public void deletePlayer(int player) throws SQLException {
         String delete_game = "DELETE FROM Games WHERE player = ?;";
         var prep_del_game = this.getConnection().prepareStatement(delete_game);
@@ -172,6 +182,26 @@ public class Database {
         var stmt2 = this.getConnection().prepareStatement(searcher);
         ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
         var res = resultSet.getInt("game_id");
+        this.closeStatement(stmt2);
+        return res;
+    }
+
+    public int getLastSessionId(int player_id) throws SQLException {
+        String searcher = "SELECT game_id FROM Games WHERE player_id=?;";
+        var stmt2 = this.getConnection().prepareStatement(searcher);
+        stmt2.setInt(1, player_id);
+        ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
+        var res =  resultSet.getInt("game_id");
+        this.closeStatement(stmt2);
+        return res;
+    }
+
+    public String getLastSession(int player_id) throws SQLException {
+        String searcher = "SELECT serialized_sesssion FROM Games WHERE player_id=? ORDER BY DESC LIMIT 1;"; //normalement il en existe une seule
+        var stmt2 = this.getConnection().prepareStatement(searcher);
+        stmt2.setInt(1, player_id);
+        ResultSet resultSet = this.executeQuerySelect(stmt2, searcher);
+        var res =  resultSet.getString("serialized_session");
         this.closeStatement(stmt2);
         return res;
     }

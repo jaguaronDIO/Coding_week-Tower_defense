@@ -13,9 +13,12 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
@@ -219,6 +222,20 @@ public class GameController extends SQLException {
 
         if (isValid) {
             this.player_id = db.getIdPLayerFromUsername(request.getUsername());
+            String serialized_session_filename = db.getLastSession(player_id);
+            try {
+            FileInputStream file = new FileInputStream(serialized_session_filename);
+            ObjectInputStream in = new ObjectInputStream(file);
+            this.session = (Session) in.readObject();
+            in.close();
+            file.close();
+            System.out.println("Session has been deserialized");
+
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+        } catch (ClassNotFoundException ex) {
+            System.out.println("ClassNotFoundException is caught");
+        }
             return ResponseEntity.ok(Map.of(
                     "success", true,
                     "username", request.getUsername()
@@ -251,7 +268,7 @@ public class GameController extends SQLException {
     public void gameFinished(Session session) throws Exception {
         //recup la session et la mettre en bdd serialisee
         int newSave = db.getMaxIdSession() + 1;
-        String filename = String.valueOf(newSave) + ".ser"; // e l'id de la game -> date...
+        String filename = String.valueOf(newSave) + ".ser";
 
         // Serialization
         try {
@@ -261,6 +278,9 @@ public class GameController extends SQLException {
             out.close();
             file.close();
             System.out.println("Session has been serialized");
+            //retirer l'ancienne si elle existe ! //BUG POSSIBLE : CRASH CAR SUPPRESSION SESSION EN COURS
+            var ancient = db.getLastSessionId(this.player_id);
+            db.deleteGame(ancient);
             // ajout a bdd
             db.addGame(newSave, filename,this.player_id);
 
