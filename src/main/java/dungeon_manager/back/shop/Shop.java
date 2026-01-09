@@ -72,7 +72,7 @@ public class Shop implements ShopInterface{
     }
 
     public boolean checkMoney(int money) {
-        if (this.money - money  > 0){
+        if (this.money - money  >= 0){
             return true;
         } else {
             return false;
