@@ -42,6 +42,13 @@
     type: string;
   };
 
+  type PlayerState = {
+    money: number;
+    health: number;
+  };
+
+  let playerState: PlayerState | null = null;
+
   let heroes: Unit[] = [];
   let monsters: Unit[] = [];
   const UNIT_SCALE = 0.2; // 1/5th of a cell
@@ -89,6 +96,16 @@
       console.error("Failed to fetch global:", err);
     }
   }
+
+  async function fetchPlayerState() {
+    try {
+      const res = await fetch(`${BASE_URL}/player/state`);
+      playerState = await res.json();
+    } catch (err) {
+      console.error("Failed to fetch player state:", err);
+    }
+  }
+
 
   async function fetchGrid() {
     try {
@@ -180,12 +197,14 @@
     await fetchGrid();
     await fetchWaveState();
     await fetchUnits();
+    await fetchPlayerState();
 
     waveInterval = window.setInterval(async () => {
       await updateGame();
       await fetchGrid();
       await fetchWaveState();
       await fetchUnits();
+      await fetchPlayerState();
     }, CLOCK);
   });
 
@@ -287,12 +306,49 @@
     image-rendering: pixelated;
   }
 
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+  }
+
+  .hud-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .shop-money {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 6px;
+    color: gold;
+    font-weight: bold;
+    text-align: center;
+  }
+
+
 
 
 </style>
 
 <div class="container">
   <div class="game-box">
+
+    {#if playerState}
+      <div class="hud">
+        <div class="hud-item">❤️ {playerState.health}</div>
+        <div class="hud-item">💰 {playerState.money}</div>
+      </div>
+    {/if}
+
     <div class="grid-wrapper" style="--grid-length: {GRID_LENGTH}; --grid-width: {GRID_WIDTH}; --cell-size: {CELL_SIZE}px;">
       <div
         class="grid"
@@ -379,6 +435,12 @@
       >
         <div class="shop" on:click|stopPropagation on:keydown|stopPropagation role="dialog" aria-labelledby="shop-title" tabindex="-1">
           <h2 id="shop-title">Shop</h2>
+          {#if playerState}
+            <div class="shop-money">
+              💰 Your money: {playerState.money}
+            </div>
+          {/if}
+
           {#each shopItems as item}
             <button class="shop-item" on:click={() => buy(item)} type="button">
               <strong>{item.name}</strong>

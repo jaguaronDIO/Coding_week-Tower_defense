@@ -135,5 +135,14 @@ public class GameController {
         game.update();
     }
 
+    @GetMapping("/player/state")
+    public PlayerStateDTO getPlayerState() {
+        return new PlayerStateDTO(
+                game.getShop().getMoney(),   // or game.getPlayer().getMoney()
+                game.getPV()   // or game.getPlayer().getHealth()
+        );
+    }
+
+
 
 }
