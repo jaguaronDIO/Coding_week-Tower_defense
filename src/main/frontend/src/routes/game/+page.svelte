@@ -32,7 +32,10 @@
 
   const unitSpriteMap: Record<string, string> = {
     CORPO: "/sprites/Units/corpoRight1.png",
-    SBIRE: "/sprites/Units/sbire.png"
+    SBIRE: "/sprites/Units/sbire.png",
+    STAN : "/sprites/Units/stan.png",
+    MERC : "/sprites/Units/merc.png",
+    STAGIAIRES : "/sprites/Units/stagiaire.png"
   };
 
 
