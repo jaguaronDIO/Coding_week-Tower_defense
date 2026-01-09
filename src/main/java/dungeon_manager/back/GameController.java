@@ -203,6 +203,10 @@ public class GameController extends SQLException {
         return game.getMovementManager().getPaths(game.getProtoHero(), game.getMap());
     }
 
+    @PostMapping("/upgrade/{x}/{y}")
+    public void upgrade(@PathVariable int x, @PathVariable int y){
+        game.upgrade(x,y);
+    }
 
     // Part bdd
 
