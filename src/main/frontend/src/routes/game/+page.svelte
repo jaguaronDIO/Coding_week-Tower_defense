@@ -32,7 +32,10 @@
 
   const unitSpriteMap: Record<string, string> = {
     CORPO: "/sprites/Units/corpoRight1.png",
-    SBIRE: "/sprites/Units/sbire.png"
+    SBIRE: "/sprites/Units/sbire.png",
+    STAN : "/sprites/Units/stan.png",
+    MERC : "/sprites/Units/merc.png",
+    STAGIAIRES : "/sprites/Units/stagiaire.png"
   };
 
 
@@ -102,6 +105,13 @@
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
     SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
+    CALTROP : "/sprites/Posables/chausseTrap.png",
+    LANDMINE : "/sprites/Posables/mine.png",
+    STAGIAIRESPAWNER : "/sprites/Posables/stagiaireSpawner.png",
+    DOWNBASETURRET : "/sprites/Posables/turretDown.png",
+    UPBASETURRET : "/sprites/Posables/turretUp.png",
+    LEFTBASETURRET : "/sprites/Posables/turretLeft.png",
+    RIGHTBASETURRET : "/sprites/Posables/turretRight.png",
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
@@ -523,6 +533,20 @@
 
       <div class="units-layer">
         {#each heroes as hero}
+        {#if hero.x <= 5 }
+          <img
+            class="unit"
+            src={unitSpriteMap[hero.type]}
+            style="
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {hero.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {hero.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-2)}px;
+            "
+            alt={hero.type}
+          />
+          {/if}
+        {#if hero.x > 5 }
           <img
             class="unit"
             src={unitSpriteMap[hero.type]}
@@ -534,6 +558,7 @@
             "
             alt={hero.type}
           />
+        {/if}
         {/each}
 
         {#each monsters as monster}
@@ -543,7 +568,7 @@
             style="
               width: {UNIT_SIZE}px;
               height: {UNIT_SIZE}px;
-              left: {monster.y * CELL_SIZE/CASE_HEIGHT }px;
+              left: {monster.y * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
               top: {monster.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
             "
             alt={monster.type}
