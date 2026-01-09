@@ -61,7 +61,7 @@ public class GameFactoryLevel3 implements GameFactory {
         map.setEntrance(0,0);
         map.setOldTech(Global.mapNblines-1,Global.mapNbCol-1);
         for(int i = 2; i < Global.mapNblines; i++){
-            for(int j = 0; j < Global.mapNbCol-2; j++){
+            for(int j = 0; j < Global.mapNbCol-3; j++){
                     map.setConstructible(i,j,false);
                     map.setCase(i,j,new Wall());
             }
@@ -72,9 +72,10 @@ public class GameFactoryLevel3 implements GameFactory {
         posables.add(mtg);
         map.setConstructible(1,1,false);
         SpikeTrap sp = new SpikeTrap(3);
-        map.setCase(1,Global.mapNbCol-3,sp);
+        map.setCase(1,Global.mapNbCol-2,sp);
         posables.add(sp);
         Wall w = new Wall();
+        w.setValue(Global.baseValue*10);
         map.setCase(1,0,w);
         posables.add(w);
 
@@ -121,10 +122,12 @@ public class GameFactoryLevel3 implements GameFactory {
                 info = new ArrayList<>();
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Edg.copy());
                 hero_wave.add((Hero) Johny.copy());
                 info.add(new int[]{25,0});
                 info.add(new int[]{12,Global.baseCooldown*12});
-                info.add(new int[]{17,Global.baseCooldown*12});
+                info.add(new int[]{17,Global.secondCooldown*8});
+                info.add(new int[]{12,Global.baseCooldown*6});
                 break;
 
             case 1:
@@ -134,10 +137,10 @@ public class GameFactoryLevel3 implements GameFactory {
                 hero_wave.add((Hero) jsp.copy());
                 hero_wave.add((Hero) jsp.copy());
                 hero_wave.add((Hero) jsp.copy());
-                info.add(new int[]{30,0});
-                info.add(new int[]{17,Global.baseCooldown*2});
-                info.add(new int[]{12,Global.baseCooldown*12});
-                info.add(new int[]{12,Global.baseCooldown*2});
+                info.add(new int[]{10,0});
+                info.add(new int[]{12,Global.secondCooldown*4});
+                info.add(new int[]{16,Global.secondCooldown*6});
+                info.add(new int[]{14,Global.baseCooldown*4});
                 break;
 
             default:
@@ -151,12 +154,12 @@ public class GameFactoryLevel3 implements GameFactory {
                 hero_wave.add((Hero) jsp.copy());
                 hero_wave.add((Hero) Johny.copy());
                 info.add(new int[]{21,0});
-                info.add(new int[]{14,Global.baseCooldown*2});
-                info.add(new int[]{30,Global.baseCooldown*2});
-                info.add(new int[]{45,Global.baseCooldown*16});
-                info.add(new int[]{24,Global.baseCooldown*24});
-                info.add(new int[]{31,Global.baseCooldown*2});
-                info.add(new int[]{24,Global.baseCooldown*2});
+                info.add(new int[]{17,Global.baseCooldown*2});
+                info.add(new int[]{14,Global.secondCooldown*6});
+                info.add(new int[]{16,Global.baseCooldown*8});
+                info.add(new int[]{14,Global.secondCooldown*8});
+                info.add(new int[]{24,Global.baseCooldown*8});
+                info.add(new int[]{35,Global.secondCooldown*6});
                 break;
         }
         waves.setHeros(hero_wave);
