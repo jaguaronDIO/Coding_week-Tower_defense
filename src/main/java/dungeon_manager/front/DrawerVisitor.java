@@ -4,6 +4,7 @@ import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.Caltrop;
+import dungeon_manager.back.posable.trap.Landmine;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
@@ -22,6 +23,8 @@ public interface DrawerVisitor {
     void drawWall(Wall wall, int i, int j);
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
     void drawCaltrop(Caltrop caltrop, int i, int j);
+    void drawLandmine(Landmine landmine, int i, int j);
+
 
     void drawSpawner(Spawner spawner, int i, int j);
 

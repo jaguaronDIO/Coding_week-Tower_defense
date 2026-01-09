@@ -8,6 +8,7 @@ import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.trap.Caltrop;
+import dungeon_manager.back.posable.trap.Landmine;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
@@ -110,6 +111,16 @@ public class Drawer implements DrawerVisitor{
             }
         }
     }
+    @Override
+    public void drawLandmine(Landmine landmine, int i, int j) {
+        // spike is *
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('0'));
+            }
+        }
+    }
+
     @Override
     public void drawCaltrop(Caltrop caltrop, int i, int j) {
         // caltrop is ¤
