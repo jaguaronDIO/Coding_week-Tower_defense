@@ -7,8 +7,8 @@ public class SpikeTrap extends Trap{
 
     public SpikeTrap(int max_level){
         super(max_level);
-        super.damage = Global.baseHealth/2;
-        this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*5;
+        super.damage = (int) (Global.baseHealth*0.8);
+        this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*3;
         this.currentCooldown =this.cooldown;
         super.value = (int) (Global.baseValue * 2.5 * 1.5 );
         super.dangerosity = 6;

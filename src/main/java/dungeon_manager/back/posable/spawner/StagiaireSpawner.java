@@ -12,7 +12,7 @@ public class StagiaireSpawner extends Spawner {
         super(level);
         this.position = new int[]{0,0};
         this.monster = new Stagiaires("Stagiaire",this.position);
-        this.maxMonster = 5;
+        this.maxMonster = 12;
         this.currentMonster = 0;
         this.spawnCooldown = (int) (Global.baseCooldown*1.2);
         super.value = (int) (Global.baseValue * 2.5 );

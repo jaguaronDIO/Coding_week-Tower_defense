@@ -116,7 +116,7 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            GameFactory gameFactory = new GameFactoryLevelAll();
+            GameFactory gameFactory = new GameFactoryLevel2();
             Game game = gameFactory.createGame();
 
             while (keepRunning) {

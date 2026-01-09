@@ -72,7 +72,7 @@ public class GameFactoryLevel2 implements GameFactory {
                 StagiaireSpawner s = new StagiaireSpawner(2);
                 s.upgrade();
                 s.upgrade();
-                s.setValue(Global.baseValue*4);
+                s.setValue(Global.baseValue*8);
                 map.setCase(i,j,s);
                 posables.add(s);
             }
@@ -118,9 +118,11 @@ public class GameFactoryLevel2 implements GameFactory {
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{5,0});
-                info.add(new int[]{5,Global.baseCooldown*12});
-                info.add(new int[]{10,Global.baseCooldown*12});
+                hero_wave.add((Hero) Johny.copy());
+                info.add(new int[]{10,0});
+                info.add(new int[]{12,Global.baseCooldown*12});
+                info.add(new int[]{20,Global.baseCooldown*12});
+                info.add(new int[]{8,Global.baseCooldown*3});
                 break;
 
             case 1:
@@ -132,8 +134,8 @@ public class GameFactoryLevel2 implements GameFactory {
                 hero_wave.add((Hero) Edg.copy());
                 info.add(new int[]{15,0});
                 info.add(new int[]{5,Global.baseCooldown*2});
-                info.add(new int[]{12,Global.baseCooldown*12});
-                info.add(new int[]{8,Global.baseCooldown});
+                info.add(new int[]{12,Global.secondCooldown*4});
+                info.add(new int[]{8,Global.baseCooldown*4});
                 break;
 
             default:
@@ -147,9 +149,9 @@ public class GameFactoryLevel2 implements GameFactory {
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Edg.copy());
                 info.add(new int[]{15,0});
-                info.add(new int[]{5,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*2});
-                info.add(new int[]{8,Global.baseCooldown*4});
+                info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{15,Global.secondCooldown*4});
                 info.add(new int[]{5,Global.baseCooldown*2});
                 info.add(new int[]{14,Global.baseCooldown*2});
                 info.add(new int[]{12,Global.baseCooldown*2});
