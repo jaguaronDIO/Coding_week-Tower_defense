@@ -334,6 +334,12 @@
     await fetchPaths();
 
     waveInterval = window.setInterval(async () => {
+      await updateGame();
+      await fetchGrid();
+      await fetchWaveState();
+      await fetchUnits();
+      await fetchPlayerState();
+      await fetchGameEnd();
       if (!gameEnd?.ended) {
             await fetchPaths();
       }
