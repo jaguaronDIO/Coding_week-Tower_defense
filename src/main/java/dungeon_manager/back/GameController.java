@@ -241,10 +241,9 @@ public class GameController extends SQLException {
         );
     }
 
-    /*@PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody String rawBody) {
-        System.out.println("RAW BODY = " + rawBody);
-        return ResponseEntity.ok(Map.of("ok", true));
-    }*/
+    @PostMapping("/gameFinished")
+    public void gameFinished() {
+        //TODO 
+    }
 
 }

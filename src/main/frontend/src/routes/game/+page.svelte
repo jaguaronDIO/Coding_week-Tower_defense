@@ -246,7 +246,13 @@
   }
 
 
-
+    async function gameFinished() {
+    //TODO : aaa
+    await fetch(`${BASE_URL}/gameFinished`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   
 
 
@@ -266,6 +272,7 @@
       await fetchPlayerState();
       await fetchGameEnd();
       if (gameEnd?.ended) {
+        gameFinished();
         if (waveInterval != null){
           clearInterval(waveInterval);
           waveInterval = null; 
