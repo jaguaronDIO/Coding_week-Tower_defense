@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.sql.SQLException;
 import java.util.Map;
 
 @RestController
@@ -14,11 +15,17 @@ import java.util.Map;
 public class DatabaseController {
     private Database db;
 
-    public DatabaseController() {
+    public DatabaseController() throws SQLException {
         this.db = new Database();
-        db.newConnection("dungeon_connexion");
+        db.newConnection("dungeon_connexion.db");
+        db.createTablePlayers();
     }
 
+    @PostMapping("/")
+    public Database initializeDatabase(){
+        Database db = new Database();
+        return db;
+    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) throws Exception {
