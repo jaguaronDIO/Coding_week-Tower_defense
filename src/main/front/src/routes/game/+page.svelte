@@ -47,6 +47,28 @@
     health: number;
   };
 
+  type GameEndState = {
+    ended: boolean;
+    win: boolean;
+    stars: number;
+  };
+
+  type SessionState = {
+    level: number;
+    currentLevel: number;
+    stars: number[];
+  };
+
+  let session: SessionState | null = null;
+
+  async function fetchSession() {
+    const res = await fetch(`${BASE_URL}/session`);
+    session = await res.json();
+  }
+
+  let gameEnd: GameEndState | null = null;
+
+
   let playerState: PlayerState | null = null;
 
   let heroes: Unit[] = [];
@@ -79,7 +101,7 @@
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
-  const CLOCK = 100;
+  const CLOCK = 16;
 
   async function fetchGlobal() {
     try {
@@ -213,6 +235,18 @@
     await fetchPlayerState();
   }
 
+  async function fetchGameEnd() {
+    const res = await fetch(`${BASE_URL}/game/end`);
+    gameEnd = await res.json();
+  }
+
+  async function replay() {
+    await reset();
+    window.location.href = '/game';
+  }
+
+
+
   
 
 
@@ -222,6 +256,7 @@
     await fetchWaveState();
     await fetchUnits();
     await fetchPlayerState();
+    await fetchSession();
 
     waveInterval = window.setInterval(async () => {
       await updateGame();
@@ -229,6 +264,13 @@
       await fetchWaveState();
       await fetchUnits();
       await fetchPlayerState();
+      await fetchGameEnd();
+      if (gameEnd?.ended) {
+        if (waveInterval != null){
+          clearInterval(waveInterval);
+          waveInterval = null; 
+        }
+      }
     }, CLOCK);
   });
 
@@ -368,6 +410,14 @@
     cursor: not-allowed;
   }
 
+  .shop h2 {
+    text-align: center;
+  }
+
+  .shop button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
 
 
 </style>
@@ -477,7 +527,9 @@
           {#each shopItems as item}
             <button class="shop-item" on:click={() => buy(item)} type="button">
               <strong>{item.name}</strong>
+              {#if item.maxLevel != 0}
               <span>Lvl {item.level}/{item.maxLevel}</span>
+              {/if}
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
@@ -493,6 +545,44 @@
         </div>
       </div>
     {/if}
+
+    {#if gameEnd?.ended}
+    <div class="overlay">
+      <div class="shop">
+        {#if gameEnd.win}
+          <h2>🎉 Victory!</h2>
+
+          <div style="font-size: 1.5rem; margin: 1rem 0;">
+            {Array(gameEnd.stars).fill("⭐").join("")}
+          </div>
+
+          <button on:click={replay} data-sveltekit-reload>
+            Replay
+          </button>
+
+          <button on:click={async () => {
+             const end = gameEnd!;
+            await fetch(`${BASE_URL}/session/select/${end.stars > 0 ? session!.currentLevel + 1 : session!.currentLevel}`, { method: "POST" });
+            replay();
+          }}>
+            Next Level
+          </button>
+
+        {:else}
+          <h2>💀 Defeat</h2>
+
+          <button on:click={replay}>
+            Retry
+          </button>
+        {/if}
+
+        <button on:click={() => goto("/menu")}>
+          Back to Menu
+        </button>
+      </div>
+    </div>
+  {/if}
+
 
     <button on:click={() => goto("/menu")} style="margin-top:1rem;">Go back to Menu</button>
     <button on:click={() => reset()} style="margin-top:1rem;">Reset Game</button>

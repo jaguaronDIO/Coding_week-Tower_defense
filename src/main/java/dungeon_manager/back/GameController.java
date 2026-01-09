@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api")
@@ -18,10 +19,11 @@ import java.util.List;
 public class GameController {
 
     private Game game;
+    private Session session;
 
     public GameController() {
-        GameFactory gameFactory = new GameFactoryLevel1();
-        game = gameFactory.createGame();
+        this.session = new Session();
+        game = session.createGame();
     }
 
     // Return global info
@@ -84,8 +86,7 @@ public class GameController {
 
     @PostMapping("/reset")
     public void reset() {
-        GameFactory gameFactory = new GameFactoryLevel1();
-        game = gameFactory.createGame();
+        game = session.createGame();
     }
 
     @GetMapping("/wave/state")
@@ -103,7 +104,7 @@ public class GameController {
     }
 
     @GetMapping("/heroes")
-    public List<UnitDTO> getHeroes() {
+    public synchronized List<UnitDTO> getHeroes() {
         return game.getHeroes().stream()
                 .map(hero -> {
                     int[] cell = hero.getPosition();
@@ -117,7 +118,7 @@ public class GameController {
     }
 
     @GetMapping("/monsters")
-    public List<UnitDTO> getMonsters() {
+    public synchronized List<UnitDTO> getMonsters() {
         return game.getMonsters().stream()
                 .map(monster -> {
                     int[] cell = monster.getPosition();
@@ -131,8 +132,10 @@ public class GameController {
     }
 
     @PostMapping("/updateGame")
-    public void updateGame() {
-        game.update();
+    public synchronized void updateGame() {
+        if (!(game.hasLost() || game.hasWon())){
+            game.update();
+        }
     }
 
     @GetMapping("/player/state")
@@ -151,12 +154,39 @@ public class GameController {
     @GetMapping("/getPrice/{x}/{y}")
     public int getPrice(@PathVariable int x, @PathVariable int y){
         if (game.getMap().getCase(x,y).getPos() != null){
-            return (int) (game.getMap().getCase(x,y).getPos().getValue()*0.6);
+            return game.getMap().getCase(x,y).getPos().sellValue();
         }
         return 0;
     }
 
+    @GetMapping("/session")
+    public SessionDTO getSession() {
+        return new SessionDTO(
+                session.getLevel(),
+                session.getCurrentLevel(),
+                session.getStars()
+        );
+    }
 
+    @PostMapping("/session/select/{level}")
+    public void selectLevel(@PathVariable int level) {
+        session.setCurrentLevel(level);
+        game = session.createGame();
+    }
+
+    @GetMapping("/game/end")
+    public GameEndDTO getGameEnd() {
+        session.finish(game);
+        if (game.hasWon()) {
+            return new GameEndDTO(true, true, game.getStar());
+        }
+
+        if (game.hasLost()) {
+            return new GameEndDTO(true, false, 0);
+        }
+
+        return new GameEndDTO(false, false, 0);
+    }
 
 
 }

@@ -69,6 +69,9 @@ public abstract class Hero extends Unit {
     }
 
     public void move() {
+        if (movements == null || movements.isEmpty()){
+            return;
+        }
         if (!inCombat) {
             if (this.currentCooldown == 0) {
                 if (position[currentMovement[0]] < currentMovement[1]) {

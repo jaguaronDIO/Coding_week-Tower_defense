@@ -91,6 +91,16 @@ button:hover {
   box-shadow: 0 0 20px rgba(255, 47, 220, 0.9), 0 0 40px rgba(127, 90, 240, 0.6);
 }
 
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button span {
+  margin-left: 0.5rem;
+}
+
+
 a {
   text-align: center;
   color: #2de2e6;
