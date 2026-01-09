@@ -18,13 +18,16 @@ public class Objective extends Posable {
     }
 
     @Override
-    public int sell() {
+    public int sellValue() {
         return value;
     }
 
     @Override
-    public int upgrade() {
-        return 0;
+    public void upgrade() {
+    }
+
+    @Override
+    public void upgrade_value() {
     }
 
     @Override

@@ -31,8 +31,6 @@ public abstract class Spawner extends Posable {
         return true;
     }
 
-    public abstract int sell();
-
     public int getMaxMonster(){
         return this.maxMonster;
     }
@@ -118,13 +116,19 @@ public abstract class Spawner extends Posable {
     }
 
     @Override
-    public int upgrade(){
+    public void upgrade(){
         this.value = (int) (this.value*1.4);
         this.maxMonster = (int) (this.maxMonster*1.2);
         this.spawnCooldown = (int) (this.spawnCooldown*0.9);
-        return this.value;
+        ;
 
     }
+    @Override
+    public void upgrade_value(){
+        this.value = (int) (this.value*1.4);
+
+    }
+
 
     @Override
     public abstract Spawner copy();

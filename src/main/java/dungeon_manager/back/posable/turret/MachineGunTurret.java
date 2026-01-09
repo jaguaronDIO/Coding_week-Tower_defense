@@ -10,6 +10,8 @@ public class MachineGunTurret extends Turret {
         this.damage = 50;
         this.attackCooldown = 2;
         this.range = 10;
+        this.direction = -1;
+        this.atkRange = 0;
         super.value = 15;
         super.active = true;
     }
@@ -26,14 +28,15 @@ public class MachineGunTurret extends Turret {
     }
 
     @Override
-    public int upgrade() {
+    public void upgrade() {
         super.level += 1;
         this.damage = (int) (damage*1.2);
         this.attackCooldown = (int) (attackCooldown*0.8);
         this.range = (int) (range*1.1);
         this.value = (int) (value*1.4);
-        return value;
     }
+
+
 
     @Override
     public MachineGunTurret copy() {

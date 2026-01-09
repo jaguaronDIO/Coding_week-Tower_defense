@@ -11,6 +11,10 @@ public class Global {
     public static int CaseHeight = 5;
     public static int CaseWidth = 5;
     public static int MaxHealth = 20;
+    public static int Haut = 2;
+    public static int Bas = 3;
+    public static int Gauche = 0;
+    public static int Droite = 1;
 
     public static int [] getCaseCenter(int[] casePos){
         int[] res = new int[2];

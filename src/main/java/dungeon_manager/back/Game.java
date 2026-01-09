@@ -46,9 +46,10 @@ public class Game {
     private boolean win;
     private boolean inWaves;
     private boolean[][][] right;
+    private String string;
 
     public Game() {
-        this.PV = 20; //TODO reflechir si on le garde comme ca
+        this.PV = 20;
         this.map = new Mappy();
         this.posables = new ArrayList<>();
         this.heroes = new ArrayList<>();
@@ -63,9 +64,31 @@ public class Game {
         this.win = false;
         this.inWaves = false;
         shop = null;
+        this.string = "";
     }
 
     /* --------------------- getter et setter ------------------------------*/
+
+    public int getStar() {
+        if(!this.hasWon()){
+            return 0;
+        }
+        if(PV == 20){
+            return 3;
+        } else if(PV >= 10){
+            return 2;
+        } else {
+            return 1;
+        }
+    }
+
+    public String getString() {
+        return string;
+    }
+
+    public void setString(String string) {
+        this.string = string;
+    }
 
     public int getPV() {
         return PV;
@@ -207,13 +230,6 @@ public class Game {
 
     // waves -> recoit la liste de prototype de heros
     // game -> contient les vrais heros qui sont cree par la wave
-    public void createHeroes() {
-        // on cree les heros par waves, en admettant que le timer est bon
-        int nbHeroesCreate = this.getWaves().get(numWaves).getSpawn();
-        for (int i = 0; i < nbHeroesCreate; i = i + 1) {
-            heroes.add(waves.get(numWaves).spawnHero(map.getEntrances().get(0)));
-        }
-    }
 
     public void createHero() {
         if (this.waves.get(numWaves).getCooldown() == 0) {
@@ -245,6 +261,8 @@ public class Game {
             } else if(pos.isSold()){
                 if(pos instanceof Spawner){
                     monster_to_kill.add(pos.getPosition());
+                } else if(pos instanceof Wall){
+                    combatManager.freeWall(pos.getPosition()[0], pos.getPosition()[1]);
                 }
                 this.posables.remove(pos);
             }
@@ -430,6 +448,27 @@ public class Game {
                 }
             }
         }
+    }
+
+    public boolean canUpgrade(int x,int y){
+        Case cas = this.map.getCase(x,y);
+        Posable pos = cas.getPos();
+        if(cas.isConstructible() && pos != null && !(pos instanceof Wall)){
+            return pos.getLevel() < pos.getMaxLevel();
+        }
+        return false;
+
+    }
+
+    public boolean upgrade(int x,int y){
+        Posable to_up = this.map.getCase(x,y).getPos();
+        if (this.shop.checkMoney(to_up.getValue())){
+            this.shop.buy(to_up.getValue());
+            to_up.upgrade();
+            return true;
+        }
+        return false;
+
     }
 
 

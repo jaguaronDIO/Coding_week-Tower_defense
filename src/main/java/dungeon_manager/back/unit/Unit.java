@@ -15,11 +15,19 @@ public abstract class Unit {
     protected int range;
     protected int triggerRange;
     protected boolean inCombat;
+    protected int direction;
 
     public Unit(String type, int[] position) {
         
         this.type = type;
         this.position = position;
+    }
+
+    public int getDirection() {
+        return direction;
+    }
+    public void setDirection(int direction) {
+        this.direction = direction;
     }
 
     public int getAtkCooldown() {

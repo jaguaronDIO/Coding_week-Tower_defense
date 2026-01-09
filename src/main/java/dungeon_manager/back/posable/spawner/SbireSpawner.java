@@ -32,12 +32,7 @@ public class SbireSpawner extends Spawner {
         return sb;
     }
 
-    @Override
-    public int sell(){
-        this.sold = true;
-        return Math.toIntExact(Math.round(value*0.6));
 
-    }
 
     @Override
     public void accept(Drawer drawer){

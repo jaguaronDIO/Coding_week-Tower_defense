@@ -101,6 +101,7 @@ class PosableTest {
         assertNotEquals(spikeTrap, spikeTrapCopy, "copy should be new instance");
 
         // Prix d'amélioration (140% de 15 = 21)
-        assertEquals(21, spikeTrap.upgrade(), "upgrade should cost 21 (140% de 15)");
+        spikeTrap.upgrade();
+        assertEquals(21, spikeTrap.getValue(), "upgrade should cost 21 (140% de 15)");
     }
 }

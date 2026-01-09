@@ -11,6 +11,7 @@ import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Monster.Monster;
 import dungeon_manager.back.unit.Unit;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,6 +25,7 @@ public class CombatManager {
     private List<Fight> fights;
     private List<Trap> traps;
     private Objective objective;
+    private boolean[][] walls;
 
     public CombatManager() {
         vacant_turrets = new ArrayList<>();
@@ -32,6 +34,7 @@ public class CombatManager {
         traps = new ArrayList<>();
         monsters = new ArrayList<>();
         fights = new ArrayList<>();
+        walls = new boolean[Global.mapNblines][Global.mapNbCol];
         objective = null;
     }
 
@@ -59,7 +62,22 @@ public class CombatManager {
 
     public void add(Objective obj) {};
 
-    public void add(Wall w) {};
+    public void add(Wall w) {
+        int[] pos = w.getPosition();
+        walls[pos[0]][pos[1]] = true;
+    };
+
+    public void freeWall(int x, int y) {
+        walls[x][y] = false;
+    }
+
+    public boolean isBlocked(int x, int y) {
+        if(x >= Global.mapNblines || x < 0 || y >= Global.mapNbCol|| y < 0){
+            return true;
+        } else {
+            return walls[x][y];
+        }
+    }
 
     public void add(Trap trap) {
         traps.add(trap);
@@ -274,6 +292,71 @@ public class CombatManager {
         return heros;
     }
 
+    public ArrayList<Hero> all_hero_in_directional_range(int[] pos, int direction, int range) {
+        ArrayList<Hero> heros = new ArrayList<>();
+        for (Hero hero : heroes) {
+            if (hero.getHealth() > 0) {
+                int[] hero_pos = hero.getPosition();
+                switch (direction) {
+                    case 2 :
+                        if((hero_pos[0] <= pos[0])&&(pos[0] - hero_pos[0] <= range)&&(Global.getCaseFromHeroPos(pos)[1] == Global.getCaseFromHeroPos(hero_pos)[1])){
+                            boolean flag = true;
+                            for(int i = Global.getCaseFromHeroPos(hero_pos)[0];i<Global.getCaseFromHeroPos(pos)[0];i++){
+                                if(this.isBlocked(i,Global.getCaseFromHeroPos(pos)[1])){
+                                    flag = false;
+                                }
+                            }
+                            if(flag){
+                                heros.add(hero);
+                            }
+                        }
+                        break;
+                    case 3 :
+                        if((hero_pos[0] >= pos[0])&&(hero_pos[0] - pos[0] <= range)&&(Global.getCaseFromHeroPos(pos)[1] == Global.getCaseFromHeroPos(hero_pos)[1])){
+                            boolean flag = true;
+                            for(int i = Global.getCaseFromHeroPos(hero_pos)[0];i>Global.getCaseFromHeroPos(pos)[0];i--){
+                                if(this.isBlocked(i,Global.getCaseFromHeroPos(pos)[1])){
+                                    flag = false;
+                                }
+                            }
+                            if(flag){
+                                heros.add(hero);
+                            }
+                        }
+                        break;
+                    case 0 :
+                        if((hero_pos[1] <= pos[1])&&(pos[1] - hero_pos[1] <= range)&&(Global.getCaseFromHeroPos(pos)[0] == Global.getCaseFromHeroPos(hero_pos)[0])){
+                            boolean flag = true;
+                            for(int i = Global.getCaseFromHeroPos(hero_pos)[1];i<Global.getCaseFromHeroPos(pos)[1];i++){
+                                if(this.isBlocked(Global.getCaseFromHeroPos(pos)[0],i)){
+                                    flag = false;
+                                }
+                            }
+                            if(flag){
+                                heros.add(hero);
+                            }
+                        }
+                        break;
+                    case 1 :
+                        if((hero_pos[1] >= pos[1])&&(hero_pos[1] -pos [1] <= range)&&(Global.getCaseFromHeroPos(pos)[0] == Global.getCaseFromHeroPos(hero_pos)[0])){
+                            boolean flag = true;
+                            for(int i = Global.getCaseFromHeroPos(hero_pos)[1];i>Global.getCaseFromHeroPos(pos)[1];i--){
+                                if(this.isBlocked(Global.getCaseFromHeroPos(pos)[0],i)){
+                                    flag = false;
+                                }
+                            }
+                            if(flag){
+                                heros.add(hero);
+                            }
+                        }
+                        break;
+
+                }
+            }
+        }
+        return heros;
+    }
+
     public ArrayList<Monster> all_monster_in_range(int[] pos, int range) {
         ArrayList<Monster> monsters = new ArrayList<>();
         for (Monster monster : monsters) {
@@ -318,8 +401,16 @@ public class CombatManager {
         return my_monster;
     }
 
+
+
 public Hero to_shoot(Turret turret) {
-    ArrayList<Hero> heroes = this.all_hero_in_range(Global.getCaseCenter(turret.getPosition()), turret.getRange());
+    ArrayList<Hero> heroes;
+    if(turret.getDirection() <= -1){
+        heroes = this.all_hero_in_range(Global.getCaseCenter(turret.getPosition()), turret.getRange());
+    } else {
+        heroes = this.all_hero_in_directional_range(Global.getCaseCenter(turret.getPosition()), turret.getRange(),turret.getDirection());
+
+    }
     if(heroes.isEmpty()){
         return null;
     }
@@ -362,6 +453,7 @@ public void affect_all(){
 
 public void trap_all(){
     for(Trap trap : traps) {
+        trap.act();
         int value = trap.attack();
             for(Hero hero : heroes) {
                 if(Global.getCaseFromHeroPos(hero.getPosition())[0] == trap.getPosition()[0] && Global.getCaseFromHeroPos(hero.getPosition())[1] == trap.getPosition()[1] ) {
@@ -372,12 +464,30 @@ public void trap_all(){
         }
 }
 
+public void act(boolean inBatlle){
+        if(!inBatlle){
+            for(Trap trap : traps) {
+                trap.act();
+            }
+        }
+}
+
 
 public void proceed_battle(){
         for(Shoot shoot : battle) {
             if(shoot.turret.isActive() && !shoot.turret.isSold()){
-                shoot.hero.setHealth(shoot.hero.getHealth() - shoot.turret.attack());
-                shoot.turret.affect(shoot.hero);
+                int value = shoot.turret.attack();
+                if(shoot.turret.getAtkRange() == 0){
+                    shoot.hero.setHealth(shoot.hero.getHealth() - value);
+                    shoot.turret.affect(shoot.hero);
+                } else {
+                    ArrayList<Hero> to_atk = all_hero_in_range(shoot.hero.getPosition(),shoot.turret.getAtkRange());
+                    for(Hero hero : to_atk) {
+                        hero.setHealth(hero.getHealth() - value);
+                        shoot.turret.affect(hero);
+
+                    }
+                }
             }
         }
         for(Fight fight : fights) {
@@ -419,13 +529,19 @@ public void moveTo(Unit unit, int[] dest) {
         if(unit.getCurrentCooldown() == 0){
             if(position[0] < dest[0]){
                 position[0]++;
+                unit.setDirection(Global.Bas);
             } else if(position[0] > dest[0]){
                 position[0]--;
+                unit.setDirection(Global.Haut);
+
             }
             if(position[1] < dest[1]){
                 position[1]++;
+                unit.setDirection(Global.Droite);
+
             } else if(position[1] > dest[1]){
                 position[1]--;
+                unit.setDirection(Global.Gauche);
             }
             unit.resetCooldown();
             unit.setPosition(position);
