@@ -9,22 +9,17 @@ public class MachineGunTurret extends Turret {
         super(max_level);
         this.damage = (int) Global.baseTurretDamage/4;
         this.attackCooldown = (int) Global.baseCooldown/6 ;
-        this.range = Global.baseTurretRange;
+        this.range = Global.baseTurretRange*2;
         this.direction = -1;
         this.atkRange = 0;
         super.value = (int) (Global.baseValue * 1.5 * 1.5);
         super.active = true;
+        super.dangerosity = 3;
     }
 
     @Override
     public String getName() {
         return "Mitrailleuse";
-    }
-
-    @Override
-    public int sell() {
-        this.sold = true;
-        return (int) (super.value*0.8);
     }
 
     @Override
@@ -34,6 +29,7 @@ public class MachineGunTurret extends Turret {
         this.attackCooldown = (int) (attackCooldown*0.8);
         this.range = (int) (range*1.1);
         this.value = (int) (value*1.4);
+        this.dangerosity = (int) (dangerosity*1.4);
     }
 
 

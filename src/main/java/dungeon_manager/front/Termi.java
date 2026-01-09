@@ -75,16 +75,16 @@ public class Termi {
             int x_spawner = 6;
             if (posable instanceof Turret) {
                 posable.setPosition(new int[]{x_turret, y_turret});
-                x_turret += 1;
+                y_turret += 2;
             } else if (posable instanceof Trap) {
                 posable.setPosition(new int[]{x_trap, y_trap});
-                x_trap += 1;
+                y_trap += 2;
             } else if (posable instanceof Wall) {
                 posable.setPosition(new int[]{x_wall, y_wall});
-                x_wall += 1;
+                y_wall += 2;
             } else if (posable instanceof Spawner) {
                 posable.setPosition(new int[]{x_spawner,y_spawner});
-                x_spawner += 1;
+                y_spawner += 2;
             }
         }
     }

@@ -4,7 +4,7 @@ import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
-import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
 import dungeon_manager.back.unit.Monster.Sbire;
 
@@ -21,6 +21,11 @@ public interface DrawerVisitor {
     void drawSpawner(Spawner spawner, int i, int j);
 
     void drawMachineGunTurret(MachineGunTurret machineGunTurret, int i, int j);
+    void drawUpBaseTurret(UpBaseTurret turret, int i, int j);
+    void drawDownBaseTurret(DownBaseTurret turret, int i, int j);
+    void drawLeftBaseTurret(LeftBaseTurret turret, int i, int j);
+    void drawRightBaseTurret(RightBaseTurret turret, int i, int j);
+
     void drawObjective(Objective objective, int i, int j);
     void drawHealth(int currentHealth, int maxHealth);
     void drawMessageEnd(boolean win);

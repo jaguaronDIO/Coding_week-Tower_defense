@@ -10,7 +10,8 @@ public class SpikeTrap extends Trap{
         super.damage = Global.baseHealth;
         this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*5;
         this.currentCooldown = Global.baseCooldown*3;
-        super.value = (int) (Global.baseValue * 1.5 * 1.5 );
+        super.value = (int) (Global.baseValue * 2.5 * 1.5 );
+        super.dangerosity = 6;
     }
 
     @Override
@@ -38,6 +39,8 @@ public class SpikeTrap extends Trap{
         super.setDamage((int) (super.getDamage()*1.5));
         this.cooldown = (int) (this.cooldown*0.9);
         this.value = (int) (this.value*1.4);
+        this.dangerosity = (int) (this.dangerosity*1.4);
+
     }
 
 
@@ -65,7 +68,6 @@ public class SpikeTrap extends Trap{
 
     @Override
     public void act(boolean TouchingHero){
-        System.out.println(currentCooldown);
         if (super.currentCooldown > Global.baseCooldown*3) {
             this.decreaseCurrentCooldown();
         }

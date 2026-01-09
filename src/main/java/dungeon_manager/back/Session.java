@@ -22,6 +22,10 @@ public class Session {
         this.stars[0] = 0;
     }
 
+    public boolean isInPlay() {
+        return in_play;
+    }
+
     public void incrementCurrentLevel() {
         if((this.currentLevel == this.level)) {
             this.currentLevel = 0;
@@ -104,6 +108,7 @@ public class Session {
 
         }
         game = gameFactory.createGame();
+        this.in_play = true;
         return game;
     }
 
