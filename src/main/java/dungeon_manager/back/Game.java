@@ -239,14 +239,16 @@ public class Game {
     // game -> contient les vrais heros qui sont cree par la wave
 
     public void createHero() {
-        if (this.waves.get(numWaves).getCooldown() == 0) {
-            Hero hero = waves.get(numWaves).spawnHero(map.getEntrances().get(0));
-            if(hero != null) {
-                heroes.add(hero);
-                combatManager.add(hero);
-                movementManager.setMovements(hero, this.map);
-            }
+        if(!this.waves.get(numWaves).isFinished()){
+            if (this.waves.get(numWaves).getCooldown() == 0) {
+                Hero hero = waves.get(numWaves).spawnHero(map.getEntrances().get(0));
+                if(hero != null) {
+                    heroes.add(hero);
+                    combatManager.add(hero);
+                    movementManager.setMovements(hero, this.map);
+                }
 
+            }
         }
     }
 
