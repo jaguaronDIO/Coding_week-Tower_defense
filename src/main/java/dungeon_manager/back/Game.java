@@ -86,6 +86,13 @@ public class Game {
         return string;
     }
 
+    public ArrayList<Hero> getProtoHero() {
+        if(numWaves < waves.size()){
+            return waves.get(numWaves).getHeros();
+        }
+        return null;
+    }
+
     public void setString(String string) {
         this.string = string;
     }

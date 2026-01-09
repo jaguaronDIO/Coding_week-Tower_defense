@@ -46,12 +46,6 @@ public class GameFactoryLevel1 implements GameFactory {
         game.setFirstShop(shop);
         game.setTimer(timers);
         game.getCombatManager().setObjective(mappy.getOldTech());
-        game.setString("""
-    Bienvenue, sous-directeur.
-    Ici, vous allez apprendre à mater du "héros" 
-    à l'aide de cette magnifique tourelle à disposition !
-    
-    """);
         return game;
     };
 
@@ -60,24 +54,24 @@ public class GameFactoryLevel1 implements GameFactory {
         Mappy map = new Mappy();
         map.setEntrance(0,0);
         map.setOldTech(Global.mapNblines-1,4);
+        for(int i = 0; i < Global.mapNblines; i++){
+            for(int j = 5; j < Global.mapNbCol; j++){
+                map.setConstructible(i,j,false);
+                map.setCase(i,j,new Wall());
+            }
+        }
         this.mappy = map;
     };
 
     @Override
     public void createShop(){
         Turret turret = new MachineGunTurret(1);
-        Turret leftBaseTurret = new RightBaseTurret(1);
-        Trap trap = new SpikeTrap(1);
         Wall wall = new Wall();
         Spawner spawner = new SbireSpawner(1);
-        Posable[] buy = new  Posable[5];
+        Posable[] buy = new  Posable[2];
         buy[0] = turret;
-        buy[1] =  leftBaseTurret;
-        buy[2] = wall;
-        buy[3] = trap;
-        buy[4] = spawner;
-        Shop shop = new Shop(Global.baseValue*100,buy);
-        this.shop = shop;
+        buy[1] = wall;
+        this.shop = new Shop(Global.baseValue*5,buy);
 
     };
 
@@ -90,19 +84,27 @@ public class GameFactoryLevel1 implements GameFactory {
 
         switch(nb_wave){
             case 0:
-                hero_wave = new ArrayList<Hero>();
-                hero_wave.add((Hero) Johny.copy());
+                hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
-                info.add(new int[]{10,0});
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                info.add(new int[]{5,0});
+                info.add(new int[]{5,Global.baseCooldown*12});
+                info.add(new int[]{10,Global.baseCooldown*12});
                 break;
 
             case 1:
-                hero_wave = new ArrayList<>();
-                hero_wave.add((Hero) Johny.copy());
+                hero_wave= new ArrayList<>();
                 info = new ArrayList<>();
-                info.add(new int[]{10,0});
                 hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{15,60});
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                info.add(new int[]{15,0});
+                info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{12,Global.baseCooldown*12});
+                info.add(new int[]{8,Global.baseCooldown});
                 break;
 
             default:
@@ -111,9 +113,15 @@ public class GameFactoryLevel1 implements GameFactory {
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
                 hero_wave.add((Hero) Johny.copy());
-                info.add(new int[]{10,0});
-                info.add(new int[]{15,30});
-                info.add(new int[]{15,20});
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                hero_wave.add((Hero) Johny.copy());
+                info.add(new int[]{15,0});
+                info.add(new int[]{5,Global.baseCooldown*2});
+                info.add(new int[]{12,Global.baseCooldown*2});
+                info.add(new int[]{8,Global.baseCooldown*4});
+                info.add(new int[]{5,Global.baseCooldown*2});
                 break;
         }
         waves.setHeros(hero_wave);
@@ -123,9 +131,9 @@ public class GameFactoryLevel1 implements GameFactory {
 
     @Override
     public void createWaves(){
-        this.timers.add(Global.secondCooldown*999);
+        this.timers.add(Global.secondCooldown*99999);
         this.timers.add(Global.secondCooldown*40);
-        this.timers.add(Global.secondCooldown*5);
+        this.timers.add(Global.secondCooldown*20);
         for(int i=0;i<3;i++){
             this.waves.add(createWave(i,this.mappy.getEntrances().get(0)));
         }
