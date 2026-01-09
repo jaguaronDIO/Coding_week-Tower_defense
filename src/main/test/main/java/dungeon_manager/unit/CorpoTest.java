@@ -1,4 +1,4 @@
-package test.main.java.dungeon_manager.unit;
+package main.java.dungeon_manager.unit;
 
 import dungeon_manager.back.unit.Hero.Corpo;
 import org.junit.jupiter.api.BeforeEach;

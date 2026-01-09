@@ -1,5 +1,3 @@
-package test;
-
 import dungeon_manager.back.Waves;
 import dungeon_manager.back.unit.Hero.Corpo;
 import dungeon_manager.back.unit.Hero.Hero;

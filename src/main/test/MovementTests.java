@@ -1,5 +1,3 @@
-package test;
-
 import dungeon_manager.back.Global;
 import dungeon_manager.back.Mappy;
 import dungeon_manager.back.movement.MovementManager;

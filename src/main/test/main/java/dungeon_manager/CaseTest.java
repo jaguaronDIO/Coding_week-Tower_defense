@@ -1,4 +1,4 @@
-package test.main.java.dungeon_manager;
+package main.java.dungeon_manager;
 
 import dungeon_manager.back.Case;
 import dungeon_manager.back.posable.Objective;

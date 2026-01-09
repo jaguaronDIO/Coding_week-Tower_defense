@@ -1,29 +1,38 @@
 package dungeon_manager.back;
 
+import dungeon_manager.back.bdd.Database;
+import dungeon_manager.back.bdd.LoginRequest;
 import dungeon_manager.back.dto.*;
 import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = "http://localhost:5173")
-public class GameController {
+public class GameController extends SQLException {
 
     private Game game;
     private Session session;
+    private Database db;
 
-    public GameController() {
+    public GameController() throws SQLException {
         this.session = new Session();
         game = session.createGame();
+        this.db = new Database();
+        db.newConnection("dungeon_connexion.db");
+        db.createTablePlayers();
     }
 
     // Return global info
@@ -188,5 +197,54 @@ public class GameController {
         return new GameEndDTO(false, false, 0);
     }
 
+
+    // Part bdd
+
+    @PostMapping("/")
+    public Database initializeDatabase(){
+        Database db = new Database();
+        return db;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) throws Exception {
+
+        boolean isValid = db.checkConnexionPlayer(request.getUsername(), request.getPassword());
+        System.out.println(isValid);
+
+        if (isValid) {
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "username", request.getUsername()
+            ));
+        }
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
+                Map.of("message", "Identifiants incorrects")
+        );
+    }
+    @PostMapping("/create_account")
+    public ResponseEntity<?> create_account(@RequestBody LoginRequest request) throws Exception {
+
+        boolean isValid = db.addPlayer(db.getMaxIdPlayer() + 1, request.getUsername(), request.getPassword(), "bele");
+        System.out.println(isValid);
+
+        if (isValid) {
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "username", request.getUsername()
+            ));
+        }
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
+                Map.of("message", "Identifiants incorrects")
+        );
+    }
+
+    /*@PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody String rawBody) {
+        System.out.println("RAW BODY = " + rawBody);
+        return ResponseEntity.ok(Map.of("ok", true));
+    }*/
 
 }
