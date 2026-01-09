@@ -8,7 +8,7 @@ import dungeon_manager.back.posable.Objective;
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;
 import dungeon_manager.back.posable.trap.SpikeTrap;
-import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.*;
 import dungeon_manager.back.unit.Hero.Corpo;
 import dungeon_manager.back.unit.Monster.Sbire;
 import dungeon_manager.back.posable.spawner.Spawner;
@@ -141,6 +141,94 @@ public class Drawer implements DrawerVisitor{
             }
         }
         s.setCharacter(i + 2, j + 2, new TextCharacter('@'));
+
+    }
+
+    @Override
+    public void drawLeftBaseTurret(LeftBaseTurret turret, int i, int j) {
+        // machine gun turret is
+        /*
+        #####
+        @####
+        @####
+        @####
+        #####
+         */
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k = 0; k < 3; k = k + 1) {
+                s.setCharacter(i , j + k + 1, new TextCharacter('@'));
+        }
+
+    }
+
+    @Override
+    public void drawUpBaseTurret(UpBaseTurret turret, int i, int j) {
+        // machine gun turret is
+        /*
+        #@@@#
+        #####
+        #####
+        #####
+        #####
+         */
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k = 0; k < 3; k = k + 1) {
+            s.setCharacter(i + k + 1 , j , new TextCharacter('@'));
+        }
+
+    }
+    @Override
+    public void drawDownBaseTurret(DownBaseTurret turret, int i, int j) {
+        // machine gun turret is
+        /*
+        #####
+        #####
+        #####
+        #####
+        #@@@#
+         */
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k = 0; k < 3; k = k + 1) {
+            s.setCharacter(i + k + 1 , j + 4 , new TextCharacter('@'));
+        }
+
+    }
+
+
+    @Override
+    public void drawRightBaseTurret(RightBaseTurret turret, int i, int j) {
+        // machine gun turret is
+        /*
+        #####
+        ####@
+        ####@
+        ####@
+        #####
+         */
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(i + k, j + l, new TextCharacter('#'));
+            }
+        }
+
+        for (int k = 0; k < 3; k = k + 1) {
+            s.setCharacter(i + 4 , j + k + 1, new TextCharacter('@'));
+        }
 
     }
 

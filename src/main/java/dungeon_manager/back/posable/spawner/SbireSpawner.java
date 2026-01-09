@@ -15,7 +15,8 @@ public class SbireSpawner extends Spawner {
         this.currentMonster = 0;
         this.spawnCooldown = Global.secondCooldown * 4;
         this.currentSpawnCooldown = Global.secondCooldown * 4;
-        super.value = (int) (Global.baseValue * 1.2);
+        super.value = (int) (Global.baseValue * 2.5 );
+        super.dangerosity = 5;
 
     }
 
@@ -37,6 +38,7 @@ public class SbireSpawner extends Spawner {
         if(this.level == 1){
             this.maxMonster = 2;
             this.value = (int) (this.value*1.4);
+            super.dangerosity = super.dangerosity*2;
         } else {
             super.upgrade();
         }

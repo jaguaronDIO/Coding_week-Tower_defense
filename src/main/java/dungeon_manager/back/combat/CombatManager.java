@@ -292,7 +292,7 @@ public class CombatManager {
         return heros;
     }
 
-    public ArrayList<Hero> all_hero_in_directional_range(int[] pos, int direction, int range) {
+    public ArrayList<Hero> all_hero_in_directional_range(int[] pos, int range, int direction) {
         ArrayList<Hero> heros = new ArrayList<>();
         for (Hero hero : heroes) {
             if (hero.getHealth() > 0) {

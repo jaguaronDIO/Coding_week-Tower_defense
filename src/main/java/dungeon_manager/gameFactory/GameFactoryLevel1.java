@@ -11,7 +11,9 @@ import dungeon_manager.back.posable.spawner.SbireSpawner;
 import dungeon_manager.back.posable.spawner.Spawner;
 import dungeon_manager.back.posable.trap.SpikeTrap;
 import dungeon_manager.back.posable.trap.Trap;
+import dungeon_manager.back.posable.turret.LeftBaseTurret;
 import dungeon_manager.back.posable.turret.MachineGunTurret;
+import dungeon_manager.back.posable.turret.RightBaseTurret;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.shop.Shop;
 import dungeon_manager.back.unit.Hero.Hero;
@@ -58,14 +60,16 @@ public class GameFactoryLevel1 implements GameFactory {
     @Override
     public void createShop(){
         Turret turret = new MachineGunTurret(1);
+        Turret leftBaseTurret = new RightBaseTurret(1);
         Trap trap = new SpikeTrap(1);
         Wall wall = new Wall();
         Spawner spawner = new SbireSpawner(1);
-        Posable[] buy = new  Posable[4];
+        Posable[] buy = new  Posable[5];
         buy[0] = turret;
-        buy[1] = wall;
-        buy[2] = trap;
-        buy[3] = spawner;
+        buy[1] =  leftBaseTurret;
+        buy[2] = wall;
+        buy[3] = trap;
+        buy[4] = spawner;
         Shop shop = new Shop(Global.baseValue*100,buy);
         this.shop = shop;
 

@@ -8,6 +8,7 @@ public class Wall extends Posable {
     public Wall() {
         super(0);
         super.value = Global.baseValue;
+        super.dangerosity = 999999;
     }
 
     @Override

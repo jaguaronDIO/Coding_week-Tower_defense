@@ -9,6 +9,7 @@ public abstract class Posable {
     protected int max_level;
     protected int level;
     protected int[] position;
+    protected int dangerosity;
     protected boolean sold;
     protected boolean isAttacking;
 
@@ -18,6 +19,10 @@ public abstract class Posable {
     }
     public void setPosition(int[] position) {
         this.position = position;
+    }
+
+    public int getDangerosity() {
+        return dangerosity;
     }
 
     public Posable(int max_level){
