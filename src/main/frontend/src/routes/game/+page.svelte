@@ -533,6 +533,20 @@
 
       <div class="units-layer">
         {#each heroes as hero}
+        {#if hero.x <= 5 }
+          <img
+            class="unit"
+            src={unitSpriteMap[hero.type]}
+            style="
+              width: {UNIT_SIZE}px;
+              height: {UNIT_SIZE}px;
+              left: {hero.y * CELL_SIZE/CASE_HEIGHT }px;
+              top: {hero.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-2)}px;
+            "
+            alt={hero.type}
+          />
+          {/if}
+        {#if hero.x > 5 }
           <img
             class="unit"
             src={unitSpriteMap[hero.type]}
@@ -544,6 +558,7 @@
             "
             alt={hero.type}
           />
+        {/if}
         {/each}
 
         {#each monsters as monster}
@@ -553,7 +568,7 @@
             style="
               width: {UNIT_SIZE}px;
               height: {UNIT_SIZE}px;
-              left: {monster.y * CELL_SIZE/CASE_HEIGHT }px;
+              left: {monster.y * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
               top: {monster.x * CELL_SIZE/CASE_HEIGHT + (CELL_SIZE/CASE_HEIGHT)*(CASE_HEIGHT/2-1)}px;
             "
             alt={monster.type}
