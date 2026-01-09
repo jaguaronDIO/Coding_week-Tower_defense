@@ -1,29 +1,45 @@
-<script>
+<script lang="ts">
   import { goto } from '$app/navigation';
-  let name = '';
+  let username = '';
   let password = '';
   let confirmPassword = '';
   let error = '';
+  let loading = false;
 
-  function handleSignup() {
-    error = '';
+async function handleSignup() {
+    loading = true;
+    error = null;
 
-    if (!name || !password || !confirmPassword) {
-      error = 'Please fill all fields.';
-      return;
-    }
+    try {
+      // appel API
+      const response = await fetch('/api/create_account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
 
-    if (password !== confirmPassword) {
-      error = 'Passwords do not match.';
-      return;
-    }
 
-    // Placeholder logic
-    console.log('Creating account:', { name, password });
-    alert('Account created successfully (demo)');
+      if (!response.ok) {
+        const text = await response.text();
+        console.error(text);
+        throw new Error(`HTTP error ${response.status}`);
+      }
 
-    goto('/'); // redirect to login after signup
+      //const data = await response.json();
+
+      // Redirection après connexion
+      // Placeholder logic
+      console.log("Sign up with :", { username, password });
+      alert("Login successful (demo)");
+      goto('/menu')
+      } catch (err) {
+        error = (err as Error).message;
+      } finally {
+        loading = false;
+      }
   }
+
+
 </script>
 
 <style>
@@ -100,7 +116,7 @@
       <div class="error">{error}</div>
     {/if}
 
-    <input type="text" placeholder="Name" bind:value={name} />
+    <input type="text" placeholder="Name" bind:value={username} />
     <input type="password" placeholder="Password" bind:value={password} />
     <input type="password" placeholder="Confirm Password" bind:value={confirmPassword} />
 

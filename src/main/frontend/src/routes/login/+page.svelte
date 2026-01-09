@@ -1,24 +1,70 @@
-<script>
+<script lang="ts">
   import { goto } from "$app/navigation";
 
-  let name = "";
-  let password = "";
-  let error = "";
+  let username: string = '';
+  let password: string = '';
+  let loading: boolean = false;
+  let error: string | null = null;
 
-  function handleLogin() {
-    error = "";
+  async function handleLogin() {
+    loading = true;
+    error = null;
 
-    if (!name || !password) {
-      error = "Please enter both name and password.";
-      return;
-    }
+    try {
+      // appel API
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
 
-    // Placeholder logic
-    console.log("Logging in with:", { name, password });
-    alert("Login successful (demo)");
-    goto('/menu')
+
+      if (!response.ok) {
+        const text = await response.text();
+        console.error(text);
+        throw new Error(`HTTP error ${response.status}`);
+      }
+
+      //const data = await response.json();
+
+      // Redirection après connexion
+      // Placeholder logic
+      console.log("Logging in with:", { username, password });
+      alert("Login successful (demo)");
+      goto('/menu')
+      } catch (err) {
+        error = (err as Error).message;
+      } finally {
+        loading = false;
+      }
   }
 </script>
+
+<div class=container>
+  <form class="login-box" on:submit|preventDefault={handleLogin}>
+    <h1>Connexion</h1>
+
+    <label>
+      Nom d'utilisateur
+      <input type="username" bind:value={username} required />
+    </label>
+
+    <label>
+      Mot de passe
+      <input type="password" bind:value={password} required />
+    </label>
+
+    {#if error}
+      <p class="error">{error}</p>
+    {/if}
+
+    <button type="submit" disabled={loading}>
+      {loading ? 'Connexion...' : 'Se connecter'}
+    </button>
+    <a href="/create_account">Create account</a>
+  </form>
+
+</div>
 
 <style>
 
@@ -69,6 +115,8 @@
   }
 </style>
 
+
+<!--
 <div class="container">
   <div class="login-box">
     <h1>Login</h1>
@@ -76,12 +124,6 @@
     {#if error}
       <div class="error">{error}</div>
     {/if}
-
-    <input
-      type="name"
-      placeholder="name"
-      bind:value={name}
-    />
 
     <input
       type="password"
@@ -93,3 +135,4 @@
     <a href="/create_account">Create account</a>
   </div>
 </div>
+-->
