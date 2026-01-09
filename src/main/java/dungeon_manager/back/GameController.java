@@ -13,6 +13,12 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,13 +33,16 @@ public class GameController extends SQLException {
     private Game game;
     private Session session;
     private Database db;
+    private int player_id;
 
     public GameController() throws SQLException {
         this.session = new Session();
         game = session.createGame();
         this.db = new Database();
-        db.newConnection("dungeon_connexion.db");
+        db.newConnection("dungeon.db");
         db.createTablePlayers();
+        db.createTableGames();
+//        this.player_id = -1;
     }
 
     // Return global info
@@ -228,6 +237,23 @@ public class GameController extends SQLException {
         System.out.println(isValid);
 
         if (isValid) {
+            this.player_id = db.getIdPLayerFromUsername(request.getUsername());
+            System.out.printf("Dans game controller %d\n", this.player_id);
+            String serialized_session_filename = db.getLastSession(player_id);
+            System.out.println(serialized_session_filename);
+            try {
+            FileInputStream file = new FileInputStream(serialized_session_filename);
+            ObjectInputStream in = new ObjectInputStream(file);
+            this.session = (Session) in.readObject();
+            in.close();
+            file.close();
+            System.out.println("Session has been deserialized");
+
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+        } catch (ClassNotFoundException ex) {
+            System.out.println("ClassNotFoundException is caught");
+        }
             return ResponseEntity.ok(Map.of(
                     "success", true,
                     "username", request.getUsername()
@@ -241,7 +267,7 @@ public class GameController extends SQLException {
     @PostMapping("/create_account")
     public ResponseEntity<?> create_account(@RequestBody LoginRequest request) throws Exception {
 
-        boolean isValid = db.addPlayer(db.getMaxIdPlayer() + 1, request.getUsername(), request.getPassword(), "bele");
+        boolean isValid = db.addPlayer(db.getMaxIdPlayer() + 1, request.getUsername(), request.getPassword());
         System.out.println(isValid);
 
         if (isValid) {
@@ -256,10 +282,30 @@ public class GameController extends SQLException {
         );
     }
 
-    /*@PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody String rawBody) {
-        System.out.println("RAW BODY = " + rawBody);
-        return ResponseEntity.ok(Map.of("ok", true));
-    }*/
+    @PostMapping("/gameFinished")
+    public void gameFinished() throws Exception {
+        //recup la session et la mettre en bdd serialisee
+        int newSave = db.getMaxIdSession() + 1;
+        String filename = String.valueOf(newSave) + ".ser";
+
+        // Serialization
+        try {
+            FileOutputStream file = new FileOutputStream(filename);
+            ObjectOutputStream out = new ObjectOutputStream(file);
+            out.writeObject(session);
+            out.close();
+            file.close();
+            System.out.println("Session has been serialized");
+            //retirer l'ancienne si elle existe ! //BUG POSSIBLE : CRASH CAR SUPPRESSION SESSION EN COURS
+            var ancient = db.getLastSessionId(this.player_id);
+            db.deleteGame(ancient);
+            // ajout a bdd
+            System.out.println(this.player_id);
+            db.addGame(newSave, filename,this.player_id);
+
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+        }
+    }
 
 }

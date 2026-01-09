@@ -260,7 +260,13 @@
   }
 
 
-
+    async function gameFinished() {
+    //TODO : aaa
+    await fetch(`${BASE_URL}/gameFinished`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   async function fetchPaths() {
     const res = await fetch(`${BASE_URL}/getPaths`);
     let tmp = await res.json();
@@ -336,6 +342,7 @@
         await fetchPaths();
       }
       if (gameEnd?.ended) {
+        gameFinished();
         if (waveInterval != null){
           clearInterval(waveInterval);
           waveInterval = null; 

@@ -20,12 +20,14 @@ class DatabaseTest {
 
         db.newConnection(url);
         db.createTablePlayers();
-        db.addPlayer(1, "Pablo", "mpd14", "belebele");
-        db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
+        db.addPlayer(1, "Pablo", "mpd14");
+        db.addPlayer(2, "Frank", "ceciEst1MotDePasse");
         PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM players");
         ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM players");
+        int i = 0;
         while (resultSet.next()) {
             System.out.println(resultSet.getString("username"));
+            i = i + 1;
         }
         db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
@@ -37,33 +39,16 @@ class DatabaseTest {
         db.newConnection(url);
 
         db.createTableGames();
-        db.addGame("ex45", 12, 60, 2, 1);
-        db.addGame("lkd8", 62, 20, 4, 1);
-        db.addGame("jdgr", 82, 360, 3, 2);
+        db.addGame(45, "aouh", 1);
+        db.addGame(8, "bele bele", 1);
+        db.addGame(69, "Jason", 2);
 
         PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM games");
         ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM games");
+        int i = 0;
         while (resultSet.next()) {
-            System.out.println(resultSet.getString("score"));
-        }
-        db.closeStatement(stmt3);
-        db.closeConnection(db.getConnection());
-    }
-
-    @Test
-    void testMaps() throws SQLException {
-        String url = "dungeon_map.db";
-        db.newConnection(url);
-
-        db.createTableMaps();
-        db.addMaps("lkd8", 3, 12, 18, "aouh");
-        db.addMaps("15ea", 15, 1, 1, "chips");
-        db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
-
-        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM maps");
-        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM maps");
-        while (resultSet.next()) {
-            System.out.println(resultSet.getString("serialised_object"));
+            System.out.println(resultSet.getString("serialized_game"));
+            i = i + 1;
         }
         db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
@@ -74,19 +59,19 @@ class DatabaseTest {
         db.newConnection("dungeon_delete.db");
 
         db.createTablePlayers();
-        db.addPlayer(1, "Pablo", "mpd14", "belebele");
-        db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
+        db.addPlayer(1, "Pablo", "mpd14");
+        db.addPlayer(2, "Frank", "ceciEst1MotDePasse");
         db.createTableGames();
-        db.addGame("ex45", 12, 60, 2, 1);
-        db.addGame("lkd8", 62, 20, 4, 1);
-        db.addGame("jdgr", 82, 360, 3, 2);
-        db.createTableMaps();
-        db.addMaps("lkd8", 3, 12, 18, "aouh");
-        db.addMaps("15ea", 15, 1, 1, "chips");
-        db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
+        db.addGame(45, "aouh", 1);
+        db.addGame(8, "bele bele", 1);
+        db.addGame(6, "Jason", 2);
 
         db.deletePlayer(1);
+        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM players WHERE player_id=1");
+        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM players WHERE player_id=1");
+        assertNull(resultSet);
 
+        db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
     }
 
@@ -95,16 +80,12 @@ class DatabaseTest {
         db.newConnection("dungeon_connexion.db");
 
         db.createTablePlayers();
-        db.addPlayer(1, "Pablo", "mpd14", "belebele");
-        db.addPlayer(2, "Frank", "ceciEst1MotDePasse", "wft");
+        db.addPlayer(1, "Pablo", "mpd14");
+        db.addPlayer(2, "Frank", "ceciEst1MotDePasse");
         db.createTableGames();
-        db.addGame("ex45", 12, 60, 2, 1);
-        db.addGame("lkd8", 62, 20, 4, 1);
-        db.addGame("jdgr", 82, 360, 3, 2);
-        db.createTableMaps();
-        db.addMaps("lkd8", 3, 12, 18, "aouh");
-        db.addMaps("15ea", 15, 1, 1, "chips");
-        db.addMaps("bhad", 6, 5, 30, "jjjjjsjdkhd");
+        db.addGame(45, "aouh", 1);
+        db.addGame(8, "bele bele", 1);
+        db.addGame(69, "Jason", 2);
 
         assertTrue(db.checkConnexionPlayer("Pablo", "mpd14"));
         assertFalse(db.checkConnexionPlayer("Pablo", "ncugireyg"));
