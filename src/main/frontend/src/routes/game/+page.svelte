@@ -280,6 +280,27 @@
     return spriteMap[cell.type] || spriteMap.EMPTY;
   }
 
+  async function upgrade() {
+    if (!selectedCell) return;
+
+    await fetch(`${BASE_URL}/upgrade/${selectedCell.x}/${selectedCell.y}`, {
+      method: "POST"
+    });
+
+    shopOpen = false;
+    selectedCell = null;
+
+    await fetchGrid();
+    await fetchPlayerState();
+  }
+
+  function canUpgrade() {
+    if (!selectedCell) return false;
+
+    const item = shopItems.find(i => i.level < i.maxLevel);
+    return !!item;
+  }
+
 
 
   onMount(async () => {
@@ -455,6 +476,12 @@
     margin-top: 0.5rem;
   }
 
+  .shop-item.upgrade {
+    background: rgba(80, 160, 255, 0.15);
+    border: 1px solid rgba(80, 160, 255, 0.5);
+  }
+
+
 
 </style>
 
@@ -569,6 +596,17 @@
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
+          
+          <button
+            class="shop-item upgrade"
+            on:click={upgrade}
+            disabled={!canUpgrade()}
+          >
+            <strong>Upgrade</strong>
+            <span class="price">⬆ Improve structure</span>
+          </button>
+
+
           <button
             class="shop-item sell"
             on:click={sell}

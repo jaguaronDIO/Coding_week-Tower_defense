@@ -64,13 +64,13 @@ public class GameFactoryLevel1 implements GameFactory {
 
     @Override
     public void createShop(){
-        Turret turret = new MachineGunTurret(1);
+        Turret turret = new MachineGunTurret(10000);
         Wall wall = new Wall();
         Spawner spawner = new SbireSpawner(1);
         Posable[] buy = new  Posable[2];
         buy[0] = turret;
         buy[1] = wall;
-        this.shop = new Shop(Global.baseValue*5,buy);
+        this.shop = new Shop(Global.baseValue*100000,buy);
 
     };
 
