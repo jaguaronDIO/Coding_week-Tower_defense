@@ -15,7 +15,7 @@ import dungeon_manager.back.unit.Monster.Stagiaires;
 
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
-    void drawCase(int i, int j);
+    void drawCase(int i, int j) throws Exception;
 
     void drawUser(int i, int j) throws Exception;
     void drawUserMoney(int value);
