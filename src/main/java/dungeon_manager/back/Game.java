@@ -264,6 +264,9 @@ public class Game {
                 } else if(pos instanceof Wall){
                     combatManager.freeWall(pos.getPosition()[0], pos.getPosition()[1]);
                 }
+                if(this.map.getCase(pos.getPosition()[0], pos.getPosition()[1]).getPos() == pos){
+                    this.Sell(pos.getPosition()[0], pos.getPosition()[1]);
+                }
                 this.posables.remove(pos);
             }
         }

@@ -11,13 +11,13 @@ public class Merc extends Hero {
     public Merc(String type, int[] position) {
         super(type, position);
         super.damage = Global.baseDamage*2;
-        super.health = Global.baseHealth*3;
+        super.health = Global.baseHealth*4;
         super.damageToBase = 1;
         super.depCooldown = (int) (Global.baseCooldown*1.5);
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/2;
         super.currentAtkCooldown = this.atkCooldown;
-        super.value = (int) (Global.baseValue * 0.05);
+        super.value = (int) (Global.baseValue * 0.1);
         super.range = 6;
         super.triggerRange = 6;
         super.movements = new ArrayList<>();

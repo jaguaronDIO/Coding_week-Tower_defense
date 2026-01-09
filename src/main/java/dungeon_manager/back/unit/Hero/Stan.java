@@ -3,6 +3,7 @@ package dungeon_manager.back.unit.Hero;
 import java.util.ArrayList;
 
 import dungeon_manager.back.Global;
+import dungeon_manager.back.movement.SafestPathStrategy;
 import dungeon_manager.back.movement.ShortestPathStrategy;
 import dungeon_manager.front.Drawer;
 
@@ -17,11 +18,11 @@ public class Stan extends Hero {
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/4;
         super.currentAtkCooldown = this.atkCooldown;
-        super.value = (int) (Global.baseValue * 0.05);
+        super.value = (int) (Global.baseValue * 0.15);
         super.range = 3;
         super.triggerRange = 3;
         super.movements = new ArrayList<>();
-        super.movementStrategy = new ShortestPathStrategy();
+        super.movementStrategy = new SafestPathStrategy();
     }
 
     @Override
