@@ -66,9 +66,11 @@ public class GameFactoryLevelAll implements GameFactory {
     @Override
     public void createShop(){
         MachineGunTurret mtg = new MachineGunTurret(99);
+        RocketTurret rt =  new RocketTurret(99);
         LeftBaseTurret lt =  new LeftBaseTurret(99);
         UpBaseTurret up =  new UpBaseTurret(99);
-        RocketTurret rt =  new RocketTurret(99);
+        DownBaseTurret dw = new DownBaseTurret(99);
+        RightBaseTurret r = new RightBaseTurret(99);
         SbireSpawner  sb = new SbireSpawner(99);
         StagiaireSpawner  stag = new StagiaireSpawner(99);
         Landmine  landmine = new Landmine(99);
@@ -76,17 +78,19 @@ public class GameFactoryLevelAll implements GameFactory {
         SpikeTrap spikeTrap = new SpikeTrap(99);
         Wall wall = new Wall();
 
-        Posable[] buy = new  Posable[10];
-        buy[0] = mtg;
-        buy[1] = lt;
-        buy[2] = up;
-        buy[3] = rt;
-        buy[4] = sb;
-        buy[5] = stag;
-        buy[6] = landmine;
-        buy[7] = caltrop;
-        buy[8] = spikeTrap;
-        buy[9] = wall;
+        Posable[] buy = new  Posable[12];
+        buy[0] = lt;
+        buy[1] = dw;
+        buy[2] = r;
+        buy[3] = up;
+        buy[4] = mtg;
+        buy[5] = rt;
+        buy[6] = sb;
+        buy[7] = stag;
+        buy[8] = landmine;
+        buy[9] = caltrop;
+        buy[10] = spikeTrap;
+        buy[11] = wall;
         this.shop = new Shop(Global.baseValue*99,buy);
 
     };

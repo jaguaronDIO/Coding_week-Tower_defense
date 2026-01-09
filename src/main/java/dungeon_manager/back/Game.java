@@ -332,6 +332,9 @@ public class Game {
     }
 
     public ArrayList<Posable> getShoppy(int x, int y) {
+        if(!this.map.getCase(x, y).isConstructible()) {
+            return new ArrayList<>();
+        }
         return this.shop.getCaseShop(x,y,this.map.getCase(x,y).getPos());
 
     }
