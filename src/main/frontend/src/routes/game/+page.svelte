@@ -540,7 +540,7 @@
 
       <div class="units-layer">
         {#each heroes as hero}
-        {#if hero.x <= 5 }
+        {#if hero.x <= CASE_HEIGHT }
           <img
             class="unit"
             src={unitSpriteMap[hero.type]}
@@ -553,7 +553,7 @@
             alt={hero.type}
           />
           {/if}
-        {#if hero.x > 5 }
+        {#if hero.x > CASE_HEIGHT }
           <img
             class="unit"
             src={unitSpriteMap[hero.type]}
