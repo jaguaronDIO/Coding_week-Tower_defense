@@ -116,7 +116,7 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            GameFactory gameFactory = new GameFactoryLevel1();
+            GameFactory gameFactory = new GameFactoryLevelAll();
             Game game = gameFactory.createGame();
 
             while (keepRunning) {
@@ -256,6 +256,7 @@ public class Termi {
                 }
                 drawer.drawUserMoney(game.getShop().getMoney());
                 drawer.drawHealth(game.getPV(), Global.MaxHealth);
+                drawer.drawMode(game.isInBattle());
                 drawer.drawControls();
 
                 screen.refresh();

@@ -365,6 +365,27 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
+    public void drawMode(Boolean inBattle){
+        String str;
+        int pos = 0;
+        if(inBattle){
+            str = "Battle !";
+            for (Character c : str.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 3, new TextCharacter(c).withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                pos += 1;
+            }
+        } else {
+            str = "Build !";
+            for (Character c : str.toCharArray()) {
+                s.setCharacter(Global.playingZoneWidth + Global.minLeft*2 + pos , Global.playingZoneHeight - 3, new TextCharacter(c).withForegroundColor(TextColor.ANSI.BLUE_BRIGHT));
+                pos += 1;
+            }
+        }
+
+
+    }
+
+    @Override
     public void drawMessageEnd(boolean win) {
         int pos = 0;
         if (win) {

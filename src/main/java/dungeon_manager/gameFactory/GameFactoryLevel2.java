@@ -72,6 +72,7 @@ public class GameFactoryLevel2 implements GameFactory {
                 StagiaireSpawner s = new StagiaireSpawner(2);
                 s.upgrade();
                 s.upgrade();
+                s.setValue(Global.baseValue*4);
                 map.setCase(i,j,s);
                 posables.add(s);
             }

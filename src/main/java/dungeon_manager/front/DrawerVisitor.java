@@ -50,6 +50,7 @@ public interface DrawerVisitor {
 
     void drawObjective(Objective objective, int i, int j);
     void drawHealth(int currentHealth, int maxHealth);
+    void drawMode(Boolean inBattle);
     void drawMessageEnd(boolean win);
     void drawControls();
 }

@@ -10,7 +10,7 @@ public class Landmine extends Trap{
         super.damage = (int) (Global.baseHealth*3);
         this.cooldown = Global.baseCooldown*3 + Global.secondCooldown*5;
         this.currentCooldown = Global.baseCooldown*3;
-        super.value = (int) (Global.baseValue * 2);
+        super.value = (int) (Global.baseValue * 2 * 1.5);
         super.dangerosity = 12;
     }
 
