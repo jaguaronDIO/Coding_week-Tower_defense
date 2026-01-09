@@ -5,25 +5,40 @@
   let confirmPassword = '';
   let error = '';
 
-  function handleSignup() {
-    error = '';
+async function handleSignup() {
+    loading = true;
+    error = null;
 
-    if (!name || !password || !confirmPassword) {
-      error = 'Please fill all fields.';
-      return;
-    }
+    try {
+      // appel API
+      const response = await fetch('/api/create_account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
 
-    if (password !== confirmPassword) {
-      error = 'Passwords do not match.';
-      return;
-    }
 
-    // Placeholder logic
-    console.log('Creating account:', { name, password });
-    alert('Account created successfully (demo)');
+      if (!response.ok) {
+        const text = await response.text();
+        console.error(text);
+        throw new Error(`HTTP error ${response.status}`);
+      }
 
-    goto('/'); // redirect to login after signup
+      //const data = await response.json();
+
+      // Redirection après connexion
+      // Placeholder logic
+      console.log("Sign up with :", { username, password });
+      alert("Login successful (demo)");
+      goto('/menu')
+      } catch (err) {
+        error = (err as Error).message;
+      } finally {
+        loading = false;
+      }
   }
+
+
 </script>
 
 <style>

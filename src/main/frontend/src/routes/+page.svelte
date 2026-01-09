@@ -35,7 +35,7 @@
   // Run GET on mount
   onMount(() => {
     initializeDatabase();
-    goto("/login");
+    goto('/login');
   });
 </script>
 
