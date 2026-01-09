@@ -195,12 +195,13 @@ public class GameController extends SQLException {
 
     @GetMapping("/game/end")
     public GameEndDTO getGameEnd() {
-        session.finish(game);
         if (game.hasWon()) {
+            session.finish(game);
             return new GameEndDTO(true, true, game.getStar());
         }
 
         if (game.hasLost()) {
+            session.finish(game);
             return new GameEndDTO(true, false, 0);
         }
 
