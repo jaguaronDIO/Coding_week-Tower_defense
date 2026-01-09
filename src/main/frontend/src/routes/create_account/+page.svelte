@@ -1,9 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  let name = '';
+  let username = '';
   let password = '';
   let confirmPassword = '';
   let error = '';
+  let loading = false;
 
 async function handleSignup() {
     loading = true;
@@ -115,7 +116,7 @@ async function handleSignup() {
       <div class="error">{error}</div>
     {/if}
 
-    <input type="text" placeholder="Name" bind:value={name} />
+    <input type="text" placeholder="Name" bind:value={username} />
     <input type="password" placeholder="Password" bind:value={password} />
     <input type="password" placeholder="Confirm Password" bind:value={confirmPassword} />
 

@@ -95,7 +95,6 @@ public class GameFactoryLevel1 implements GameFactory {
                     info.add(new int[]{15,30});
                     info.add(new int[]{15,20});
                     return  waves;
-
         }
     };
 
