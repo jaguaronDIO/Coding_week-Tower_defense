@@ -151,7 +151,7 @@ public class GameController {
     @GetMapping("/getPrice/{x}/{y}")
     public int getPrice(@PathVariable int x, @PathVariable int y){
         if (game.getMap().getCase(x,y).getPos() != null){
-            return (int) (game.getMap().getCase(x,y).getPos().getValue()*0.6);
+            return game.getMap().getCase(x,y).getPos().sellValue();
         }
         return 0;
     }
