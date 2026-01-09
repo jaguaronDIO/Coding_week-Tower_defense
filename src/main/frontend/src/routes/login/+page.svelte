@@ -22,7 +22,7 @@
       if (!response.ok) {
         const text = await response.text();
         console.error(text);
-        throw new Error(`HTTP error ${response.status}`);
+        throw new Error(`Identifiants invalides`);
       }
 
       //const data = await response.json();
