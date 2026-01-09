@@ -59,6 +59,13 @@ public class SafestPathStrategy implements MovementStrategy {
         if (current_elem[1] != 0) {
             res.add(new int[]{current_elem[0], current_elem[1]});
         }
+
+        for (int[] re : res) {
+            Random rand = new Random();
+            int randomNum = rand.nextInt(2 + 2 + 1) - 2;
+            re[1] += randomNum;
+        }
+
         return res;
     }
 

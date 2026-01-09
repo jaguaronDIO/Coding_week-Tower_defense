@@ -76,6 +76,10 @@
   const UNIT_SCALE = 0.2; // 1/5th of a cell
   $: UNIT_SIZE = CELL_SIZE * UNIT_SCALE;
 
+  let paths: number[][][] = []; 
+  // paths[pathIndex][stepIndex] = [x, y]
+
+
 
 
 
@@ -93,8 +97,8 @@
   const spriteMap: Record<string, string> = {
     EMPTY: "/sprites/Map/iron.jpg",
     WALL: "/sprites/Posables/wall.JPG",
-    MACHINEGUNTURRET: "/sprites/Posables/turretDown.png",
-    SPIKETRAP: "/sprites/Posables/mine.png",
+    MACHINEGUNTURRET: "/sprites/Posables/turret.jpeg",
+    SPIKETRAP: "/sprites/Posables/spikeTrap.jpg",
     ENTRANCE: "/sprites/Posables/entrance.jpg",
     OLDTECH: "/sprites/Posables/oldTech.jpg",
     SBIRESPAWNER: "/sprites/Posables/mobSpawner.jpg",
@@ -247,7 +251,56 @@
 
 
 
-  
+  async function fetchPaths() {
+    const res = await fetch(`${BASE_URL}/getPaths`);
+    paths = await res.json();
+  }
+
+  $: pathCells = new Set<string>();
+
+  $: {
+    pathCells.clear();
+    for (const path of paths) {
+      for (const [x, y] of path) {
+        pathCells.add(`${x},${y}`);
+      }
+    }
+  }
+
+  const PATH_SPRITE = "/sprites/Map/bitume.jpg";
+
+  function getCellSprite(cell: GridCell) {
+    const key = `${cell.x},${cell.y}`;
+
+    // Only override EMPTY cells
+    if (cell.type === "EMPTY" && pathCells.has(key)) {
+        return PATH_SPRITE;
+    }
+
+    return spriteMap[cell.type] || spriteMap.EMPTY;
+  }
+
+  async function upgrade() {
+    if (!selectedCell) return;
+
+    await fetch(`${BASE_URL}/upgrade/${selectedCell.x}/${selectedCell.y}`, {
+      method: "POST"
+    });
+
+    shopOpen = false;
+    selectedCell = null;
+
+    await fetchGrid();
+    await fetchPlayerState();
+  }
+
+  function canUpgrade() {
+    if (!selectedCell) return false;
+
+    const item = shopItems.find(i => i.level < i.maxLevel);
+    return !!item;
+  }
+
 
 
   onMount(async () => {
@@ -257,6 +310,7 @@
     await fetchUnits();
     await fetchPlayerState();
     await fetchSession();
+    await fetchPaths();
 
     waveInterval = window.setInterval(async () => {
       await updateGame();
@@ -265,6 +319,9 @@
       await fetchUnits();
       await fetchPlayerState();
       await fetchGameEnd();
+      if (!gameEnd?.ended) {
+        await fetchPaths();
+      }
       if (gameEnd?.ended) {
         if (waveInterval != null){
           clearInterval(waveInterval);
@@ -419,6 +476,12 @@
     margin-top: 0.5rem;
   }
 
+  .shop-item.upgrade {
+    background: rgba(80, 160, 255, 0.15);
+    border: 1px solid rgba(80, 160, 255, 0.5);
+  }
+
+
 
 </style>
 
@@ -447,7 +510,7 @@
             >
               <img
                 class="cell-img"
-                src={spriteMap[cell.type] || spriteMap.EMPTY}
+                src={getCellSprite(cell)}
                 alt={cell.type}
               />
             </button>
@@ -533,6 +596,17 @@
               <span class="price">{item.price} 💰</span>
             </button>
           {/each}
+          
+          <button
+            class="shop-item upgrade"
+            on:click={upgrade}
+            disabled={!canUpgrade()}
+          >
+            <strong>Upgrade</strong>
+            <span class="price">⬆ Improve structure</span>
+          </button>
+
+
           <button
             class="shop-item sell"
             on:click={sell}
