@@ -10,6 +10,8 @@
   let CASE_HEIGHT = 5;
   let CASE_WIDTH = 5;
 
+  let canUpgrade = false;
+
   type ShopItem = {
     id: string;
     name: string;
@@ -167,6 +169,8 @@
     sellRefund = await res2.json();
     const res3 = await fetch(`${BASE_URL}/GetValue/${cell.x}/${cell.y}`);
     upgradeValue = await res3.json();
+    const res4 = await fetch(`${BASE_URL}/canUpgrade/${cell.x}/${cell.y}`);
+    canUpgrade = await res4.json();
   }
 
   async function buy(item: ShopItem) {
@@ -318,13 +322,6 @@
     await fetchPlayerState();
   }
 
-  function canUpgrade() {
-    if (!selectedCell) return false;
-
-    const item = shopItems.find(i => i.level < i.maxLevel);
-    return !!item;
-  }
-
 
 
   onMount(async () => {
@@ -344,7 +341,11 @@
       await fetchPlayerState();
       await fetchGameEnd();
       if (!gameEnd?.ended) {
-        await fetchPaths();
+        if (waveState != null){
+          if (!waveState.inBattle){
+            await fetchPaths();
+          }
+        }
       }
       if (gameEnd?.ended) {
         gameFinished();
@@ -620,7 +621,7 @@
     <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
   {#if waveState}
     <div>
-        <strong>Wave:</strong> {waveState.currentWave + 1}
+        <strong>Wave:</strong> {waveState.currentWave}
           {#if waveState.inBattle}
             <span style="color: red; margin-left: 0.5rem;">⚔ In Battle</span>
           {:else}
@@ -670,7 +671,7 @@
           <button
             class="shop-item upgrade"
             on:click={upgrade}
-            disabled={!canUpgrade()}
+            disabled={!canUpgrade}
           >
             <strong>Upgrade</strong>
             <span class="price">⬆ Improve structure for {upgradeValue}</span>

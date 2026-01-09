@@ -235,6 +235,14 @@ public class GameController extends SQLException {
         }
         return 0;
     }
+
+    @GetMapping("/canUpgrade/{x}/{y}")
+    public boolean canUpgrade(@PathVariable int x, @PathVariable int y){
+        if (game.getMap().getCase(x,y).getPos() != null) {
+            return game.canUpgrade(x,y);
+        }
+        return false;
+    }
     // Part bdd ---------------------------------------------------------------------------------------------------
 
     @PostMapping("/")
