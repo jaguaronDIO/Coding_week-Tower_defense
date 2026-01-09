@@ -260,7 +260,11 @@ public class Termi {
 
                 screen.refresh();
 
-                Thread.sleep(gameSpeed);
+                if (game.isInBattle()) {
+                    Thread.sleep(gameSpeed);
+                } else {
+                    Thread.sleep(16);
+                }
             }
 
             screen.stopScreen(); // Fermeture propre
