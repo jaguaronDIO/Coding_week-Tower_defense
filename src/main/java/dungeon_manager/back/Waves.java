@@ -96,8 +96,7 @@ public class Waves {
 
     public int getCooldown() {
         if (nbSpawnAndCooldown.size() <= this.getPartialWave()) {
-            System.out.printf("Cooldown can't be get, because size is %d and was asked %d\n", nbSpawnAndCooldown.size(), this.getPartialWave());
-            return -1;
+            return 0;
         } else {
             return this.nbSpawnAndCooldown.get(this.getPartialWave())[1];
         }
