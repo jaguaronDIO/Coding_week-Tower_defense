@@ -24,8 +24,12 @@ class DatabaseTest {
         db.addPlayer(2, "Frank", "ceciEst1MotDePasse");
         PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM players");
         ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM players");
+        Array<String> realNames = {"Pablo", "Franck"};
+        int i = 0;
         while (resultSet.next()) {
             System.out.println(resultSet.getString("username"));
+            assertEquals(realNames[i], resultSet.getString("username"));
+            i = i + 1;
         }
         db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
@@ -43,8 +47,12 @@ class DatabaseTest {
 
         PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM games");
         ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM games");
+        Array<String> realGame = {"aouh", "bele bele", "Jason"};
+        int i = 0;
         while (resultSet.next()) {
-            System.out.println(resultSet.getString("score"));
+            System.out.println(resultSet.getString("serialized_game"));
+            assertEquals(realGame[i], resultSet.getString("serialized_game"));
+            i = i + 1;
         }
         db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
@@ -61,8 +69,13 @@ class DatabaseTest {
         db.addGame("ex45", "aouh", 1);
         db.addGame("lkd8", "bele bele", 1);
         db.addGame("jdgr", "Jason", 2);
-        db.deletePlayer(1);
 
+        db.deletePlayer(1);
+        PreparedStatement stmt3 = db.getConnection().prepareStatement("SELECT * FROM players WHERE player_id=1");
+        ResultSet resultSet =  db.executeQuerySelect(stmt3, "SELECT * FROM players WHERE player_id=1");
+        assertNull(resultSet);
+
+        db.closeStatement(stmt3);
         db.closeConnection(db.getConnection());
     }
 

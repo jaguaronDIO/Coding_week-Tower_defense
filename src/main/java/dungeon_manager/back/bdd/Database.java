@@ -94,7 +94,7 @@ public class Database {
     }
 
     public void createTableGames() throws SQLException {
-        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, serialised_game TEXT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
+        String games = "CREATE TABLE IF NOT EXISTS Games (game_id TEXT, serialized_game TEXT, player INT, FOREIGN KEY (player) REFERENCES Players(player_id));";
         Statement stmt = this.createStatement(this.getConnection());
         this.executeQueryCreate(this.getConnection(), stmt, games);
         this.closeStatement(stmt);
@@ -112,11 +112,11 @@ public class Database {
         return true;
     }
 
-    public void addGame(String game_id, String serialised_game, int player) throws SQLException {
-        String adder = "INSERT INTO Games(game_id, serialised_game, player) VALUES (?, ?, ?, ?, ?)";
+    public void addGame(String game_id, String serialized_game, int player) throws SQLException {
+        String adder = "INSERT INTO Games(game_id, serialized_game, player) VALUES (?, ?, ?, ?, ?)";
         var stmt = this.getConnection().prepareStatement(adder);
         stmt.setString(1, game_id);
-        stmt.setString(2, serialised_game);
+        stmt.setString(2, serialized_game);
         stmt.setInt(3, player);
         this.executeQueryUpdate(this.getConnection(), stmt, adder);
         this.closeStatement(stmt);
