@@ -67,6 +67,25 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
+    public void drawCase(int i, int j) {
+        for (int k = 0; k < 5; k = k + 1) {
+            for (int l = 0; l < 5; l = l + 1) {
+                s.setCharacter(j + k, i + l, new TextCharacter('.').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+            }
+        }
+    }
+
+    @Override
+    public void drawShop() {
+        String str = "Shop";
+        int pos = 0;
+        for (Character c : str.toCharArray()) {
+            s.setCharacter(Global.playingZoneWidth + pos + Global.minLeft, Global.espaceShop, new TextCharacter(c).withForegroundColor(TextColor.ANSI.YELLOW_BRIGHT));
+            pos += 1;
+        }
+    }
+
+    @Override
     public void drawCosts(int value, int x, int y, boolean accepted){
         String str = String.valueOf(value);
         int pos = 0;

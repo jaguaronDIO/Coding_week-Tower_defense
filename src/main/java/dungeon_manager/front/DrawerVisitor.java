@@ -15,16 +15,23 @@ import dungeon_manager.back.unit.Monster.Stagiaires;
 
 public interface DrawerVisitor {
     void drawEmpty(int i, int j);
+    void drawCase(int i, int j);
+
     void drawUser(int i, int j) throws Exception;
     void drawUserMoney(int value);
     void drawCosts(int money, int x, int y, boolean accepted);
     void drawCategoryTitle(String title, int x, int y);
+    void drawShop();
+
     void drawCorpo(Corpo corpo, int i, int j);
     void drawMerc(Merc merc, int i, int j);
     void drawStan(Stan stan, int i, int j);
+
     void drawSbire(Sbire sbire, int i, int j);
     void drawStagiaires(Stagiaires stagiaire, int i, int j);
+
     void drawWall(Wall wall, int i, int j);
+
     void drawSpikeTrap(SpikeTrap spikeTrap, int i, int j);
     void drawCaltrop(Caltrop caltrop, int i, int j);
     void drawLandmine(Landmine landmine, int i, int j);
