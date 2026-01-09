@@ -13,6 +13,9 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
@@ -26,13 +29,15 @@ public class GameController extends SQLException {
     private Game game;
     private Session session;
     private Database db;
+    private int player_id;
 
     public GameController() throws SQLException {
         this.session = new Session();
         game = session.createGame();
         this.db = new Database();
-        db.newConnection("dungeon_connexion.db");
+        db.newConnection("dungeon.db");
         db.createTablePlayers();
+        this.player_id = -1;
     }
 
     // Return global info
@@ -213,6 +218,7 @@ public class GameController extends SQLException {
         System.out.println(isValid);
 
         if (isValid) {
+            this.player_id = db.getIdPLayerFromUsername(request.getUsername());
             return ResponseEntity.ok(Map.of(
                     "success", true,
                     "username", request.getUsername()
@@ -242,8 +248,25 @@ public class GameController extends SQLException {
     }
 
     @PostMapping("/gameFinished")
-    public void gameFinished() {
-        //TODO 
+    public void gameFinished(Session session) throws Exception {
+        //recup la session et la mettre en bdd serialisee
+        int newSave = db.getMaxIdSession() + 1;
+        String filename = String.valueOf(newSave) + ".ser"; // e l'id de la game -> date...
+
+        // Serialization
+        try {
+            FileOutputStream file = new FileOutputStream(filename);
+            ObjectOutputStream out = new ObjectOutputStream(file);
+            out.writeObject(session);
+            out.close();
+            file.close();
+            System.out.println("Session has been serialized");
+            // ajout a bdd
+            db.addGame(newSave, filename,this.player_id);
+
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+        }
     }
 
 }

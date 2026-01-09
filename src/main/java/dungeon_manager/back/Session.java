@@ -5,7 +5,7 @@ import dungeon_manager.gameFactory.GameFactoryLevel1;
 
 import java.util.Arrays;
 
-public class Session {
+public class Session implements java.io.Serializable{
     private int level;
     private int currentLevel;
     private int[] stars;
