@@ -1,7 +1,9 @@
 <script>
   import { goto } from "$app/navigation";
+  import { onMount } from "svelte";
+  let playerLvl = 0;
   
-
+  const BASE_URL = "http://localhost:8080/api";
   function gotoTutorial(){
     goto("/tutorial")
   }
@@ -9,12 +11,15 @@
     goto("/level_selection");
   }
 
-  function manageAccount() {
-    goto("/manage_account");
+  async function fetchPlayerLvl() {
+    const res = await fetch(`${BASE_URL}/getPlayerLvl`);
+    playerLvl = await res.json();
   }
   function disconnect() {
     goto("/");
   }
+  
+  onMount(fetchPlayerLvl);
 </script>
 
 <style>
@@ -46,6 +51,7 @@
 
 <div class="menu-container">
   <h2>Welcome !</h2>
+  <h2>Your current level is : {playerLvl+1}</h2>
 
   <div class="menu-buttons">
     <button on:click={gotoTutorial}>Tutorial </button>

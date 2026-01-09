@@ -223,7 +223,12 @@ public class GameController extends SQLException {
         game.upgrade(x,y);
     }
 
-    // Part bdd
+    @GetMapping("/getPlayerLvl")
+    public int getPlayerLvl(){
+        return session.getLevel();
+    }
+
+    // Part bdd ---------------------------------------------------------------------------------------------------
 
     @PostMapping("/")
     public Database initializeDatabase(){
