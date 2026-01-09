@@ -1,0 +1,6 @@
+- terminer la logique finale du back (direction des mobs, tours directionelles, gestion des niveaux, nouveaux mobs/game)
+- faire la documentation
+- lien bdd-front
+- terminer front
+- rajouter menu de selection de niveau
+- créer un .sh pour lancer le projet (si on a le temps)
