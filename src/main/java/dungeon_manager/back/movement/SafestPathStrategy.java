@@ -63,7 +63,8 @@ public class SafestPathStrategy implements MovementStrategy {
     }
 
     /**
-     * Dijkstra's algorithm implementation to find safest path (lowest dangerosity)
+     * Modified Dijkstra's algorithm to find shortest of the safest paths
+     * First prioritizes by dangerosity, then by path length as a tiebreaker
      * Time Complexity: O(rows * cols * log(rows * cols))
      * Space Complexity: O(rows * cols)
      */
@@ -87,17 +88,29 @@ public class SafestPathStrategy implements MovementStrategy {
             return path;
         }
 
-        // Priority queue: stores [x, y, dangerosity]
-        // Sorted by dangerosity (lowest first)
-        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[2]));
-        pq.offer(new int[]{startX, startY, 0});
+        // Priority queue: stores [x, y, dangerosity, pathLength]
+        // Sorted by dangerosity first, then by path length (shortest first)
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> {
+            if (a[2] != b[2]) {
+                return Integer.compare(a[2], b[2]); // Compare dangerosity
+            }
+            return Integer.compare(a[3], b[3]); // Compare path length as tiebreaker
+        });
+        pq.offer(new int[]{startX, startY, 0, 0});
 
-        // Dangerosity array (equivalent to distance in Dijkstra)
+        // Dangerosity array
         int[][] danger = new int[Global.mapNblines][Global.mapNbCol];
         for (int i = 0; i < Global.mapNblines; i++) {
             Arrays.fill(danger[i], Integer.MAX_VALUE);
         }
         danger[startX][startY] = 0;
+
+        // Path length array
+        int[][] pathLength = new int[Global.mapNblines][Global.mapNbCol];
+        for (int i = 0; i < Global.mapNblines; i++) {
+            Arrays.fill(pathLength[i], Integer.MAX_VALUE);
+        }
+        pathLength[startX][startY] = 0;
 
         // Parent map to reconstruct path
         Map<String, int[]> parent = new HashMap<>();
@@ -114,9 +127,11 @@ public class SafestPathStrategy implements MovementStrategy {
             int x = current[0];
             int y = current[1];
             int currentDanger = current[2];
+            int currentLength = current[3];
 
             // Skip if we've already found a better path to this cell
-            if (currentDanger > danger[x][y]) {
+            if (currentDanger > danger[x][y] ||
+                    (currentDanger == danger[x][y] && currentLength > pathLength[x][y])) {
                 continue;
             }
 
@@ -144,12 +159,15 @@ public class SafestPathStrategy implements MovementStrategy {
                 // Calculate dangerosity of the new cell
                 int cellDanger = getCaseDangerositiy(newX, newY, mappy);
                 int newDanger = currentDanger + cellDanger;
+                int newLength = currentLength + 1;
 
-                // If this path is safer, update
-                if (newDanger < danger[newX][newY]) {
+                // Update if this path is safer, or equally safe but shorter
+                if (newDanger < danger[newX][newY] ||
+                        (newDanger == danger[newX][newY] && newLength < pathLength[newX][newY])) {
                     danger[newX][newY] = newDanger;
+                    pathLength[newX][newY] = newLength;
                     parent.put(newX + "," + newY, new int[]{x, y});
-                    pq.offer(new int[]{newX, newY, newDanger});
+                    pq.offer(new int[]{newX, newY, newDanger, newLength});
                 }
             }
         }
