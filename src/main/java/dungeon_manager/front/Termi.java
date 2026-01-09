@@ -241,18 +241,19 @@ public class Termi {
                     monster.accept(drawer);
                 }
 
-                if (!game.isInBattle() && game.getNumWaves() < game.getWaves().size()){
-                    for (ArrayList<int[]> paths : game.getMovementManager().getPaths(game.getProtoHero(), game.getMap()) ){
-                        for (int i=1; i<paths.size()-1; i++){
-                            drawer.drawCase(paths.get(i)[0]*Global.CaseWidth + Global.minLeft, paths.get(i)[1]*Global.CaseHeight + Global.minTop);
-                        }
-                    }
-                }
-
                 drawer.drawUser(playerPosition[0], playerPosition[1]);
                 if (inShop && !shopTemp.isEmpty()){
                     drawer.drawUser(shopTemp.get(posShop).getPosition()[1]*Global.CaseWidth + Global.minLeft, shopTemp.get(posShop).getPosition()[0]*Global.CaseHeight + Global.minTop);
                 }
+
+                if (!game.isInBattle() && game.getNumWaves() < game.getWaves().size()){
+                    for (ArrayList<int[]> paths : game.getMovementManager().getPaths(game.getProtoHero(), game.getMap()) ){
+                        for (int i=1; i<paths.size()-1; i++){
+                            drawer.drawCase(paths.get(i)[1]*Global.CaseWidth + Global.minLeft, paths.get(i)[0]*Global.CaseHeight + Global.minTop);
+                        }
+                    }
+                }
+
                 drawer.drawUserMoney(game.getShop().getMoney());
                 drawer.drawHealth(game.getPV(), Global.MaxHealth);
                 drawer.drawMode(game.isInBattle());

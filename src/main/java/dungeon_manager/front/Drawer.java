@@ -2,6 +2,7 @@ package dungeon_manager.front;
 
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Objective;
@@ -49,10 +50,11 @@ public class Drawer implements DrawerVisitor{
 
     @Override
     public void drawUser(int i, int j) throws IOException {
+        TextGraphics graphics = s.newTextGraphics();
         for (int k = 0; k < 5; k = k + 1) {
             for (int l = 0; l < 5; l = l + 1) {
                 TextCharacter c = s.getBackCharacter(i + k, j + l).withForegroundColor(TextColor.ANSI.MAGENTA).withBackgroundColor(TextColor.ANSI.WHITE_BRIGHT);
-                s.newTextGraphics().setCharacter(i + k, j + l, c);
+                graphics.setCharacter(i + k, j + l, c);
             }
         }
     }
@@ -67,10 +69,12 @@ public class Drawer implements DrawerVisitor{
     }
 
     @Override
-    public void drawCase(int i, int j) {
+    public void drawCase(int i, int j) throws IOException {
+        TextGraphics graphics = s.newTextGraphics();
         for (int k = 0; k < 5; k = k + 1) {
             for (int l = 0; l < 5; l = l + 1) {
-                s.setCharacter(j + k, i + l, new TextCharacter('.').withForegroundColor(TextColor.ANSI.RED_BRIGHT));
+                TextCharacter c = s.getBackCharacter(i + k, j + l).withForegroundColor(TextColor.ANSI.RED);
+                graphics.setCharacter(i + k, j + l, c);
             }
         }
     }
