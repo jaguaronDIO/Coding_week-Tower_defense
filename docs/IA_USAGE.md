@@ -31,3 +31,7 @@ Les explications attendues, à savoir que l'utilisation de try avec des paramèt
 
 **Décision :**
 Corriger et tester la modification proposée
+lien conversation chat gpt : https://chatgpt.com/share/69618548-cc70-800d-b780-5aef70d02dbd 
+
+
+lien conversation claude : https://claude.ai/share/b2ef42bd-87f7-4bf0-9bae-56e199b6afe0
