@@ -114,6 +114,7 @@
     UPBASETURRET : "/sprites/Posables/turretUp.png",
     LEFTBASETURRET : "/sprites/Posables/turretLeft.png",
     RIGHTBASETURRET : "/sprites/Posables/turretRight.png",
+    ROCKETTURRET : "/sprites/Posables/rocketLaucher.jpeg"
   };
 
   const MAX_GRID_PIXEL_SIZE = 800; // maximum width/height for grid display
