@@ -15,8 +15,7 @@ import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Monster.Monster;
-import dungeon_manager.gameFactory.GameFactory;
-import dungeon_manager.gameFactory.GameFactoryLevel1;
+import dungeon_manager.gameFactory.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -59,7 +58,6 @@ public class Termi {
         if (keyStroke.getKeyType() == KeyType.ArrowRight) {
             posShop = Math.min(game.getShoppy(selected[0], selected[1]).size() - 1, posShop + 1);
         }
-        System.out.println(posShop);
         return posShop;
     }
 
@@ -116,7 +114,7 @@ public class Termi {
             //Ici, il faudrait initialiser le jeu
             int[] playerPosition = new int[]{Global.minLeft, Global.minTop};
 
-            GameFactory gameFactory = new GameFactoryLevel1();
+            GameFactory gameFactory = new GameFactoryLevelAll();
             Game game = gameFactory.createGame();
 
             while (keepRunning) {

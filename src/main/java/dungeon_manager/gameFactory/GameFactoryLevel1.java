@@ -66,11 +66,10 @@ public class GameFactoryLevel1 implements GameFactory {
     public void createShop(){
         Turret turret = new MachineGunTurret(1);
         Wall wall = new Wall();
-        Spawner spawner = new SbireSpawner(1);
         Posable[] buy = new  Posable[2];
         buy[0] = turret;
         buy[1] = wall;
-        this.shop = new Shop(Global.baseValue*5,buy);
+        this.shop = new Shop(Global.baseValue*5 + 2000,buy);
 
     };
 

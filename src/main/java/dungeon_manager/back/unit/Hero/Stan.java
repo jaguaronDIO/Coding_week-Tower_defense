@@ -18,7 +18,7 @@ public class Stan extends Hero {
         super.currentCooldown = this.depCooldown;
         super.atkCooldown = Global.baseCooldown/4;
         super.currentAtkCooldown = this.atkCooldown;
-        super.value = (int) (Global.baseValue * 0.3);
+        super.value = (int) (Global.baseValue * 0.6);
         super.range = 3;
         super.triggerRange = 3;
         super.movements = new ArrayList<>();

@@ -2,6 +2,8 @@ package dungeon_manager.back;
 
 import dungeon_manager.gameFactory.GameFactory;
 import dungeon_manager.gameFactory.GameFactoryLevel1;
+import dungeon_manager.gameFactory.GameFactoryLevel2;
+import dungeon_manager.gameFactory.GameFactoryLevel3;
 
 import java.util.Arrays;
 
@@ -103,6 +105,16 @@ public class Session {
         GameFactory gameFactory;
         Game game;
         switch(this.currentLevel){
+            case 0:
+                gameFactory = new GameFactoryLevel1();
+                break;
+            case 1 :
+                gameFactory = new GameFactoryLevel2();
+                break;
+            case 2 :
+                gameFactory = new GameFactoryLevel3();
+                break;
+
             default:
                 gameFactory = new GameFactoryLevel1();
 

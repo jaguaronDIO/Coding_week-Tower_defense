@@ -17,6 +17,10 @@ public class Waves {
         partialWave = 0;
     }
 
+    public boolean isFinished(){
+        return partialWave >= heros.size();
+    }
+
     public void setHeros(ArrayList<Hero> heros) {
         this.heros = heros;
     }
