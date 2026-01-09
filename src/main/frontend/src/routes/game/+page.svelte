@@ -341,11 +341,7 @@
       await fetchPlayerState();
       await fetchGameEnd();
       if (!gameEnd?.ended) {
-        if (waveState != null){
-          if (!waveState.inBattle){
             await fetchPaths();
-          }
-        }
       }
       if (gameEnd?.ended) {
         gameFinished();
