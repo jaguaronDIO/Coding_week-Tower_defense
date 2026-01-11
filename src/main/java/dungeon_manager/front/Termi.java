@@ -1,4 +1,7 @@
 package dungeon_manager.front;
+import java.io.IOException;
+import java.util.ArrayList;
+
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -6,6 +9,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+
 import dungeon_manager.back.Game;
 import dungeon_manager.back.Global;
 import dungeon_manager.back.posable.Posable;
@@ -15,11 +19,8 @@ import dungeon_manager.back.posable.trap.Trap;
 import dungeon_manager.back.posable.turret.Turret;
 import dungeon_manager.back.unit.Hero.Hero;
 import dungeon_manager.back.unit.Monster.Monster;
-import dungeon_manager.gameFactory.*;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import dungeon_manager.gameFactory.GameFactory;
+import dungeon_manager.gameFactory.GameFactoryLevelAll;
 
 public class Termi {
 
@@ -270,9 +271,14 @@ public class Termi {
 
             screen.stopScreen(); // Fermeture propre
 
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
+        }  catch (IOException | InterruptedException e) {
+                e.printStackTrace();
+                try {
+                    Thread.sleep(5000); // Garde la fenêtre ouverte 5 secondes pour lire l'erreur
+                } catch (InterruptedException ex) {
+                    ex.printStackTrace();
+                }
+            }
     }
 }
 

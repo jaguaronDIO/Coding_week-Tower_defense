@@ -243,3 +243,5 @@ gradle-app.setting
 ## database
 *.db
 *.ser
+
+log.txt

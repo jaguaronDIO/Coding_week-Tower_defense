@@ -31,7 +31,7 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
 
 ## Prérequis
 
-- **Langage :** Java (JDK 17 ou supérieur recommandé)
+- **Langage :** Java JDK 17 obligatoire
 - **Outil de gestion :** Maven (fourni via le wrapper `mvnw`), npm et node.
 - **Système :** Compatible Windows, macOS et Linux.
 
@@ -65,15 +65,21 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
 
 ## Exécution
 
+Se mettre à la racine du projet tout du long
+
 1. Pour lancer l'application (Dungeon Manager) terminal :
    ```
-   Executer Termi.java
+   Dans un nouveau terminal
+   mvn clean compile exec:java -Dexec.mainClass="dungeon_manager.front.Termi" > log.txt 2>&1
    ```
    
 Pour lancer l'application (Dungeon Manager) web :
    ```
+   Dans un nouveau terminal
    mvn exec:java -Dexec.mainClass="dungeon_manager.back.LaunchGame"
-   Executer bash src/main/start-dev.sh
+   Dans un nouveau terminal
+   cd src/main/
+   bash start-dev.sh
    ```
 
 2. Profitez du jeu !
