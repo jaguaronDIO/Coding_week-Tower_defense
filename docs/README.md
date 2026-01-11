@@ -32,7 +32,7 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
 ## Prérequis
 
 - **Langage :** Java (JDK 17 ou supérieur recommandé)
-- **Outil de gestion :** Maven (fourni via le wrapper `mvnw`)
+- **Outil de gestion :** Maven (fourni via le wrapper `mvnw`), npm et node.
 - **Système :** Compatible Windows, macOS et Linux.
 
 ### Terminal : 
@@ -46,9 +46,7 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
 ### Bdd :
 
 - **Langage :** SQL
-   ```bash
-   npm install sqlite3
-   ```
+
    Sqlite3 jdbc : https://github.com/xerial/sqlite-jdbc/releases
 
 
@@ -61,8 +59,8 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
    ```
 
 2. Compilez le projet à l'aide du wrapper Maven :
-   ```bash
-   ./mvn clean install
+   ```
+   mvn install
    ```
 
 ## Exécution
@@ -74,7 +72,7 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
    
 Pour lancer l'application (Dungeon Manager) web :
    ```
-   Executer src/main/java/dungeon_manager/back/LaunchGame.java
+   mvn exec:java -Dexec.mainClass="dungeon_manager.back.LaunchGame"
    Executer bash src/main/start-dev.sh
    ```
 

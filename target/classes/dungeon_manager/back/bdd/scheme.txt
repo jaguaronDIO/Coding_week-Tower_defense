@@ -1,0 +1,15 @@
+CREATE TABLE Players
+(
+    player_id INT,
+    username TEXT,
+    password TEXT,
+    PRIMARY KEY (player_id)
+);
+
+CREATE TABLE Games
+(
+    game_id TEXT,
+    serialised_session TEXT,
+    player INT,
+    FOREIGN KEY (player) REFERENCES Players(player_id)
+);
