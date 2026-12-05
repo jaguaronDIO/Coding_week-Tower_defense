@@ -1,4 +1,4 @@
-package main.java.dungeon_manager;
+package dungeon_manager;
 
 import dungeon_manager.back.combat.CombatManager;
 import dungeon_manager.back.posable.turret.MachineGunTurret;

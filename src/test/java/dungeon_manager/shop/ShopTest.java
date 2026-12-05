@@ -1,4 +1,4 @@
-package main.java.dungeon_manager.shop;
+package dungeon_manager.shop;
 
 import dungeon_manager.back.posable.Posable;
 import dungeon_manager.back.posable.Wall;

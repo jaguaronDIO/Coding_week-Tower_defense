@@ -101,7 +101,11 @@ Ouvrez ensuite [http://localhost:5173](http://localhost:5173) dans votre navigat
 
 ## Tests
 
-Les tests unitaires (JUnit 5) se trouvent dans `src/main/test` (emplacement non standard, ils ne sont donc pas exécutés par `mvn test`). Ouvrez ce dossier dans IntelliJ IDEA et exécutez les classes de test.
+Les tests unitaires (JUnit 5) se trouvent dans `src/test/java`. Lancez-les avec :
+
+```bash
+mvn test
+```
 
 ## Documents disponibles
 Vous retrouverez tous les documents de gestion de projet (Roadmap, règles, usage de l'IA) et le suivi quotidien dans le dossier `docs` :
