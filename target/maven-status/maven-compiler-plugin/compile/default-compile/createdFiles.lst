@@ -1,5 +1,5 @@
-dungeon_manager/front/DrawerVisitor.class
 dungeon_manager/back/dto/WaveStateDTO.class
+dungeon_manager/front/DrawerVisitor.class
 dungeon_manager/config/CorsConfig.class
 dungeon_manager/back/unit/Monster/Monster.class
 dungeon_manager/back/unit/Monster/Stagiaires.class
@@ -14,10 +14,10 @@ dungeon_manager/back/posable/turret/RocketTurret.class
 dungeon_manager/back/combat/Shoot.class
 dungeon_manager/back/Waves.class
 dungeon_manager/back/dto/GridCellDTO.class
-dungeon_manager/back/Game.class
 dungeon_manager/back/dto/PosableDTO.class
-dungeon_manager/back/posable/spawner/Spawner.class
+dungeon_manager/back/Game.class
 dungeon_manager/back/posable/Objective.class
+dungeon_manager/back/posable/spawner/Spawner.class
 dungeon_manager/back/posable/turret/RightBaseTurret.class
 dungeon_manager/back/posable/Wall.class
 dungeon_manager/back/unit/Unit.class
@@ -37,14 +37,14 @@ dungeon_manager/gameFactory/GameFactory.class
 dungeon_manager/back/LaunchGame.class
 dungeon_manager/back/posable/turret/UpBaseTurret.class
 dungeon_manager/gameFactory/GameFactoryLevel3.class
-dungeon_manager/back/movement/ShortestPathStrategy.class
 dungeon_manager/back/Global.class
+dungeon_manager/back/movement/ShortestPathStrategy.class
 dungeon_manager/back/posable/Posable.class
 dungeon_manager/back/dto/BuyRequest.class
 dungeon_manager/back/posable/spawner/StagiaireSpawner.class
 dungeon_manager/back/Session.class
-dungeon_manager/back/movement/MovementStrategy.class
 dungeon_manager/back/posable/spawner/SbireSpawner.class
+dungeon_manager/back/movement/MovementStrategy.class
 dungeon_manager/back/Mappy.class
 dungeon_manager/gameFactory/GameFactoryLevelAll.class
 dungeon_manager/back/dto/SessionDTO.class

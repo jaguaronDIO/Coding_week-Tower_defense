@@ -31,63 +31,77 @@ Bienvenue dans le projet **Coding Week**. Vous trouverez ici toutes les informat
 
 ## Prérequis
 
-- **Langage :** Java JDK 17 obligatoire
-- **Outil de gestion :** Maven (fourni via le wrapper `mvnw`), npm et node.
+- **Java :** JDK 17 ou supérieur (`java -version`).
+- **Maven :** Maven 3.8+ (`mvn -version`). Le wrapper `./mvnw` (Linux/macOS) ou `mvnw.cmd` (Windows) est également fourni.
+- **Node.js / npm :** Node.js 20+ et npm (`node -v`, `npm -v`).
 - **Système :** Compatible Windows, macOS et Linux.
 
-### Terminal : 
+### Dépendances
 
-   package googlecode.lanterna
-   
-### Web :
+Toutes les dépendances Java (Lanterna pour le terminal, Spring Boot pour le web, SQLite JDBC pour la base) sont déclarées dans `pom.xml`. Maven les télécharge automatiquement : **il n'y a rien à installer manuellement**.
 
-   Springframe.boot : installer depuis maven : springframework.boot.experimental.spring.thin.gradle.plugin
-
-### Bdd :
-
-- **Langage :** SQL
-
-   Sqlite3 jdbc : https://github.com/xerial/sqlite-jdbc/releases
-
+> Remarque : `springframework.boot.experimental.spring.thin.gradle.plugin` est un plugin Gradle expérimental qui n'a rien à voir avec ce projet. Ce projet utilise Maven et Spring Boot, déjà configurés dans le `pom.xml`.
 
 ## Installation
 
 1. Clonez ce dépôt :
    ```bash
    git clone <url-du-depot>
-   cd grp10
+   cd Coding_week-Tower_defense
    ```
 
-2. Compilez le projet à l'aide du wrapper Maven :
-   ```
+2. Compilez le backend et installez les dépendances du frontend :
+   ```bash
    mvn install
+   cd src/main/frontend
+   npm install
+   cd ../../..
    ```
 
 ## Exécution
 
-Se mettre à la racine du projet tout du long
+Toutes les commandes ci-dessous se lancent depuis la racine du projet.
 
-1. Pour lancer l'application (Dungeon Manager) terminal :
-   ```
-   Dans un nouveau terminal
-   mvn clean compile exec:java -Dexec.mainClass="dungeon_manager.front.Termi" > log.txt 2>&1
-   ```
-   
-Pour lancer l'application (Dungeon Manager) web :
-   ```
-   Dans un nouveau terminal
-   mvn exec:java -Dexec.mainClass="dungeon_manager.back.LaunchGame"
-   Dans un nouveau terminal
-   cd src/main/
-   bash start-dev.sh
-   ```
+### Application terminal (Dungeon Manager)
 
-2. Profitez du jeu !
+```
+Dans un nouveau terminal
+mvn clean compile exec:java -Dexec.mainClass="dungeon_manager.front.Termi" > log.txt 2>&1
+```
+
+### Application web (Dungeon Manager)
+
+Le web est composé de deux parties : le backend Spring Boot (port `8080`) et le frontend Svelte (port `5173`).
+
+**Option 1 — tout lancer avec le script fourni :**
+
+```bash
+bash src/main/start-dev.sh
+```
+
+Le script installe automatiquement les dépendances npm si nécessaire, puis démarre le backend et le frontend.
+
+**Option 2 — lancer les deux serveurs dans deux terminaux :**
+
+Terminal 1 (backend, depuis la racine) :
+```bash
+mvn spring-boot:run
+```
+
+Terminal 2 (frontend) :
+```bash
+cd src/main/frontend
+npm install   # uniquement la première fois
+npm run dev
+```
+
+Ouvrez ensuite [http://localhost:5173](http://localhost:5173) dans votre navigateur.
+
+> ⚠️ Le frontend interroge le backend sur `http://localhost:8080/api` et le backend autorise uniquement l'origine `http://localhost:5173` (CORS). Gardez donc ces ports.
 
 ## Tests
 
-Pour exécuter la suite de tests unitaires (JUnit 5) et vérifier le bon fonctionnement de la logique du jeu (combat, mouvement, boutique) :
-   Executer le dossier tests avec intelliji
+Les tests unitaires (JUnit 5) se trouvent dans `src/main/test` (emplacement non standard, ils ne sont donc pas exécutés par `mvn test`). Ouvrez ce dossier dans IntelliJ IDEA et exécutez les classes de test.
 
 ## Documents disponibles
 Vous retrouverez tous les documents de gestion de projet (Roadmap, règles, usage de l'IA) et le suivi quotidien dans le dossier `docs` :
